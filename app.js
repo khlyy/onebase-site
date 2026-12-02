@@ -56,7 +56,6 @@ let storyIndex = 0;
 let scrollRaf = 0;
 let lightboxIndex = -1;
 let lastFocus = null;
-let lastSubmission = null;
 
 const shotPath = (shot) => `./assets/screenshots/${lang}/${shot}`;
 
@@ -98,15 +97,6 @@ function renderStatic() {
   const langBtn = document.getElementById('btn-lang');
   langBtn.textContent = dict.nav.langToggle;
   langBtn.setAttribute('aria-label', dict.nav.langAria);
-
-  fillSelect(document.getElementById('f-use'), dict.cta.useOptions);
-  fillSelect(document.getElementById('f-platform'), dict.cta.platformOptions);
-}
-
-function fillSelect(el, options) {
-  const prev = el.value;
-  el.innerHTML = options.map((o) => `<option value="${esc(o.value)}">${esc(o.label)}</option>`).join('');
-  if (prev && options.some((o) => o.value === prev)) el.value = prev;
 }
 
 function renderHero() {
@@ -257,7 +247,6 @@ function renderAll() {
   renderProblem();
   renderStory();
   syncHeader();
-  if (lastSubmission) renderSuccess();
   if (lightboxIndex !== -1) openLightbox(lightboxIndex);
 }
 
@@ -303,25 +292,23 @@ function stepLightbox(d) {
   openLightbox((lightboxIndex + d + n) % n);
 }
 
-/* ----------------------------------------------------------- Form */
-function validContact(v) {
-  const s = String(v || '').trim();
-  if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s)) return true;
-  return /^\d{8,15}$/.test(s.replace(/[\s\-().+]/g, ''));
-}
-
-function clearErrors() {
-  ['err-name', 'err-contact', 'err-submit'].forEach((id) => (document.getElementById(id).textContent = ''));
-  document.getElementById('f-name').classList.remove('is-error');
-  document.getElementById('f-contact').classList.remove('is-error');
-}
-
-function renderSuccess() {
-  const c = I18N[lang].cta;
-  const platform = c.platformOptions.find((o) => o.value === lastSubmission.platform)?.label || lastSubmission.platform;
-  document.getElementById('success-title').textContent = c.successTitle;
-  document.getElementById('success-body').textContent = c.successBody.replace('{platform}', platform);
-  document.getElementById('btn-reset').textContent = c.reset;
+/* ----------------------------------------------------------- Config links */
+function syncConfigLinks() {
+  const cfg = window.ONEBASE_CONFIG || {};
+  if (cfg.testflightUrl) {
+    const heroIos = document.getElementById('btn-hero-ios');
+    const ctaIos = document.getElementById('btn-cta-ios');
+    if (heroIos) heroIos.href = cfg.testflightUrl;
+    if (ctaIos) ctaIos.href = cfg.testflightUrl;
+  }
+  if (cfg.androidGoogleGroupUrl) {
+    const groupBtn = document.getElementById('btn-join-google-group');
+    if (groupBtn) groupBtn.href = cfg.androidGoogleGroupUrl;
+  }
+  if (cfg.androidPlayTestingUrl) {
+    const playBtn = document.getElementById('btn-open-play-testing');
+    if (playBtn) playBtn.href = cfg.androidPlayTestingUrl;
+  }
 }
 
 /* ----------------------------------------------------------- Events */
@@ -366,85 +353,8 @@ function bind() {
       }
     }
   });
-
-  const form = document.getElementById('beta-form');
-  document.getElementById('f-name').addEventListener('input', clearErrors);
-  document.getElementById('f-contact').addEventListener('input', clearErrors);
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    clearErrors();
-    const c = I18N[lang].cta;
-    const nameEl = document.getElementById('f-name');
-    const contactEl = document.getElementById('f-contact');
-    const name = nameEl.value.trim();
-    const contact = contactEl.value.trim();
-    let ok = true;
-    if (name.length < 2) {
-      document.getElementById('err-name').textContent = c.errName;
-      nameEl.classList.add('is-error');
-      ok = false;
-    }
-    if (!validContact(contact)) {
-      document.getElementById('err-contact').textContent = c.errContact;
-      contactEl.classList.add('is-error');
-      ok = false;
-    }
-    if (!ok) {
-      (name.length < 2 ? nameEl : contactEl).focus();
-      return;
-    }
-    const payload = {
-      name,
-      contact,
-      businessType: document.getElementById('f-use').value,
-      platform: document.getElementById('f-platform').value,
-      language: lang,
-      source: 'onebase-v7',
-      submittedAt: new Date().toISOString(),
-    };
-    const btn = document.getElementById('btn-submit');
-    const endpoint = (window.ONEBASE_CONFIG?.waitlistEndpoint || '').trim();
-    if (endpoint) {
-      btn.disabled = true;
-      btn.textContent = c.submitting;
-      try {
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-        });
-        if (!res.ok) throw new Error(String(res.status));
-      } catch {
-        document.getElementById('err-submit').textContent = c.errEndpoint;
-        btn.disabled = false;
-        btn.textContent = c.submit;
-        return;
-      }
-    } else {
-      try {
-        const prev = JSON.parse(localStorage.getItem('onebase_waitlist_submissions') || '[]');
-        prev.push(payload);
-        localStorage.setItem('onebase_waitlist_submissions', JSON.stringify(prev));
-      } catch {
-        // ignore
-      }
-    }
-    lastSubmission = payload;
-    form.hidden = true;
-    renderSuccess();
-    document.getElementById('form-success').hidden = false;
-    btn.disabled = false;
-    btn.textContent = c.submit;
-  });
-  document.getElementById('btn-reset').addEventListener('click', () => {
-    lastSubmission = null;
-    document.getElementById('form-success').hidden = true;
-    form.hidden = false;
-    form.reset();
-    clearErrors();
-    document.getElementById('f-name').focus();
-  });
 }
 
+syncConfigLinks();
 bind();
 renderAll();
