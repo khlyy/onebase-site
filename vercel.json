@@ -1,6 +1,6 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false,
+  "trailingSlash": true,
   "headers": [
     {
       "source": "/(.*)",
@@ -19,7 +19,7 @@
     }
   ],
   "redirects": [
-    { "source": "/ar", "destination": "/?lang=ar", "permanent": false },
-    { "source": "/en", "destination": "/?lang=en", "permanent": false }
+    { "source": "/en", "destination": "/", "permanent": true },
+    { "source": "/en/", "destination": "/", "permanent": true }
   ]
 }
