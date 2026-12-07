@@ -5,8 +5,8 @@
  * - Wires 6-event PostHog/Clarity conversion funnel + UTM capture into Supabase public.waitlist_leads.
  * - Supports 1-flag Store launch switch (window.ONEBASE_CONFIG.betaMode = false).
  */
-import { I18N } from './i18n.js?v=14';
-import { initAnalytics, observeSections, setAnalyticsLang, track } from './analytics.js?v=14';
+import { I18N } from './i18n.js?v=15';
+import { initAnalytics, observeSections, setAnalyticsLang, track } from './analytics.js?v=15';
 
 const DEFAULT_WAITLIST_ENDPOINT = 'https://seowiyqzgdopdrojxbih.supabase.co/rest/v1/waitlist_leads';
 const DEFAULT_SUPABASE_KEY = 'sb_publishable_XO2fRi-i8GFi8s21FqdSiQ_q1fvdy3q';
@@ -125,7 +125,7 @@ let lastFocus = null;
 let lastSubmission = null;
 let platformInitialized = false;
 
-const ASSET_VERSION = '14';
+const ASSET_VERSION = '16';
 
 function shotPath(shot) {
   return `${assetPrefix()}/screenshots/${lang}/${shot}?v=${ASSET_VERSION}`;
@@ -314,7 +314,8 @@ function renderAiFlow() {
         >
           <span class="method-icon">${METHOD_ICONS[m.icon] || ''}</span>
           <span class="method-text">
-            <strong>${esc(m.title)}</strong>
+            <strong class="method-title-full">${esc(m.title)}</strong>
+            <strong class="method-title-short">${esc(m.shortTitle || m.title)}</strong>
             <span>${esc(m.text)}</span>
           </span>
         </button>`;
@@ -322,12 +323,20 @@ function renderAiFlow() {
       .join('');
   }
 
-  const wrap = document.getElementById('how-shot');
   const current = methods[activeMethodIdx] || methods[0];
+  const activeDesc = document.getElementById('how-active-desc');
+  if (activeDesc && current) {
+    activeDesc.textContent = current.text;
+  }
+
+  const wrap = document.getElementById('how-shot');
   if (wrap && current) {
     wrap.innerHTML =
       phoneMarkup({ shot: current.shot, top: current.top, alt: current.alt, zoomHint }) +
       floatPill(current.pill, 'float-pill--how');
+    wrap.classList.remove('is-swapping');
+    void wrap.offsetWidth;
+    wrap.classList.add('is-swapping');
   }
 }
 
