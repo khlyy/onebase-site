@@ -238,19 +238,38 @@ export const I18N = {
         },
         {
           "id": "accounts",
-          "title": "Spot cash leaks and track every project clearly.",
-          "body": "See live net balances beside every receipt, then open Insights to review spending by member, spending by category, biggest expenses, task progress, and receipt coverage.",
+          "reverse": true,
+          "title": "A live cashbook for every project, drop, or branch.",
+          "body": "Keep inflows, outflows, and net surplus in plain view beside every receipt — with instant search, category filters, and date ranges built for daily speed.",
           "phones": [
             {
               "shot": "03-project-ledger.png",
               "top": "canvas",
               "caption": "Account Cashbook & Net Balance",
               "alt": "onebase. account cashbook for Sheikh Zayed Villa showing +31,700 EGP surplus, +100,000 inflow, -68,300 outflow, and itemized receipts"
-            },
+            }
+          ]
+        },
+        {
+          "id": "insights",
+          "highlighted": true,
+          "eyebrow": "Live Project Insights",
+          "title": "Instant project insights — without spreadsheets or manual reports.",
+          "body": "Open the Insights tab on any project and onebase. turns daily logs into a live executive breakdown. Tap any member, category, or receipt status to drill straight into the transactions.",
+          "bullets": [
+            { "title": "Spending by member", "text": "Compare Main Safe vs. every teammate by exact amount and share." },
+            { "title": "Spending by category", "text": "Spot which categories drain the most cash, ranked clearly." },
+            { "title": "Biggest expenses", "text": "Review your largest outflows at a glance without scrolling the whole ledger." },
+            { "title": "Tasks progress", "text": "Track completed, open, and overdue tasks alongside top contributors." },
+            { "title": "Receipts coverage", "text": "See documented vs. missing receipts immediately — tap to filter missing proof." }
+          ],
+          "calloutLabel": "Period-aware:",
+          "calloutText": "Switch between Today, This Week, This Month, or All Time — every Insight card recalculates live.",
+          "phones": [
             {
               "shot": "12-categories-breakdown.png",
               "top": "canvas",
-              "caption": "Insights: Team & Categories",
+              "caption": "Team & Category Breakdown",
               "alt": "onebase. Insights screen showing spending by member and spending by category across Purchases, Services & Ops, and Transport"
             },
             {
@@ -263,6 +282,8 @@ export const I18N = {
         },
         {
           "id": "tasks",
+          "tinted": true,
+          "reverse": true,
           "title": "Follow-up tasks sit right beside your money.",
           "body": "Say \"Paid 5,000 deposit, remind me Thursday to collect the balance\" — AI logs the payment and pins the reminder to that account automatically.",
           "phones": [
@@ -318,6 +339,12 @@ export const I18N = {
           "onebase": { "tone": "ok", "text": "Role-based live sync" },
           "whatsapp": { "tone": "no", "text": "Broken sheets" },
           "accounting": { "tone": "warn", "text": "Manual journal entries" }
+        },
+        {
+          "feature": "Live project insights (team, categories & receipts)",
+          "onebase": { "tone": "ok", "text": "Auto-updated by period" },
+          "whatsapp": { "tone": "no", "text": "Manual pivot tables" },
+          "accounting": { "tone": "warn", "text": "Delayed accountant reports" }
         },
         {
           "feature": "WhatsApp A4 PDF + receipt photos",
@@ -640,19 +667,38 @@ export const I18N = {
         },
         {
           "id": "accounts",
-          "title": "أوقف تسريب المصروفات وتابع كل مشروع بوضوح.",
-          "body": "صافي الحساب والوارد والمنصرف قدامك مع كل إيصال، وفي التحليلات تشوف فوراً الصرف حسب الفريق، والمصروفات حسب التصنيف، وأكبر المصروفات، وإنجاز المهام، وتوثيق الإيصالات.",
+          "reverse": true,
+          "title": "دفتر حساب مستقل وواضح لكل مشروع أو فرع أو كوليكشن.",
+          "body": "صافي الرصيد والوارد والمنصرف قدامك لحظياً مع كل إيصال، وبحث سريع وفلاتر بالتصنيف والفترة الزمنية عشان توصل لأي حركة في ثانية.",
           "phones": [
             {
               "shot": "03-project-ledger.png",
               "top": "canvas",
               "caption": "دفتر الحساب وصافي الرصيد",
               "alt": "دفتر حساب فيلا الشيخ زايد في onebase. يوضح الفائض +31,700 والوارد +100,000 والمنصرف -68,300 ج.م بالفواتير"
-            },
+            }
+          ]
+        },
+        {
+          "id": "insights",
+          "highlighted": true,
+          "eyebrow": "تحليلات فورية لكل مشروع",
+          "title": "تحليلات جاهزة لكل مشروع — من غير شيتات ولا تقارير يدوية.",
+          "body": "أول ما تفتح تاب التحليلات، onebase. يحوّل حركاتك اليومية لصورة كاملة قدامك. اضغط على أي عضو أو تصنيف أو حالة إيصال عشان تشوف تفاصيله فوراً.",
+          "bullets": [
+            { "title": "الصرف حسب الفريق", "text": "قارن خزنة المكتب وكل عضو في الفريق بالمبلغ والنسبة المئوية." },
+            { "title": "المصروفات حسب التصنيف", "text": "اعرف أكتر بنود بتسحب سيولة في المشروع بترتيب واضح." },
+            { "title": "أكبر المصروفات", "text": "راجع أضخم الحركات في ثانية من غير ما تلف في الدفتر كله." },
+            { "title": "إنجاز المهام", "text": "تابع نسبة المهام المكتملة والمفتوحة والمتأخرة وأكتر الأعضاء إنجازاً." },
+            { "title": "توثيق الإيصالات", "text": "كشف فوري للمصروفات بإيصال وبدون إيصال — وبضغطة واحدة تفلترهم." }
+          ],
+          "calloutLabel": "تتحدث حسب الفترة:",
+          "calloutText": "اختر اليوم، الأسبوع، الشهر، أو كل الفترات من فوق — والتحليلات كلها تتحدث لحظياً معاك.",
+          "phones": [
             {
               "shot": "12-categories-breakdown.png",
               "top": "canvas",
-              "caption": "التحليلات: الفريق والتصنيفات",
+              "caption": "الصرف حسب الفريق والتصنيفات",
               "alt": "شاشة التحليلات في onebase. توضح الصرف حسب الفريق والمصروفات حسب التصنيف"
             },
             {
@@ -665,6 +711,8 @@ export const I18N = {
         },
         {
           "id": "tasks",
+          "tinted": true,
+          "reverse": true,
           "title": "المهام والمتابعات بجانب الحسابات، مش ضايعة في المحادثات.",
           "body": "قل «دفعت عربون 5,000 وفكّرني باستلام الباقي الخميس» — والذكاء الاصطناعي يسجّل الدفعة ويضيف التذكير بجانب الحساب تلقائياً.",
           "phones": [
@@ -720,6 +768,12 @@ export const I18N = {
           "onebase": { "tone": "ok", "text": "مباشر بصلاحيات لكل دور" },
           "whatsapp": { "tone": "no", "text": "شيتات متفرقة وتعديل يدوي" },
           "accounting": { "tone": "warn", "text": "قيود محاسبية يدوية" }
+        },
+        {
+          "feature": "تحليلات فورية (الفريق والتصنيفات والإيصالات)",
+          "onebase": { "tone": "ok", "text": "تحديث تلقائي حسب الفترة" },
+          "whatsapp": { "tone": "no", "text": "تجميع وحسابات يدوية" },
+          "accounting": { "tone": "warn", "text": "تقارير محاسبية متأخرة" }
         },
         {
           "feature": "كشف حساب A4 PDF بالصور على واتساب",

@@ -5,7 +5,7 @@
  * - Wires 6-event PostHog/Clarity conversion funnel + UTM capture into Supabase public.waitlist_leads.
  * - Supports 1-flag Store launch switch (window.ONEBASE_CONFIG.betaMode = false).
  */
-import { I18N } from './i18n.js?v=18';
+import { I18N } from './i18n.js?v=19';
 import { initAnalytics, observeSections, setAnalyticsLang, track } from './analytics.js?v=15';
 
 const DEFAULT_WAITLIST_ENDPOINT = 'https://seowiyqzgdopdrojxbih.supabase.co/rest/v1/waitlist_leads';
@@ -125,7 +125,7 @@ let lastFocus = null;
 let lastSubmission = null;
 let platformInitialized = false;
 
-const ASSET_VERSION = '18';
+const ASSET_VERSION = '19';
 
 function shotPath(shot) {
   return `${assetPrefix()}/screenshots/${lang}/${shot}?v=${ASSET_VERSION}`;
@@ -378,20 +378,34 @@ function renderFeatures() {
   if (!root) return;
 
   root.innerHTML = f.rows
-    .map((row, idx) => {
+    .map((row) => {
       const bandClass = row.highlighted
         ? 'feature-band feature-band--highlighted'
-        : idx % 2 === 1
-          ? 'feature-band'
-          : 'feature-band feature-band--tinted';
+        : row.tinted
+          ? 'feature-band feature-band--tinted'
+          : 'feature-band';
       const rowClasses = [
         'feature-row',
         row.phones.length === 1 ? 'feature-row--single' : '',
         row.phones.length === 3 ? 'feature-row--stacked' : '',
-        idx % 2 === 1 && row.phones.length !== 3 ? 'feature-row--reverse' : '',
+        row.reverse ? 'feature-row--reverse' : '',
       ]
         .filter(Boolean)
         .join(' ');
+
+      const eyebrow = row.eyebrow
+        ? `<span class="feature-eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span>${esc(row.eyebrow)}</span></span>`
+        : '';
+
+      const bullets =
+        Array.isArray(row.bullets) && row.bullets.length
+          ? `<ul class="feature-bullets">${row.bullets
+              .map(
+                (b) =>
+                  `<li><span class="bullet-check" aria-hidden="true">${CHECK_SVG}</span><span><strong>${esc(b.title)}:</strong> ${esc(b.text)}</span></li>`
+              )
+              .join('')}</ul>`
+          : '';
 
       const callout = row.calloutText
         ? `<div class="feature-callout">
@@ -426,8 +440,10 @@ function renderFeatures() {
           <div class="container">
             <div class="${rowClasses}">
               <div class="feature-copy">
+                ${eyebrow}
                 <h2 class="feature-title">${esc(row.title)}</h2>
                 <p class="feature-body">${esc(row.body)}</p>
+                ${bullets}
                 ${callout}
                 ${actionBtn}
               </div>
