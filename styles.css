@@ -1331,6 +1331,22 @@ section[id] {
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
 }
 
+.feature-row--stacked {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  justify-items: center;
+}
+
+.feature-row--stacked .feature-copy {
+  align-items: center;
+  text-align: center;
+  max-width: 680px;
+}
+
+.feature-row--stacked .feature-body {
+  max-width: 60ch;
+}
+
 .feature-row--reverse .feature-media {
   order: -1;
 }
@@ -1424,6 +1440,13 @@ section[id] {
 .feature-media--2 {
   grid-template-columns: repeat(2, minmax(0, 242px));
   justify-content: center;
+}
+
+.feature-media--3 {
+  grid-template-columns: repeat(3, minmax(0, 260px));
+  gap: 22px;
+  justify-content: center;
+  width: 100%;
 }
 
 /* ---------------------------------------------------------------- 6. Comparison Table */
@@ -2081,6 +2104,11 @@ section[id] {
   .hero-phones,
   .feature-media--2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .feature-media--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
   }
 
@@ -2818,8 +2846,9 @@ section[id] {
     font-size: 13.5px;
   }
 
-  /* Make 2-phone feature showcases readable horizontal swipe strips instead of tiny 160px columns */
-  .feature-media--2 {
+  /* Make 2- and 3-phone feature showcases readable horizontal swipe strips instead of tiny columns */
+  .feature-media--2,
+  .feature-media--3 {
     display: flex;
     justify-content: flex-start;
     overflow-x: auto;
@@ -2831,13 +2860,20 @@ section[id] {
     scrollbar-width: none;
   }
 
-  .feature-media--2::-webkit-scrollbar {
+  .feature-media--2::-webkit-scrollbar,
+  .feature-media--3::-webkit-scrollbar {
     display: none;
   }
 
-  .feature-media--2 .phone-figure {
+  .feature-media--2 .phone-figure,
+  .feature-media--3 .phone-figure {
     flex: 0 0 76vw;
     scroll-snap-align: start;
+  }
+
+  .feature-row--stacked .feature-copy {
+    align-items: flex-start;
+    text-align: start;
   }
 
   .float-pill--a,

@@ -5,7 +5,7 @@
  * - Wires 6-event PostHog/Clarity conversion funnel + UTM capture into Supabase public.waitlist_leads.
  * - Supports 1-flag Store launch switch (window.ONEBASE_CONFIG.betaMode = false).
  */
-import { I18N } from './i18n.js?v=15';
+import { I18N } from './i18n.js?v=17';
 import { initAnalytics, observeSections, setAnalyticsLang, track } from './analytics.js?v=15';
 
 const DEFAULT_WAITLIST_ENDPOINT = 'https://seowiyqzgdopdrojxbih.supabase.co/rest/v1/waitlist_leads';
@@ -125,7 +125,7 @@ let lastFocus = null;
 let lastSubmission = null;
 let platformInitialized = false;
 
-const ASSET_VERSION = '16';
+const ASSET_VERSION = '17';
 
 function shotPath(shot) {
   return `${assetPrefix()}/screenshots/${lang}/${shot}?v=${ASSET_VERSION}`;
@@ -387,7 +387,8 @@ function renderFeatures() {
       const rowClasses = [
         'feature-row',
         row.phones.length === 1 ? 'feature-row--single' : '',
-        idx % 2 === 1 ? 'feature-row--reverse' : '',
+        row.phones.length === 3 ? 'feature-row--stacked' : '',
+        idx % 2 === 1 && row.phones.length !== 3 ? 'feature-row--reverse' : '',
       ]
         .filter(Boolean)
         .join(' ');

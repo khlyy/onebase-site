@@ -239,19 +239,25 @@ export const I18N = {
         {
           "id": "accounts",
           "title": "Spot cash leaks and know where every pound went.",
-          "body": "Every payment sits next to its receipt or InstaPay slip, with live net balances and category breakdowns across all your accounts.",
+          "body": "See live net balances beside every receipt, then open Insights to check who spent what, where the money went, biggest expenses, task progress, and receipt coverage.",
           "phones": [
             {
               "shot": "03-project-ledger.png",
               "top": "canvas",
-              "caption": "Account Cashbook with receipts",
-              "alt": "onebase. cashbook ledger for Zamalek Studio showing +100,000 inflow, -68,300 paid, and +31,700 surplus"
+              "caption": "Account Cashbook & Net Balance",
+              "alt": "onebase. account cashbook for Sheikh Zayed Villa showing +31,700 EGP surplus, +100,000 inflow, -68,300 outflow, and itemized receipts"
             },
             {
               "shot": "12-categories-breakdown.png",
               "top": "canvas",
-              "caption": "Where your money went",
-              "alt": "onebase. spending categories screen highlighting Supplies & Materials at 44% to stop cash leaks"
+              "caption": "Insights: Who Paid & Where It Went",
+              "alt": "onebase. Insights screen showing spending by each team member and category breakdown across Purchases, Services & Ops, and Transport"
+            },
+            {
+              "shot": "13-insights-details.png",
+              "top": "canvas",
+              "caption": "Biggest Expenses, Tasks & Receipts",
+              "alt": "onebase. Insights details showing biggest expenses, project task completion progress, and receipts coverage"
             }
           ]
         },
@@ -393,8 +399,9 @@ export const I18N = {
         { "shot": "04-receipt-scanner.png", "title": "AI Receipt & InstaPay Scanner" },
         { "shot": "06-team-custody.png", "title": "Team Petty-Cash Custody (Owner)" },
         { "shot": "02-employee-wallet.png", "title": "Team Member Wallet (Role-Based Access)" },
-        { "shot": "03-project-ledger.png", "title": "Account Cashbook Ledger" },
-        { "shot": "12-categories-breakdown.png", "title": "Where Money Went (Categories)" },
+        { "shot": "03-project-ledger.png", "title": "Account Cashbook & Net Balance" },
+        { "shot": "12-categories-breakdown.png", "title": "Insights: Who Paid & Where It Went" },
+        { "shot": "13-insights-details.png", "title": "Insights: Biggest Expenses, Tasks & Receipts" },
         { "shot": "07-tasks-command.png", "title": "Tasks Command Center" },
         { "shot": "05-pdf-statement.png", "title": "A4 PDF Statement & WhatsApp Share" },
         { "shot": "08-manual-entry.png", "title": "Quick Manual Entry" },
@@ -634,19 +641,25 @@ export const I18N = {
         {
           "id": "accounts",
           "title": "أوقف تسريب المصروفات واعرف كل جنيه راح فين.",
-          "body": "كل حركة أمامها فاتورتها أو إيصال إنستاباي، مع صافي كل حساب وتوزيع واضح حسب التصنيفات لاكتشاف بنود الهدر مبكراً.",
+          "body": "صافي الحساب والوارد والمنصرف قدامك مع كل فاتورة، وفي التحليلات تشوف فوراً مين دفع إيه، والفلوس راحت فين، وأكبر المصروفات، وتقدم المهام، ونسبة توثيق الإيصالات.",
           "phones": [
             {
               "shot": "03-project-ledger.png",
               "top": "canvas",
-              "caption": "دفتر الحساب بالفواتير",
-              "alt": "دفتر حساب استوديو الزمالك في onebase. يوضح الوارد 100,000 والمدفوع 68,300 والفائض 31,700 ج.م"
+              "caption": "دفتر الحساب وصافي الرصيد",
+              "alt": "دفتر حساب فيلا الشيخ زايد في onebase. يوضح الفائض +31,700 والوارد +100,000 والمنصرف -68,300 ج.م بالفواتير"
             },
             {
               "shot": "12-categories-breakdown.png",
               "top": "canvas",
-              "caption": "تحليل البنود والتصنيفات",
-              "alt": "شاشة تحليل التصنيفات توضح نسب الإنفاق لاكتشاف تسريب الفلوس"
+              "caption": "التحليلات: مين دفع والفلوس راحت فين",
+              "alt": "شاشة التحليلات في onebase. توضح توزيع الصرف بين أعضاء الفريق وخزنة المكتب وتوزيع البنود والتصنيفات"
+            },
+            {
+              "shot": "13-insights-details.png",
+              "top": "canvas",
+              "caption": "أكبر المصروفات والمهام والإيصالات",
+              "alt": "تفاصيل التحليلات في onebase. تعرض أكبر المصروفات ونسبة إنجاز المهام وتوثيق الإيصالات"
             }
           ]
         },
@@ -788,8 +801,9 @@ export const I18N = {
         { "shot": "04-receipt-scanner.png", "title": "ماسح الفواتير ومشاركة إنستاباي" },
         { "shot": "06-team-custody.png", "title": "أرصدة وعُهد الفريق (المدير)" },
         { "shot": "02-employee-wallet.png", "title": "محفظة عضو الفريق (صلاحيات الأدوار)" },
-        { "shot": "03-project-ledger.png", "title": "دفتر الحساب" },
-        { "shot": "12-categories-breakdown.png", "title": "تحليل التصنيفات والبنود" },
+        { "shot": "03-project-ledger.png", "title": "دفتر الحساب وصافي الرصيد" },
+        { "shot": "12-categories-breakdown.png", "title": "التحليلات: مين دفع والفلوس راحت فين" },
+        { "shot": "13-insights-details.png", "title": "التحليلات: أكبر المصروفات والمهام والإيصالات" },
         { "shot": "07-tasks-command.png", "title": "مركز المهام والمتابعات" },
         { "shot": "05-pdf-statement.png", "title": "كشف حساب A4 PDF والمشاركة على واتساب" },
         { "shot": "08-manual-entry.png", "title": "الإدخال اليدوي السريع" },
