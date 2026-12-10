@@ -238,8 +238,8 @@ export const I18N = {
         },
         {
           "id": "accounts",
-          "title": "Spot cash leaks and know where every pound went.",
-          "body": "See live net balances beside every receipt, then open Insights to check who spent what, where the money went, biggest expenses, task progress, and receipt coverage.",
+          "title": "Spot cash leaks and track every project clearly.",
+          "body": "See live net balances beside every receipt, then open Insights to review spending by member, spending by category, biggest expenses, task progress, and receipt coverage.",
           "phones": [
             {
               "shot": "03-project-ledger.png",
@@ -250,8 +250,8 @@ export const I18N = {
             {
               "shot": "12-categories-breakdown.png",
               "top": "canvas",
-              "caption": "Insights: Who Paid & Where It Went",
-              "alt": "onebase. Insights screen showing spending by each team member and category breakdown across Purchases, Services & Ops, and Transport"
+              "caption": "Insights: Team & Categories",
+              "alt": "onebase. Insights screen showing spending by member and spending by category across Purchases, Services & Ops, and Transport"
             },
             {
               "shot": "13-insights-details.png",
@@ -400,7 +400,7 @@ export const I18N = {
         { "shot": "06-team-custody.png", "title": "Team Petty-Cash Custody (Owner)" },
         { "shot": "02-employee-wallet.png", "title": "Team Member Wallet (Role-Based Access)" },
         { "shot": "03-project-ledger.png", "title": "Account Cashbook & Net Balance" },
-        { "shot": "12-categories-breakdown.png", "title": "Insights: Who Paid & Where It Went" },
+        { "shot": "12-categories-breakdown.png", "title": "Insights: Spending by Member & Category" },
         { "shot": "13-insights-details.png", "title": "Insights: Biggest Expenses, Tasks & Receipts" },
         { "shot": "07-tasks-command.png", "title": "Tasks Command Center" },
         { "shot": "05-pdf-statement.png", "title": "A4 PDF Statement & WhatsApp Share" },
@@ -640,8 +640,8 @@ export const I18N = {
         },
         {
           "id": "accounts",
-          "title": "أوقف تسريب المصروفات واعرف كل جنيه راح فين.",
-          "body": "صافي الحساب والوارد والمنصرف قدامك مع كل فاتورة، وفي التحليلات تشوف فوراً مين دفع إيه، والفلوس راحت فين، وأكبر المصروفات، وتقدم المهام، ونسبة توثيق الإيصالات.",
+          "title": "أوقف تسريب المصروفات وتابع كل مشروع بوضوح.",
+          "body": "صافي الحساب والوارد والمنصرف قدامك مع كل إيصال، وفي التحليلات تشوف فوراً الصرف حسب الفريق، والمصروفات حسب التصنيف، وأكبر المصروفات، وإنجاز المهام، وتوثيق الإيصالات.",
           "phones": [
             {
               "shot": "03-project-ledger.png",
@@ -652,8 +652,8 @@ export const I18N = {
             {
               "shot": "12-categories-breakdown.png",
               "top": "canvas",
-              "caption": "التحليلات: مين دفع والفلوس راحت فين",
-              "alt": "شاشة التحليلات في onebase. توضح توزيع الصرف بين أعضاء الفريق وخزنة المكتب وتوزيع البنود والتصنيفات"
+              "caption": "التحليلات: الفريق والتصنيفات",
+              "alt": "شاشة التحليلات في onebase. توضح الصرف حسب الفريق والمصروفات حسب التصنيف"
             },
             {
               "shot": "13-insights-details.png",
@@ -802,7 +802,7 @@ export const I18N = {
         { "shot": "06-team-custody.png", "title": "أرصدة وعُهد الفريق (المدير)" },
         { "shot": "02-employee-wallet.png", "title": "محفظة عضو الفريق (صلاحيات الأدوار)" },
         { "shot": "03-project-ledger.png", "title": "دفتر الحساب وصافي الرصيد" },
-        { "shot": "12-categories-breakdown.png", "title": "التحليلات: مين دفع والفلوس راحت فين" },
+        { "shot": "12-categories-breakdown.png", "title": "التحليلات: الصرف حسب الفريق والتصنيفات" },
         { "shot": "13-insights-details.png", "title": "التحليلات: أكبر المصروفات والمهام والإيصالات" },
         { "shot": "07-tasks-command.png", "title": "مركز المهام والمتابعات" },
         { "shot": "05-pdf-statement.png", "title": "كشف حساب A4 PDF والمشاركة على واتساب" },
