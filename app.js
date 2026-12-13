@@ -1,7 +1,7 @@
 /**
  * onebase. v8 (v14) — Conversion-Focused AI Cashbook Bootstrap
  * - Zero scroll-syncing: interactive click tabs in #ai-flow + static real screens.
- * - Supports pre-rendered static SEO pages (/ and /ar/) AND live ?lang= preview in website/v8/.
+ * - Supports pre-rendered static SEO pages (/ and /en/) AND live ?lang= preview in website/v8/.
  * - Wires 6-event PostHog/Clarity conversion funnel + UTM capture into Supabase public.waitlist_leads.
  * - Supports 1-flag Store launch switch (window.ONEBASE_CONFIG.betaMode = false).
  */
@@ -94,7 +94,7 @@ function initialLang() {
   } catch {
     // ignore storage access issues
   }
-  return window.ONEBASE_CONFIG?.defaultLang === 'ar' ? 'ar' : 'en';
+  return window.ONEBASE_CONFIG?.defaultLang === 'en' ? 'en' : 'ar';
 }
 
 function detectPlatform() {
@@ -545,7 +545,7 @@ function setLang(next) {
     // ignore storage errors
   }
 
-  // On pre-rendered static SEO pages (/ and /ar/), navigate to the canonical language URL
+  // On pre-rendered static SEO pages (/ and /en/), navigate to the canonical language URL
   const staticSwitchUrl = document.documentElement.dataset.langSwitchUrl;
   if (staticSwitchUrl && target !== document.documentElement.dataset.staticLang) {
     const qs = location.search || '';

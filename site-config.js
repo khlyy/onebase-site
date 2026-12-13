@@ -10,8 +10,8 @@ window.ONEBASE_CONFIG = {
   // Canonical brand identity (always lowercase with trailing mint dot)
   appName: 'onebase.',
 
-  // Default visitor language for dev preview when no static /ar/ route or ?lang= is present ("en" or "ar")
-  defaultLang: 'en',
+  // Default visitor language for dev preview when no static /en/ route or ?lang= is present ("ar" or "en")
+  defaultLang: 'ar',
 
   // Flip to false once App Store & Google Play official store links are approved and live
   betaMode: true,
