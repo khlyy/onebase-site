@@ -214,13 +214,13 @@ section[id] {
   height: 34px;
   border-radius: var(--radius-xs);
   overflow: hidden;
-  background: var(--brand-mid);
+  background: #0B3B2C;
   border: 1px solid rgba(255, 255, 255, 0.18);
   display: inline-flex;
 }
 
 .site-header--scrolled .brand-badge {
-  background: var(--brand);
+  background: #0B3B2C;
   border-color: var(--line);
 }
 
@@ -228,7 +228,6 @@ section[id] {
   width: 34px;
   height: 34px;
   object-fit: cover;
-  transform: scale(1.36);
 }
 
 .site-header .brand-wordmark {
