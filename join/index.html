@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>onebase. — دعوة انضمام لمساحة عمل | Workspace Invitation</title>
+  <meta name="description" content="تمت دعوتك للانضمام إلى مساحة عمل على تطبيق onebase — You have been invited to collaborate on onebase." />
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <style>
+    :root {
+      --canvas: #F3F4EF;
+      --surface: #FFFFFF;
+      --surface-subtle: #F8F9F5;
+      --sage-pill: #E1ECE6;
+      --sage-border: #C2D5CB;
+      --line: #E5E7E0;
+      --line-strong: #D6DAD0;
+      --ink: #0F1A15;
+      --ink-secondary: #38433D;
+      --muted: #77817B;
+      --brand: #0E3B2E;
+      --brand-mid: #14563F;
+      --mint-dot: #34D399;
+      --due: #B4234E;
+      --due-bg: #FCEBF0;
+      --due-line: #F3C6D3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "IBM Plex Sans Arabic", "Plus Jakarta Sans", "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+    .shell {
+      width: 100%;
+      max-width: 460px;
+    }
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding: 0 4px;
+      direction: ltr;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--brand);
+      letter-spacing: -0.03em;
+      text-decoration: none;
+    }
+    .brand-mark .dot {
+      color: var(--mint-dot);
+    }
+    .brand-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brand);
+      background: var(--sage-pill);
+      border: 1px solid var(--sage-border);
+      border-radius: 999px;
+      padding: 4px 11px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 2px 10px rgba(15, 26, 21, 0.04);
+    }
+    .skeleton {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 12px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .spinner {
+      width: 28px;
+      height: 28px;
+      margin: 0 auto;
+      border-radius: 999px;
+      border: 3px solid var(--sage-pill);
+      border-top-color: var(--brand);
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .hidden { display: none !important; }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--sage-border);
+      background: var(--sage-pill);
+      color: var(--brand);
+    }
+    .role-admin {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #FFFFFF;
+    }
+    .title-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      color: var(--ink-secondary);
+    }
+    .heading-ar {
+      margin: 0 0 4px;
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .heading-en {
+      margin: 0 0 12px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--brand);
+      direction: ltr;
+      text-align: left;
+    }
+    .subtitle-ar {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+    }
+    .subtitle-en {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+      direction: ltr;
+      text-align: left;
+    }
+    .meta-block {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+    }
+    .meta-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .meta-note {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+    .meta-sub {
+      margin: 10px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      direction: ltr;
+      text-align: left;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brand);
+      background: var(--sage-pill);
+      border: 1px solid var(--sage-border);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+    .actions {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn-primary {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background: var(--brand);
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--brand-mid); }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1.5px solid var(--line-strong);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      font-family: inherit;
+    }
+    .btn-secondary:hover { background: var(--surface-subtle); }
+    .copy-toast {
+      min-height: 18px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brand);
+      text-align: center;
+    }
+    .install-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .install-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 8px;
+      text-align: center;
+    }
+    .code-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--canvas);
+      border: 1px dashed var(--line-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      direction: ltr;
+    }
+    .code-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .code-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: var(--ink);
+      word-break: break-all;
+    }
+    .error-banner {
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--due-bg);
+      border: 1px solid var(--due-line);
+      color: var(--due);
+    }
+    .error-title-ar {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+    .error-title-en {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      direction: ltr;
+      text-align: left;
+    }
+    .error-body-ar {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+    .error-body-en {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      direction: ltr;
+      text-align: left;
+    }
+    .footer {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      direction: ltr;
+    }
+    .footer a {
+      color: var(--brand);
+      font-weight: 700;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="brand-bar">
+      <a class="brand-mark" href="https://onebasepay.com">onebase<span class="dot">.</span></a>
+      <span class="brand-tag">دعوة عمل · Workspace Invite</span>
+    </header>
+
+    <section class="card">
+      <div id="state-loading" class="skeleton">
+        <div class="spinner" aria-hidden="true"></div>
+        <div>جاري تحميل تفاصيل الدعوة… · Loading invitation…</div>
+      </div>
+
+      <div id="state-valid" class="hidden">
+        <div id="badge-row" class="badge-row"></div>
+        <h1 id="heading-ar" class="heading-ar"></h1>
+        <p id="heading-en" class="heading-en"></p>
+        <p class="subtitle-ar">
+          تمت دعوتك للتعاون عبر تطبيق <strong>onebase</strong>. راجع تفاصيل الصلاحية بالأسفل ثم افتح التطبيق لتأكيد الانضمام.
+        </p>
+        <p class="subtitle-en">
+          You have been invited to collaborate on <strong>onebase</strong>. Review the access details below and open the app to accept.
+        </p>
+
+        <div class="meta-block">
+          <div class="meta-label">
+            <span id="meta-label-ar"></span>
+            <span id="meta-label-en" dir="ltr"></span>
+          </div>
+          <div id="meta-content"></div>
+          <p id="meta-expiry" class="meta-sub hidden"></p>
+        </div>
+
+        <div class="actions">
+          <a id="btn-open-app" class="btn-primary" href="#">
+            فتح في تطبيق onebase · Open in onebase App
+          </a>
+          <div class="btn-row">
+            <button id="btn-copy-link" type="button" class="btn-secondary">
+              نسخ الرابط · Copy Link
+            </button>
+            <button id="btn-copy-code" type="button" class="btn-secondary">
+              نسخ الكود · Copy Code
+            </button>
+          </div>
+          <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="install-box">
+          <p class="install-title">لسه معندكش التطبيق؟ · Don't have onebase yet?</p>
+          <div class="btn-row">
+            <a id="btn-ios" class="btn-secondary" href="https://testflight.apple.com/join/1kDxydzP" target="_blank" rel="noopener noreferrer">
+              تحميل لـ iPhone (iOS)
+            </a>
+            <a id="btn-android" class="btn-secondary" href="https://play.google.com/apps/testing/com.onebase.ledger" target="_blank" rel="noopener noreferrer">
+              تحميل لـ Android
+            </a>
+          </div>
+        </div>
+
+        <div class="code-box">
+          <span class="code-label">Invite Code / كود الدعوة</span>
+          <code id="code-value" class="code-value"></code>
+        </div>
+      </div>
+
+      <div id="state-error" class="hidden">
+        <div class="error-banner">
+          <div id="err-title-ar" class="error-title-ar"></div>
+          <div id="err-title-en" class="error-title-en"></div>
+          <p id="err-body-ar" class="error-body-ar"></p>
+          <p id="err-body-en" class="error-body-en"></p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Powered by <a href="https://onebasepay.com">onebasepay.com</a>
+    </footer>
+  </main>
+
+  <script src="../site-config.js"></script>
+  <script>
+    (function () {
+      var TOKEN_PATTERN = /^[A-Za-z0-9_-]{16,128}$/;
+      var PREVIEW_ENDPOINT = "https://seowiyqzgdopdrojxbih.supabase.co/functions/v1/invite-link";
+
+      var elLoading = document.getElementById("state-loading");
+      var elValid = document.getElementById("state-valid");
+      var elError = document.getElementById("state-error");
+      var elToast = document.getElementById("copy-toast");
+
+      // Sync store download links from site-config.js when present
+      var cfg = window.ONEBASE_CONFIG || {};
+      var iosLink = document.getElementById("btn-ios");
+      var androidLink = document.getElementById("btn-android");
+      if (iosLink) {
+        iosLink.href = (!cfg.betaMode && cfg.appStoreUrl) ? cfg.appStoreUrl : (cfg.testflightUrl || iosLink.href);
+      }
+      if (androidLink) {
+        androidLink.href = (!cfg.betaMode && cfg.playStoreUrl) ? cfg.playStoreUrl : (cfg.androidPlayTestingUrl || androidLink.href);
+      }
+
+      function extractToken() {
+        try {
+          var url = new URL(window.location.href);
+          var q = (url.searchParams.get("token") || url.searchParams.get("invite") || "").trim();
+          if (TOKEN_PATTERN.test(q)) return q;
+          var parts = url.pathname.split("/").filter(Boolean);
+          var last = decodeURIComponent(parts[parts.length - 1] || "").trim();
+          if (last && last !== "join" && last !== "index.html" && TOKEN_PATTERN.test(last)) {
+            return last;
+          }
+        } catch (_) {}
+        return null;
+      }
+
+      function showError(reason) {
+        var copy = {
+          revoked: {
+            titleAr: "تم إلغاء رابط الدعوة",
+            titleEn: "Invitation Link Revoked",
+            bodyAr: "قام مالك أو مدير مساحة العمل بإلغاء هذا الرابط. اطلب منه إنشاء رابط دعوة جديد.",
+            bodyEn: "This workspace invitation link has been revoked. Ask the owner for a new link."
+          },
+          expired: {
+            titleAr: "انتهت صلاحية رابط الدعوة",
+            titleEn: "Invitation Link Expired",
+            bodyAr: "انتهت صلاحية رابط الدعوة هذا (3 أيام). اطلب من مالك مساحة العمل إرسال رابط جديد.",
+            bodyEn: "This 3-day workspace invitation link has expired. Ask the owner for a fresh link."
+          },
+          max_uses_reached: {
+            titleAr: "تم استخدام هذا الرابط من قبل",
+            titleEn: "Invitation Link Already Used",
+            bodyAr: "هذا الرابط مخصص لاستخدام واحد فقط وقد تم استخدامه بالفعل. اطلب رابطاً جديداً من المالك.",
+            bodyEn: "This single-use invitation link has already been used. Ask the workspace owner for a new one."
+          },
+          not_found: {
+            titleAr: "رابط الدعوة غير صالح",
+            titleEn: "Invalid Invitation Link",
+            bodyAr: "تعذر العثور على دعوة نشطة مطابقة لهذا الرابط. يرجى التحقق من الرابط أو طلب دعوة جديدة.",
+            bodyEn: "We could not find an active workspace invitation matching this link."
+          }
+        };
+        var item = copy[reason] || copy.not_found;
+        document.getElementById("err-title-ar").textContent = item.titleAr;
+        document.getElementById("err-title-en").textContent = item.titleEn;
+        document.getElementById("err-body-ar").textContent = item.bodyAr;
+        document.getElementById("err-body-en").textContent = item.bodyEn;
+        elLoading.classList.add("hidden");
+        elValid.classList.add("hidden");
+        elError.classList.remove("hidden");
+      }
+
+      function formatExpiry(iso) {
+        if (!iso) return null;
+        var dt = new Date(iso);
+        if (isNaN(dt.getTime())) return null;
+        var en = dt.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
+        var ar = dt.toLocaleDateString("ar-EG-u-nu-latn", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
+        return "Expires " + en + " · ينتهي في " + ar;
+      }
+
+      function copyText(val, label) {
+        if (!val) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(function () {
+            elToast.textContent = label + " · تم النسخ";
+          }).catch(function () {
+            elToast.textContent = val;
+          });
+        } else {
+          elToast.textContent = val;
+        }
+      }
+
+      function renderValid(token, data) {
+        var ownerAr = (data.owner_name_ar || data.owner_name_en || "مساحة عمل onebase").trim();
+        var ownerEn = (data.owner_name_en || data.owner_name_ar || "onebase Workspace").trim();
+        var isAdmin = data.access_role === "admin";
+        var isCustodyOnly = data.access_role === "custody_only";
+
+        var roleAr = isAdmin ? "مسؤول / شريك" : (isCustodyOnly ? "عهدة فقط" : "عضو مشروع");
+        var roleEn = isAdmin ? "Owner / Admin" : (isCustodyOnly ? "Custody Only" : "Project Member");
+
+        document.title = "Join " + ownerEn + " on onebase.";
+
+        var badgeRow = document.getElementById("badge-row");
+        badgeRow.textContent = "";
+        var roleBadge = document.createElement("span");
+        roleBadge.className = "role-badge " + (isAdmin ? "role-admin" : "");
+        roleBadge.textContent = roleAr + " · " + roleEn;
+        badgeRow.appendChild(roleBadge);
+
+        if (data.role_title && String(data.role_title).trim()) {
+          var titlePill = document.createElement("span");
+          titlePill.className = "title-pill";
+          titlePill.textContent = String(data.role_title).trim();
+          badgeRow.appendChild(titlePill);
+        }
+
+        document.getElementById("heading-ar").textContent = "دعوة للانضمام إلى مساحة عمل " + ownerAr;
+        document.getElementById("heading-en").textContent = "Join " + ownerEn + " on onebase.";
+
+        var projectCount = Number(data.project_count || 0);
+        document.getElementById("meta-label-ar").textContent = isAdmin
+          ? "صلاحية مساحة العمل"
+          : "المشاريع المسندة (" + projectCount + ")";
+        document.getElementById("meta-label-en").textContent = isAdmin
+          ? "Workspace Access"
+          : "Assigned Projects (" + projectCount + ")";
+
+        var metaContent = document.getElementById("meta-content");
+        metaContent.textContent = "";
+        if (isAdmin) {
+          var note = document.createElement("p");
+          note.className = "meta-note";
+          note.textContent = "صلاحية كاملة لجميع المشاريع والفريق والعُهد · Full access to all active projects, team, custody & ledger";
+          metaContent.appendChild(note);
+        } else {
+          var namesAr = Array.isArray(data.project_names_ar) ? data.project_names_ar.filter(Boolean) : [];
+          var namesEn = Array.isArray(data.project_names_en) ? data.project_names_en.filter(Boolean) : [];
+          var count = Math.max(namesAr.length, namesEn.length);
+          if (count > 0) {
+            var chips = document.createElement("div");
+            chips.className = "chips";
+            for (var i = 0; i < Math.min(count, 6); i++) {
+              var chip = document.createElement("span");
+              chip.className = "chip";
+              var ar = namesAr[i] || namesEn[i] || "";
+              var en = namesEn[i] || "";
+              chip.textContent = (en && en !== ar) ? (ar + " · " + en) : ar;
+              chips.appendChild(chip);
+            }
+            metaContent.appendChild(chips);
+          } else {
+            var fallbackNote = document.createElement("p");
+            fallbackNote.className = "meta-note";
+            fallbackNote.textContent = isCustodyOnly
+              ? "متابعة عهدتك وتسجيل مصروفاتك الخاصة ومهامك المسندة · Track your custody, own expenses & assigned tasks"
+              : "انضمام لفريق مساحة العمل · Workspace team access";
+            metaContent.appendChild(fallbackNote);
+          }
+        }
+
+        var expiryStr = formatExpiry(data.expires_at);
+        var elExpiry = document.getElementById("meta-expiry");
+        if (expiryStr) {
+          elExpiry.textContent = expiryStr;
+          elExpiry.classList.remove("hidden");
+        }
+
+        var deepLink = "safy://join?token=" + encodeURIComponent(token);
+        var canonicalUrl = "https://onebasepay.com/join/?token=" + encodeURIComponent(token);
+        document.getElementById("btn-open-app").href = deepLink;
+        document.getElementById("code-value").textContent = token;
+
+        document.getElementById("btn-copy-link").onclick = function () {
+          copyText(canonicalUrl, "Invite link copied");
+        };
+        document.getElementById("btn-copy-code").onclick = function () {
+          copyText(token, "Invite code copied");
+        };
+
+        elLoading.classList.add("hidden");
+        elError.classList.add("hidden");
+        elValid.classList.remove("hidden");
+      }
+
+      var token = extractToken();
+      if (!token) {
+        showError("not_found");
+        return;
+      }
+
+      fetch(PREVIEW_ENDPOINT + "?token=" + encodeURIComponent(token) + "&format=json", {
+        method: "GET",
+        headers: { Accept: "application/json" }
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          if (data && data.valid) {
+            renderValid(token, data);
+          } else {
+            showError((data && data.reason) || "not_found");
+          }
+        })
+        .catch(function () {
+          showError("not_found");
+        });
+    })();
+  </script>
+</body>
+</html>
