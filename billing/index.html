@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<!-- avoid-ai-design-ignore: K7 -->
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#0E3B2E" />
+    <title>إدارة الاشتراك والفوترة — onebase.</title>
+    <meta
+      name="description"
+      content="إدارة باقة مساحة العمل وترقية الاشتراك في onebase. — بوابة الفوترة الرسمية الآمنة."
+    />
+    <link rel="icon" type="image/svg+xml" href="../assets/branding/app_icon.svg?v=20" />
+    <link rel="icon" type="image/png" href="../assets/branding/favicon.png?v=20" />
+    <link rel="apple-touch-icon" href="../assets/branding/app_icon.png?v=20" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./billing.css?v=21" />
+  </head>
+  <body>
+    <header class="billing-header">
+      <div class="billing-container header-row">
+        <a class="brand-lockup" id="link-brand-home" href="../" aria-label="onebase Home">
+          <span class="brand-badge">
+            <img src="../assets/branding/app_icon.png?v=20" alt="onebase" width="32" height="32" />
+          </span>
+          <span class="brand-wordmark">onebase<span class="dot">.</span></span>
+        </a>
+        <div class="header-actions">
+          <span class="security-pill" id="lbl-security-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            <span id="txt-security-pill">بوابة فوترة مشفرة</span>
+          </span>
+          <button type="button" class="lang-btn" id="btn-billing-lang" aria-label="Switch language">
+            English
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="billing-main" id="billing-main">
+      <div class="billing-container">
+        <!-- Page Title & Step Progress -->
+        <section class="page-intro">
+          <div class="intro-copy">
+            <h1 id="txt-page-title">إدارة اشتراك مساحة العمل</h1>
+            <p id="txt-page-sub">
+              سجّل الدخول بنفس حسابك في تطبيق onebase لمراجعة باقتك الحالية أو ترقية مساحة عملك بأمان.
+            </p>
+          </div>
+          <ol class="step-rail" id="step-rail" aria-label="Billing steps">
+            <li class="step-chip is-active" id="step-chip-1">
+              <span class="step-dot" aria-hidden="true"></span>
+              <span id="txt-step-1">ربط الحساب</span>
+            </li>
+            <li class="step-chip" id="step-chip-2">
+              <span class="step-dot" aria-hidden="true"></span>
+              <span id="txt-step-2">تأكيد مساحة العمل</span>
+            </li>
+            <li class="step-chip" id="step-chip-3">
+              <span class="step-dot" aria-hidden="true"></span>
+              <span id="txt-step-3">الباقة والدفع</span>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Post-Payment Return / Status Banner -->
+        <section id="payment-return-slot" hidden aria-live="polite"></section>
+
+        <!-- Global Error / Status Alert -->
+        <div id="global-alert-slot" hidden role="alert" aria-live="assertive"></div>
+
+        <!-- Boot Loading State -->
+        <section class="card card--narrow" id="view-boot-loading" aria-busy="true">
+          <div class="loading-box">
+            <span class="spinner" aria-hidden="true"></span>
+            <p id="txt-boot-loading">جاري التحقق من الجلسة الآمنة…</p>
+          </div>
+        </section>
+
+        <!-- STEP 1: Zero-Friction Account Linking -->
+        <section class="card card--narrow" id="view-auth" hidden>
+          <div class="card-head">
+            <h2 id="txt-auth-heading">تسجيل الدخول لحسابك في onebase</h2>
+            <p id="txt-auth-lead">
+              استخدم نفس البريد الإلكتروني أو رقم الموبايل المصري أو حساب Google / Apple المرتبط بتطبيقك.
+            </p>
+          </div>
+
+          <!-- OAuth Providers -->
+          <div class="oauth-stack" id="auth-oauth-group">
+            <button type="button" class="btn btn--oauth" id="btn-oauth-google">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29a11.99 11.99 0 0 0 0 10.76l3.98-3.09z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+              </svg>
+              <span id="txt-btn-google">المتابعة بحساب Google</span>
+            </button>
+
+            <button type="button" class="btn btn--oauth" id="btn-oauth-apple">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/>
+              </svg>
+              <span id="txt-btn-apple">المتابعة بحساب Apple</span>
+            </button>
+          </div>
+
+          <div class="divider" id="auth-divider">
+            <span id="txt-auth-or">أو عبر البريد الإلكتروني / رقم الموبايل</span>
+          </div>
+
+          <!-- Sub-step 1A: Single Identifier Input -->
+          <form id="form-auth-identifier" novalidate>
+            <div class="field">
+              <label for="input-identifier" id="lbl-identifier">البريد الإلكتروني أو رقم الموبايل المصري</label>
+              <input
+                type="text"
+                id="input-identifier"
+                dir="ltr"
+                autocomplete="username"
+                inputmode="email"
+                placeholder="name@company.com / 01012345678"
+                required
+              />
+              <span class="field-hint" id="txt-hint-notice" hidden></span>
+            </div>
+            <button type="submit" class="btn btn--brand btn--full" id="btn-identifier-continue">
+              متابعة
+            </button>
+          </form>
+
+          <!-- Sub-step 1B: Password Sign-In (with 1-tap OTP switch) -->
+          <form id="form-auth-password" hidden novalidate>
+            <div class="target-chip-row">
+              <span class="target-chip" id="txt-pw-target" dir="ltr"></span>
+              <button type="button" class="text-btn" id="btn-pw-change">تغيير</button>
+            </div>
+            <div class="field">
+              <label for="input-password" id="lbl-password">كلمة المرور</label>
+              <input
+                type="password"
+                id="input-password"
+                dir="ltr"
+                autocomplete="current-password"
+                required
+              />
+            </div>
+            <button type="submit" class="btn btn--brand btn--full" id="btn-password-submit">
+              تسجيل الدخول
+            </button>
+            <button type="button" class="btn btn--outline btn--full mt-xs" id="btn-switch-to-otp">
+              إرسال رمز تحقق من 6 أرقام بدلاً من كلمة المرور
+            </button>
+          </form>
+
+          <!-- Sub-step 1C: New Account Confirmation Before Sending Signup OTP -->
+          <div id="box-auth-signup-confirm" hidden>
+            <div class="target-chip-row">
+              <span class="target-chip" id="txt-signup-target" dir="ltr"></span>
+              <button type="button" class="text-btn" id="btn-signup-change">تغيير</button>
+            </div>
+            <div class="notice-box notice-box--sage">
+              <p id="txt-signup-explain"></p>
+            </div>
+            <button type="button" class="btn btn--brand btn--full mt-sm" id="btn-signup-send-otp">
+              إرسال رمز التحقق وإنشاء مساحة عمل جديدة
+            </button>
+            <button type="button" class="btn btn--outline btn--full mt-xs" id="btn-signup-back">
+              تجربة بريد أو رقم موبايل آخر
+            </button>
+          </div>
+
+          <!-- Sub-step 1D: 6-Digit OTP Verification -->
+          <form id="form-auth-otp" hidden novalidate>
+            <div class="target-chip-row">
+              <span class="target-chip" id="txt-otp-target" dir="ltr"></span>
+              <button type="button" class="text-btn" id="btn-otp-change">تغيير</button>
+            </div>
+            <p class="otp-helper" id="txt-otp-sent-note"></p>
+            <div class="field">
+              <label for="input-otp" id="lbl-otp">رمز التحقق (6 أرقام)</label>
+              <input
+                type="text"
+                id="input-otp"
+                class="otp-input"
+                dir="ltr"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                maxlength="6"
+                placeholder="000000"
+                required
+              />
+            </div>
+            <button type="submit" class="btn btn--brand btn--full" id="btn-otp-verify">
+              تأكيد الدخول
+            </button>
+            <div class="resend-row">
+              <button type="button" class="text-btn" id="btn-otp-resend">إعادة إرسال الرمز</button>
+              <span class="muted-small" id="txt-otp-cooldown"></span>
+            </div>
+          </form>
+
+          <div class="auth-session-note">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            <span id="txt-session-note">
+              لحماية بياناتك المالية، تُحفظ جلسة الفوترة مؤقتاً في نافذة المتصفح الحالية فقط وتُمسح فور إغلاق التبويب.
+            </span>
+          </div>
+        </section>
+
+        <!-- STEP 2 & STEP 3: Authenticated Workspace Context + Active Subscription OR Plan Picker -->
+        <div id="view-authenticated" hidden>
+          <!-- Verified Workspace Identity Banner -->
+          <section class="workspace-banner" id="workspace-banner-slot" aria-live="polite"></section>
+
+          <!-- Critical Collaborator / Employee Empty-Workspace Guard -->
+          <section id="collaborator-guard-slot" hidden></section>
+
+          <!-- Active Paid Subscription Management Dashboard (Blocks Double-Billing + 1-Click Cancel) -->
+          <section id="active-plan-slot" hidden></section>
+
+          <!-- Server-Locked Regional Plan Picker & Official Gateway Checkout -->
+          <section id="plan-picker-slot" hidden></section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="billing-footer">
+      <div class="billing-container footer-row">
+        <span class="footer-brand">onebase<span class="dot">.</span></span>
+        <div class="footer-links">
+          <a href="../terms/" id="link-footer-terms">شروط الاستخدام والاسترجاع</a>
+          <a href="../privacy/" id="link-footer-privacy">سياسة الخصوصية</a>
+          <a href="mailto:support@onebasepay.com">support@onebasepay.com</a>
+        </div>
+        <span class="footer-copy" id="txt-footer-copy">© 2026 Onebase. جميع الحقوق محفوظة.</span>
+      </div>
+    </footer>
+
+    <script src="../site-config.js?v=21"></script>
+    <script
+      src="../assets/vendor/supabase.min.js?v=21"
+      integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK"
+    ></script>
+    <script src="./billing.js?v=21"></script>
+  </body>
+</html>

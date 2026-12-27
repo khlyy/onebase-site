@@ -1,12 +1,94 @@
 /**
  * onebase. Lightweight Conversion Analytics (PostHog-first + optional Clarity / GA4)
  * - Zero-op when no key is set in window.ONEBASE_CONFIG or on localhost preview.
- * - Captures 6 core funnel events + automatic UTM & language attribution.
+ * - Strictly strips PII, auth tokens, and payment gateway callback parameters
+ *   (SENSITIVE_PARAMS) before any URL or event payload reaches PostHog / GA4 / Clarity.
  */
+
+export const SENSITIVE_PARAMS = [
+  'token',
+  'invite',
+  'access_token',
+  'refresh_token',
+  'id_token',
+  'token_hash',
+  'code',
+  'secret',
+  'key',
+  'renew_token',
+  'email',
+  'phone',
+  'hint',
+  'order_id',
+  'session_id',
+  'transaction_id',
+  'merchant_order_id',
+  'hmac',
+];
+
+const SENSITIVE_PARAM_SET = new Set(SENSITIVE_PARAMS.map((k) => k.toLowerCase()));
 
 let initialized = false;
 let currentLang = 'en';
 let posthogReady = false;
+
+export function sanitizeAnalyticsUrl(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== 'string') return rawUrl;
+  try {
+    const base = typeof location !== 'undefined' ? location.origin : 'https://onebasepay.com';
+    const parsed = new URL(rawUrl, base);
+    for (const key of Array.from(parsed.searchParams.keys())) {
+      if (SENSITIVE_PARAM_SET.has(key.toLowerCase())) {
+        parsed.searchParams.delete(key);
+      }
+    }
+    if (parsed.hash && parsed.hash.length > 1) {
+      const rawHash = parsed.hash.slice(1);
+      if (rawHash.includes('=')) {
+        const hashParams = new URLSearchParams(rawHash);
+        let changed = false;
+        for (const key of Array.from(hashParams.keys())) {
+          if (SENSITIVE_PARAM_SET.has(key.toLowerCase())) {
+            hashParams.delete(key);
+            changed = true;
+          }
+        }
+        if (changed) {
+          const nextHash = hashParams.toString();
+          parsed.hash = nextHash ? `#${nextHash}` : '';
+        }
+      }
+    }
+    return parsed.toString();
+  } catch {
+    return rawUrl.split('?')[0].split('#')[0];
+  }
+}
+
+function scrubCurrentLocationIfNeeded() {
+  try {
+    const current = window.location.href;
+    const cleaned = sanitizeAnalyticsUrl(current);
+    if (cleaned && cleaned !== current) {
+      window.history.replaceState(window.history.state || {}, '', cleaned);
+    }
+  } catch {
+    // ignore history replacement issues
+  }
+}
+
+function sanitizeEventProps(props = {}) {
+  const clean = {};
+  for (const [k, v] of Object.entries(props)) {
+    if (SENSITIVE_PARAM_SET.has(String(k).toLowerCase())) continue;
+    if (typeof v === 'string' && (v.startsWith('http://') || v.startsWith('https://'))) {
+      clean[k] = sanitizeAnalyticsUrl(v);
+    } else {
+      clean[k] = v;
+    }
+  }
+  return clean;
+}
 
 function isLocalPreview() {
   const h = location.hostname || '';
@@ -89,6 +171,21 @@ function loadPostHog(key, host) {
     capture_pageview: true,
     capture_pageleave: true,
     autocapture: false,
+    sanitize_properties: function (properties) {
+      const next = { ...properties };
+      for (const k of Object.keys(next)) {
+        if (SENSITIVE_PARAM_SET.has(k.toLowerCase())) {
+          delete next[k];
+        }
+      }
+      if (typeof next.$current_url === 'string') {
+        next.$current_url = sanitizeAnalyticsUrl(next.$current_url);
+      }
+      if (typeof next.$referrer === 'string') {
+        next.$referrer = sanitizeAnalyticsUrl(next.$referrer);
+      }
+      return next;
+    },
   });
   posthogReady = true;
 }
@@ -120,7 +217,10 @@ function loadGa4(ga4Id) {
     window.dataLayer.push(arguments);
   };
   window.gtag('js', new Date());
-  window.gtag('config', ga4Id, { anonymize_ip: true });
+  window.gtag('config', ga4Id, {
+    anonymize_ip: true,
+    page_location: sanitizeAnalyticsUrl(window.location.href),
+  });
 }
 
 export function setAnalyticsLang(lang) {
@@ -132,6 +232,7 @@ export function setAnalyticsLang(lang) {
 
 export function initAnalytics(lang) {
   currentLang = lang === 'ar' ? 'ar' : 'en';
+  scrubCurrentLocationIfNeeded();
   if (initialized) return;
   initialized = true;
 
@@ -157,7 +258,7 @@ export function track(eventName, props = {}) {
     lang: currentLang,
     path: location.pathname,
     ...getUtmProps(),
-    ...props,
+    ...sanitizeEventProps(props),
   };
 
   try {

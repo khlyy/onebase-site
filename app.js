@@ -5,8 +5,8 @@
  * - Wires 6-event PostHog/Clarity conversion funnel + UTM capture into Supabase public.waitlist_leads.
  * - Supports 1-flag Store launch switch (window.ONEBASE_CONFIG.betaMode = false).
  */
-import { I18N } from './i18n.js?v=19';
-import { initAnalytics, observeSections, setAnalyticsLang, track } from './analytics.js?v=15';
+import { I18N } from './i18n.js?v=21';
+import { initAnalytics, observeSections, setAnalyticsLang, track } from './analytics.js?v=21';
 
 const DEFAULT_WAITLIST_ENDPOINT = 'https://seowiyqzgdopdrojxbih.supabase.co/rest/v1/waitlist_leads';
 const DEFAULT_SUPABASE_KEY = 'sb_publishable_XO2fRi-i8GFi8s21FqdSiQ_q1fvdy3q';
@@ -120,6 +120,8 @@ function buildLeadSource(base) {
 
 let lang = initialLang();
 let activeMethodIdx = 0;
+let pricingCurrency = 'EGP';
+let pricingCycle = 'monthly';
 let lightboxIndex = -1;
 let lastFocus = null;
 let lastSubmission = null;
@@ -496,6 +498,102 @@ function renderDifference() {
   table.innerHTML = `${head}<tbody>${body}</tbody>`;
 }
 
+function billingRoutePath() {
+  const isNestedLangDir = document.documentElement.dataset.staticLang === 'en';
+  const base = isNestedLangDir ? '../billing/' : './billing/';
+  return lang === 'en' ? `${base}?lang=en` : base;
+}
+
+function renderPricing() {
+  const p = I18N[lang].pricing;
+  if (!p) return;
+
+  const curWrap = document.getElementById('pricing-currencies');
+  if (curWrap) {
+    curWrap.innerHTML = p.currencies
+      .map(
+        (c) =>
+          `<button type="button" role="tab" aria-selected="${
+            c.id === pricingCurrency ? 'true' : 'false'
+          }" class="pricing-cur-btn${
+            c.id === pricingCurrency ? ' is-active' : ''
+          }" data-pricing-currency="${esc(c.id)}">${esc(c.label)}</button>`
+      )
+      .join('');
+  }
+
+  const cycleWrap = document.getElementById('pricing-cycles');
+  if (cycleWrap) {
+    const isAnnual = pricingCycle === 'annual';
+    cycleWrap.innerHTML = `
+      <button type="button" class="pricing-cycle-btn${
+        !isAnnual ? ' is-active' : ''
+      }" data-pricing-cycle="monthly">${esc(p.cycleMonthly)}</button>
+      <button type="button" class="pricing-cycle-btn${
+        isAnnual ? ' is-active' : ''
+      }" data-pricing-cycle="annual"><span>${esc(p.cycleAnnual)}</span><span class="pricing-save-pill">${esc(
+      p.saveBadge
+    )}</span></button>`;
+  }
+
+  const grid = document.getElementById('pricing-grid');
+  if (grid) {
+    const billingHref = billingRoutePath();
+    grid.innerHTML = p.tiers
+      .map((tier) => {
+        const pr = tier.prices[pricingCurrency] || tier.prices.EGP;
+        const amount = pricingCycle === 'annual' ? pr.annual : pr.monthly;
+        const unit =
+          tier.id === 'free'
+            ? p.unitForever
+            : pricingCycle === 'annual'
+              ? p.unitYear
+              : p.unitMonth;
+        const cls = tier.hero ? 'pricing-card pricing-card--hero' : 'pricing-card';
+        const badge = tier.hero
+          ? `<span class="pricing-popular-pill">${esc(p.popularBadge)}</span>`
+          : '';
+        const ctaHref = tier.id === 'free' ? '#early-access' : billingHref;
+        const ctaLabel = tier.id === 'free' ? p.ctaFree : p.ctaPaid;
+        const ctaClass = tier.hero
+          ? 'btn btn--mint btn--full'
+          : tier.id === 'free'
+            ? 'btn btn--outline btn--full'
+            : 'btn btn--brand btn--full';
+        const feats = tier.features
+          .map(
+            (f) =>
+              `<li><span class="pricing-check" aria-hidden="true">${CHECK_SVG}</span><span>${esc(
+                f
+              )}</span></li>`
+          )
+          .join('');
+        return `
+          <article class="${cls}">
+            <div class="pricing-card-top">
+              <div class="pricing-title-row">
+                <h3>${esc(tier.name)}</h3>
+                ${badge}
+              </div>
+              <p class="pricing-desc">${esc(tier.desc)}</p>
+            </div>
+            <div class="pricing-price-block">
+              <div class="pricing-price-line">
+                <strong class="pricing-amount"><bdi>${esc(amount)}</bdi></strong>
+                <span class="pricing-unit"><bdi>${esc(unit)}</bdi></span>
+              </div>
+              <span class="pricing-subnote">${esc(pr.sub)}</span>
+            </div>
+            <ul class="pricing-features">${feats}</ul>
+            <a class="${ctaClass}" href="${esc(ctaHref)}" data-track-cta="pricing_${esc(
+          tier.id
+        )}">${esc(ctaLabel)}</a>
+          </article>`;
+      })
+      .join('');
+  }
+}
+
 function renderFaq() {
   const fq = I18N[lang].faq;
   const list = document.getElementById('faq-list');
@@ -529,6 +627,7 @@ function renderAll() {
   renderUseCases();
   renderFeatures();
   renderDifference();
+  renderPricing();
   renderFaq();
   hydrateLinks();
   syncHeader();
@@ -727,6 +826,28 @@ function bind() {
       return;
     }
 
+    const curBtn = e.target.closest('[data-pricing-currency]');
+    if (curBtn) {
+      const nextCur = curBtn.dataset.pricingCurrency;
+      if (nextCur && nextCur !== pricingCurrency) {
+        pricingCurrency = nextCur;
+        renderPricing();
+        track('pricing_currency_select', { currency: nextCur });
+      }
+      return;
+    }
+
+    const cycleBtn = e.target.closest('[data-pricing-cycle]');
+    if (cycleBtn) {
+      const nextCycle = cycleBtn.dataset.pricingCycle;
+      if (nextCycle && nextCycle !== pricingCycle) {
+        pricingCycle = nextCycle;
+        renderPricing();
+        track('pricing_cycle_select', { cycle: nextCycle });
+      }
+      return;
+    }
+
     const trigger = e.target.closest('[data-lightbox-shot]');
     if (trigger) {
       const idx = gallery().findIndex((item) => item.shot === trigger.dataset.lightboxShot);
@@ -833,4 +954,4 @@ function bind() {
 initAnalytics(lang);
 bind();
 renderAll();
-observeSections(['ai-flow', 'use-cases', 'features', 'difference', 'faq', 'early-access']);
+observeSections(['ai-flow', 'use-cases', 'features', 'difference', 'pricing', 'faq', 'early-access']);

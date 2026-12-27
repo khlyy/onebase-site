@@ -1,44 +1,66 @@
-# Launching `onebase.` on Your New Domain
+# Launching & Hardening `onebase.` (`onebasepay.com`)
 
-`website/` is a self-contained, zero-build static site (`index.html`, `styles.css`, `main.js`, `demo.js`, `i18n.js`, `site-config.js`, and `assets/`). You can deploy it directly to **Cloudflare Pages**, **Vercel**, or **Netlify** in under two minutes with zero build tools required.
-
----
-
-## 1. Before You Go Live — Update `website/site-config.js`
-
-Open [`site-config.js`](./site-config.js) and set your live values:
-
-- **`domain`**: Set your registered domain (e.g., `https://useonebase.com` or `https://onebase.eg`), and update `<link rel="canonical">` + `og:url` / `og:image` in [`index.html`](./index.html) to match.
-- **`testflightUrl`**: Paste your public TestFlight beta invite link (App Store Connect App ID `6838113894` is already configured in `eas.json`).
-- **`androidBetaUrl`**: Paste your Google Play Internal/Open Testing link or signed APK download URL.
-- **`whatsappNumber`**: Add your WhatsApp Business number in international digits without `+` (e.g., `201012345678`).
-- **`waitlistEndpoint`** *(optional)*: Point to a Cloudflare Worker, Formspree URL, or a Supabase Edge Function to capture waitlist leads in your database. Until configured, the form validates submissions cleanly and persists confirmation locally so testers never hit a dead endpoint.
+`onebase-site` is a zero-build static site (`index.html`, `en/index.html`, `billing/`, `privacy/`, `terms/`, `join/`, `styles.css`, `app.js`, `i18n.js`, `analytics.js`, `site-config.js`, and `assets/`).
 
 ---
 
-## 2. Deploy Options (Pick Any One)
+## 1. Before You Go Live — Verify `site-config.js`
 
-### Option A: Cloudflare Pages (Recommended — Fastest MENA Edge & Zero Config)
-1. Go to **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git** (or drag-and-drop the `website/` folder via **Direct Upload**).
-2. Set **Build command**: *(leave blank)* · **Build output directory**: `website`.
-3. Open **Custom domains → Set up a custom domain** and enter your domain (`yourdomain.com` + `www.yourdomain.com`). Cloudflare automatically provisions SSL/TLS and enforces HTTPS.
-4. Security headers (`_headers`) and `/ar` / `/en` redirects (`_redirects`) work automatically.
+Open [`site-config.js`](./site-config.js) and confirm your live values:
 
-### Option B: Vercel
-1. Import the repository or run `npx vercel website --prod`.
-2. Set **Root Directory** to `website` and **Framework Preset** to `Other` (no build command).
-3. Under **Project Settings → Domains**, add your custom domain and point your registrar's `A` (`76.76.21.21`) and `CNAME` (`cname.vercel-dns.com`) records.
-4. `vercel.json` handles clean URLs, caching, security headers, and `/ar` / `/en` redirects automatically.
-
-### Option C: Netlify
-1. Drag-and-drop `website/` into **Netlify Drop**, or connect Git with **Publish directory**: `website` (no build command).
-2. Add your custom domain under **Domain Management** and follow Netlify's DNS CNAME/ALIAS instructions.
+- **`domain`**: `https://onebasepay.com`
+- **`testflightUrl`**: Public TestFlight beta invite link (App Store Connect App ID `6838113894`).
+- **`androidGoogleGroupUrl` & `androidPlayTestingUrl`**: Google Play Closed Testing opt-in links (`com.onebase.ledger`).
+- **`betaMode`**: Flip to `false` and populate `appStoreUrl` / `playStoreUrl` once official Store listings go live.
 
 ---
 
-## 3. Domain Name Directions (If Still Selecting One)
+## 2. Mandatory Cloudflare Security Headers Rule for `/billing*`
 
-Short, clean domains aligned with the lowercase **`onebase.`** identity:
-- `onebase.app` / `onebase.co` / `onebase.eg`
-- `useonebase.com` / `getonebase.com` / `tryonebase.com`
-- `onebaseledger.com` / `onebasehq.com`
+> **CRITICAL:** GitHub Pages ignores `_headers` and `vercel.json` at runtime. Because `onebasepay.com` sits behind Cloudflare DNS/Proxy, you **MUST** configure a **Cloudflare Response Header Transform Rule** on the `onebasepay.com` zone before enabling `/billing` in production (or deploy directly to **Cloudflare Pages**, which enforces [`_headers`](./_headers) automatically).
+
+### Step-by-Step Cloudflare Dashboard Setup (2 Minutes)
+
+1. Open **Cloudflare Dashboard → `onebasepay.com` → Rules → Transform Rules → Modify Response Header → Create rule**.
+2. **Rule name**: `Harden /billing Portal (CSP + Anti-Clickjacking + No-Store)`
+3. **When incoming requests match** (select *Custom filter expression* → *Edit expression*):
+   ```txt
+   (http.host eq "onebasepay.com" and starts_with(http.request.uri.path, "/billing"))
+   ```
+4. Under **Then → Modify response header**, add the following **Set static** operations:
+
+| Operation | Header Name | Value |
+| :--- | :--- | :--- |
+| **Set static** | `Content-Security-Policy` | `default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://seowiyqzgdopdrojxbih.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://checkout.stripe.com https://billing.stripe.com https://accept.paymob.com;` |
+| **Set static** | `X-Frame-Options` | `DENY` |
+| **Set static** | `Cache-Control` | `no-store, max-age=0` |
+| **Set static** | `Referrer-Policy` | `no-referrer` |
+| **Set static** | `X-Content-Type-Options` | `nosniff` |
+| **Set static** | `Permissions-Policy` | `camera=(), microphone=(), geolocation=(), payment=()` |
+
+5. Click **Deploy** and verify from terminal:
+   ```bash
+   curl -sI https://onebasepay.com/billing/ | grep -iE 'content-security-policy|x-frame-options|cache-control|referrer-policy'
+   ```
+
+### Why `script-src 'self'` & `style-src 'self'` Work Cleanly on `/billing/`
+- `@supabase/supabase-js` (`2.118.0`) is vendored locally at [`assets/vendor/supabase.min.js`](./assets/vendor/supabase.min.js) with SHA-384 Subresource Integrity (`integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK"`).
+- [`billing/index.html`](./billing/index.html) contains **zero** inline `<script>` or `<style>` blocks and **zero** third-party analytics trackers.
+- Billing auth sessions are scoped strictly to `window.sessionStorage` (`sb-onebase-billing-session`) and never touch `window.localStorage`.
+
+---
+
+## 3. Deploy Options
+
+### Option A: Cloudflare Pages (Recommended — Native `_headers` + Fastest MENA Edge)
+1. Go to **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**.
+2. Set **Build command**: *(leave blank)* · **Build output directory**: `/`.
+3. Attach `onebasepay.com` under **Custom domains**. [`_headers`](./_headers) and [`_redirects`](./_redirects) apply automatically.
+
+### Option B: GitHub Pages + Cloudflare Proxy
+1. Keep GitHub Pages connected to `main` with [`CNAME`](./CNAME) (`onebasepay.com`).
+2. Ensure Cloudflare DNS proxy (orange cloud) is enabled and the Section 2 Transform Rule above is active.
+
+### Option C: Vercel
+1. Import repository with **Framework Preset**: `Other` (no build command).
+2. [`vercel.json`](./vercel.json) applies `/billing/*` security headers, `/assets/*` immutable caching, and `/ar` redirects automatically.

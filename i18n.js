@@ -34,6 +34,7 @@ export const I18N = {
       "useCases": "Use Cases",
       "features": "Features",
       "difference": "Compare",
+      "pricing": "Pricing",
       "faq": "FAQ",
       "cta": "Try Free Beta",
       "langToggle": "العربية",
@@ -354,6 +355,98 @@ export const I18N = {
         }
       ]
     },
+    "pricing": {
+      "heading": "Transparent regional pricing. Start with 30 days free.",
+      "lead": "Every new workspace starts with a 30-day no-card Team launch trial — and drops gracefully to Free Forever with 100% Zero-Hostage data ownership.",
+      "offerBadge": "Launch Offer: 30-Day Free Full Team Trial — No Card Required",
+      "cycleMonthly": "Monthly",
+      "cycleAnnual": "Annual",
+      "saveBadge": "2 Months Free",
+      "currencies": [
+        { "id": "EGP", "label": "EGP (Egypt)" },
+        { "id": "SAR", "label": "SAR (KSA)" },
+        { "id": "AED", "label": "AED (UAE)" },
+        { "id": "USD", "label": "USD (Global)" }
+      ],
+      "unitForever": "forever",
+      "unitMonth": "/ month",
+      "unitYear": "/ year",
+      "popularBadge": "Most Popular",
+      "ctaFree": "Start Free",
+      "ctaPaid": "Manage & Upgrade Workspace",
+      "guarantee": "Zero-Hostage Data Guarantee: Historical projects, team custody settlements, receipts, and client A4 PDFs stay unlocked and exportable forever — even on Free. Cancel auto-renewal in 1 click anytime.",
+      "tiers": [
+        {
+          "id": "free",
+          "name": "Free Forever",
+          "desc": "Unlimited manual ledgers & client A4 PDFs for solo founders getting started.",
+          "prices": {
+            "EGP": { "monthly": "0 EGP", "annual": "0 EGP", "sub": "No card required" },
+            "SAR": { "monthly": "0 SAR", "annual": "0 SAR", "sub": "No card required" },
+            "AED": { "monthly": "0 AED", "annual": "0 AED", "sub": "No card required" },
+            "USD": { "monthly": "$0", "annual": "$0", "sub": "No card required" }
+          },
+          "features": [
+            "Unlimited projects & manual entries",
+            "Unlimited WhatsApp A4 PDF statements",
+            "AI Welcome Pack: 10 Voice + 15 OCR (then 2 + 3/mo)",
+            "30-day Insights & 1 receipt photo per entry"
+          ]
+        },
+        {
+          "id": "pro",
+          "name": "Pro Solo",
+          "desc": "High-volume AI entry, custom-branded PDFs, and full-history Insights for solo operators.",
+          "prices": {
+            "EGP": { "monthly": "249 EGP", "annual": "2,490 EGP", "sub": "Quarterly pass: 699 EGP" },
+            "SAR": { "monthly": "49 SAR", "annual": "490 SAR", "sub": "Apple Pay & Mada / Cards" },
+            "AED": { "monthly": "49 AED", "annual": "490 AED", "sub": "Apple Pay & Cards" },
+            "USD": { "monthly": "$12.99", "annual": "$129", "sub": "Cards, Apple Pay & Google Pay" }
+          },
+          "features": [
+            "1 Owner workspace & unlimited projects",
+            "70 AI Voice + 150 AI Receipt/InstaPay scans/mo",
+            "Custom company logo on A4 PDF statements",
+            "Full-history Insights, multi-photo receipts & Excel"
+          ]
+        },
+        {
+          "id": "team",
+          "hero": true,
+          "name": "Team — 3 Seats",
+          "desc": "Live petty-cash custody, scoped team roles, and pooled AI for field & brand teams.",
+          "prices": {
+            "EGP": { "monthly": "499 EGP", "annual": "4,990 EGP", "sub": "Quarterly pass: 1,390 EGP" },
+            "SAR": { "monthly": "129 SAR", "annual": "1,290 SAR", "sub": "Apple Pay & Mada / Cards" },
+            "AED": { "monthly": "129 AED", "annual": "1,290 AED", "sub": "Apple Pay & Cards" },
+            "USD": { "monthly": "$34.99", "annual": "$349", "sub": "Cards, Apple Pay & Google Pay" }
+          },
+          "features": [
+            "Up to 3 Team Seats with role-based privacy",
+            "150 AI Voice + 300 AI Receipt/InstaPay scans/mo",
+            "Live team custody reconciliation & tasks",
+            "Custom logo PDFs, multi-photo & full Insights"
+          ]
+        },
+        {
+          "id": "office",
+          "name": "Office — 8 Seats",
+          "desc": "Expanded team seats and pooled AI capacity for multi-site firms and agencies.",
+          "prices": {
+            "EGP": { "monthly": "899 EGP", "annual": "8,990 EGP", "sub": "Quarterly pass: 2,490 EGP" },
+            "SAR": { "monthly": "229 SAR", "annual": "2,290 SAR", "sub": "Apple Pay & Mada / Cards" },
+            "AED": { "monthly": "229 AED", "annual": "2,290 AED", "sub": "Apple Pay & Cards" },
+            "USD": { "monthly": "$59.99", "annual": "$599", "sub": "Cards, Apple Pay & Google Pay" }
+          },
+          "features": [
+            "Up to 8 Team Seats across assigned projects",
+            "350 AI Voice + 700 AI Receipt/InstaPay scans/mo",
+            "Priority onboarding & WhatsApp support",
+            "Everything in Team with higher team capacity"
+          ]
+        }
+      ]
+    },
     "faq": {
       "heading": "Common questions about onebase.",
       "items": [
@@ -412,7 +505,9 @@ export const I18N = {
     },
     "footer": {
       "copy": "onebase. Shared AI Cashbook for business expenses, InstaPay transfers, and team custody.",
+      "terms": "Terms of Service",
       "privacy": "Privacy Policy",
+      "billing": "Workspace Billing",
       "switchLang": "التبديل للعربية"
     },
     "lightbox": {
@@ -463,6 +558,7 @@ export const I18N = {
       "useCases": "مناسب لمن",
       "features": "المميزات",
       "difference": "المقارنة",
+      "pricing": "الأسعار",
       "faq": "الأسئلة",
       "cta": "جرّب النسخة التجريبية",
       "langToggle": "English",
@@ -783,6 +879,98 @@ export const I18N = {
         }
       ]
     },
+    "pricing": {
+      "heading": "أسعار إقليمية واضحة.. و30 يوماً تجربة مجانية كاملة.",
+      "lead": "كل مساحة عمل جديدة تبدأ بتجربة مجانية لباقة الفريق لمدة 30 يوماً بدون بطاقة بنكية — ثم تنتقل تلقائياً للباقة المجانية الدائمة مع احتفاظك ببياناتك 100%.",
+      "offerBadge": "عرض الإطلاق: 30 يوماً تجربة مجانية كاملة لباقة الفريق — بدون بطاقة بنكية",
+      "cycleMonthly": "شهري",
+      "cycleAnnual": "سنوي",
+      "saveBadge": "شهران مجاناً",
+      "currencies": [
+        { "id": "EGP", "label": "ج.م (مصر)" },
+        { "id": "SAR", "label": "ر.س (السعودية)" },
+        { "id": "AED", "label": "د.إ (الإمارات)" },
+        { "id": "USD", "label": "USD (عالمي)" }
+      ],
+      "unitForever": "مجاناً للأبد",
+      "unitMonth": "/ شهرياً",
+      "unitYear": "/ سنوياً",
+      "popularBadge": "الأكثر طلباً للفرق",
+      "ctaFree": "ابدأ مجاناً الآن",
+      "ctaPaid": "ترقية وإدارة مساحة العمل",
+      "guarantee": "ضمان ملكية بياناتك 100%: تظل كل مشاريعك السابقة وتسويات العُهد وصور الفواتير وكشوف PDF متاحة للتصفح والتصدير للأبد حتى على الباقة المجانية — مع إلغاء التجديد بضغطة واحدة في أي وقت.",
+      "tiers": [
+        {
+          "id": "free",
+          "name": "المجانية الدائمة (Free)",
+          "desc": "مشاريع وحركات يدوية وكشوف حساب PDF غير محدودة للبداية السريعة.",
+          "prices": {
+            "EGP": { "monthly": "0 ج.م", "annual": "0 ج.م", "sub": "بدون بطاقة بنكية" },
+            "SAR": { "monthly": "0 ر.س", "annual": "0 ر.س", "sub": "بدون بطاقة بنكية" },
+            "AED": { "monthly": "0 د.إ", "annual": "0 د.إ", "sub": "بدون بطاقة بنكية" },
+            "USD": { "monthly": "$0", "annual": "$0", "sub": "بدون بطاقة بنكية" }
+          },
+          "features": [
+            "مشاريع وحركات يدوية غير محدودة",
+            "تصدير كشوف حساب A4 PDF لواتساب بلا حدود",
+            "باقة ترحيب AI: 10 صوت + 15 فاتورة (ثم 2 + 3 شهرياً)",
+            "تحليلات آخر 30 يوماً وصورة إيصال لكل حركة"
+          ]
+        },
+        {
+          "id": "pro",
+          "name": "برو فردي (Pro Solo)",
+          "desc": "حصة ذكاء اصطناعي كبيرة وشعار شركتك على كشوف PDF وتحليلات كل الفترات.",
+          "prices": {
+            "EGP": { "monthly": "249 ج.م", "annual": "2,490 ج.م", "sub": "متاح أيضاً ربع سنوي: 699 ج.م" },
+            "SAR": { "monthly": "49 ر.س", "annual": "490 ر.س", "sub": "بطاقات بنكية و Apple Pay" },
+            "AED": { "monthly": "49 د.إ", "annual": "490 د.إ", "sub": "بطاقات بنكية و Apple Pay" },
+            "USD": { "monthly": "$12.99", "annual": "$129", "sub": "البطاقات و Apple Pay و Google Pay" }
+          },
+          "features": [
+            "مقعد مالك واحد ومشاريع غير محدودة",
+            "70 أمراً صوتياً + 150 مسح فاتورة/إنستاباي شهرياً",
+            "شعار شركتك المخصص على كشوف حساب A4 PDF",
+            "تحليلات كل الفترات + صور متعددة + تصدير Excel"
+          ]
+        },
+        {
+          "id": "team",
+          "hero": true,
+          "name": "باقة الفريق (Team)",
+          "desc": "عُهد الفريق النقدية لايف وصلاحيات واضحة لكل دور وحصة AI مشتركة.",
+          "prices": {
+            "EGP": { "monthly": "499 ج.م", "annual": "4,990 ج.م", "sub": "متاح أيضاً ربع سنوي: 1,390 ج.م" },
+            "SAR": { "monthly": "129 ر.س", "annual": "1,290 ر.س", "sub": "بطاقات بنكية و Apple Pay" },
+            "AED": { "monthly": "129 د.إ", "annual": "1,290 د.إ", "sub": "بطاقات بنكية و Apple Pay" },
+            "USD": { "monthly": "$34.99", "annual": "$349", "sub": "البطاقات و Apple Pay و Google Pay" }
+          },
+          "features": [
+            "حتى 3 مقاعد في الفريق بصلاحيات لكل دور",
+            "150 أمراً صوتياً + 300 مسح فاتورة/إنستاباي شهرياً",
+            "تسوية عُهد الفريق النقدية ومهام المتابعة لايف",
+            "شعار الشركة على PDF + صور متعددة + تحليلات كاملة"
+          ]
+        },
+        {
+          "id": "office",
+          "name": "المكاتب والشركات (Office)",
+          "desc": "سعة مقاعد وذكاء اصطناعي أكبر للمكاتب الهندسية والشركات متعددة المواقع.",
+          "prices": {
+            "EGP": { "monthly": "899 ج.م", "annual": "8,990 ج.م", "sub": "متاح أيضاً ربع سنوي: 2,490 ج.م" },
+            "SAR": { "monthly": "229 ر.س", "annual": "2,290 ر.س", "sub": "بطاقات بنكية و Apple Pay" },
+            "AED": { "monthly": "229 د.إ", "annual": "2,290 د.إ", "sub": "بطاقات بنكية و Apple Pay" },
+            "USD": { "monthly": "$59.99", "annual": "$599", "sub": "البطاقات و Apple Pay و Google Pay" }
+          },
+          "features": [
+            "حتى 8 مقاعد في الفريق بصلاحيات مخصصة للمشاريع",
+            "350 أمراً صوتياً + 700 مسح فاتورة/إنستاباي شهرياً",
+            "أولوية في الدعم الفني وإعداد مساحة العمل",
+            "جميع مزايا باقة الفريق بسعة تشغيلية مضاعفة"
+          ]
+        }
+      ]
+    },
     "faq": {
       "heading": "الأسئلة الشائعة عن onebase.",
       "items": [
@@ -841,7 +1029,9 @@ export const I18N = {
     },
     "footer": {
       "copy": "onebase. دفتر حسابات الشغل ومصاريفي وعُهد الفريق بالذكاء الاصطناعي.",
+      "terms": "شروط الاستخدام",
       "privacy": "سياسة الخصوصية",
+      "billing": "إدارة الاشتراك",
       "switchLang": "Switch to English"
     },
     "lightbox": {
