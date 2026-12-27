@@ -164,21 +164,21 @@
             </button>
           </form>
 
-          <!-- Sub-step 1C: New Account Confirmation Before Sending Signup OTP -->
-          <div id="box-auth-signup-confirm" hidden>
+          <!-- Sub-step 1C: No Existing Account Found (Blocks Typo / Empty Account Creation on /billing/) -->
+          <div id="box-auth-no-account" hidden>
             <div class="target-chip-row">
-              <span class="target-chip" id="txt-signup-target" dir="ltr"></span>
-              <button type="button" class="text-btn" id="btn-signup-change">تغيير</button>
+              <span class="target-chip" id="txt-no-account-target" dir="ltr"></span>
+              <button type="button" class="text-btn" id="btn-no-account-change">تغيير</button>
             </div>
             <div class="notice-box notice-box--sage">
-              <p id="txt-signup-explain"></p>
+              <p id="txt-no-account-explain"></p>
             </div>
-            <button type="button" class="btn btn--brand btn--full mt-sm" id="btn-signup-send-otp">
-              إرسال رمز التحقق وإنشاء مساحة عمل جديدة
-            </button>
-            <button type="button" class="btn btn--outline btn--full mt-xs" id="btn-signup-back">
+            <button type="button" class="btn btn--brand btn--full mt-sm" id="btn-no-account-back">
               تجربة بريد أو رقم موبايل آخر
             </button>
+            <a class="btn btn--outline btn--full mt-xs" id="link-no-account-app" href="../#early-access">
+              تحميل تطبيق onebase لإنشاء حسابك المجاني
+            </a>
           </div>
 
           <!-- Sub-step 1D: 6-Digit OTP Verification -->
@@ -254,6 +254,7 @@
     <script
       src="../assets/vendor/supabase.min.js?v=21"
       integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK"
+      crossorigin="anonymous"
     ></script>
     <script src="./billing.js?v=21"></script>
   </body>

@@ -123,6 +123,10 @@ a {
   margin-block-start: 14px;
 }
 
+.mb-md {
+  margin-block-end: 20px;
+}
+
 /* ---------------------------------------------------------------- Header */
 .billing-header {
   position: sticky;

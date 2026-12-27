@@ -129,9 +129,10 @@
       btnSignIn: 'تسجيل الدخول',
       btnSwitchToOtpEmail: 'إرسال رمز تحقق (6 أرقام) للبريد بدلاً من كلمة المرور',
       btnSwitchToOtpPhone: 'إرسال رمز تحقق (6 أرقام) للموبايل بدلاً من كلمة المرور',
-      signupExplain: 'لم نعثر على مساحة عمل مسجلة بهذا البريد الإلكتروني. إذا كان لديك حساب في التطبيق، تأكد من إدخال نفس البريد أو رقم الموبايل المسجل به، أو أنشئ مساحة عمل جديدة الآن.',
-      btnSignupSendOtp: 'إرسال رمز التحقق وإنشاء مساحة عمل جديدة',
-      btnSignupBack: 'تجربة بريد أو رقم موبايل آخر',
+      noAccountExplain: 'لا يوجد حساب حالي في onebase مسجل بـ ({target}). يُرجى التحقق من البريد الإلكتروني أو رقم الموبايل الظاهر داخل تطبيق onebase على هاتفك (الإعدادات ← الملف الشخصي)، أو إنشاء مساحة عملك المجانية من التطبيق أولاً.',
+      btnNoAccountBack: 'تجربة بريد أو رقم موبايل آخر',
+      btnNoAccountDownload: 'تحميل تطبيق onebase لإنشاء حسابك المجاني',
+      emptyOwnProjectsNote: 'ملاحظة: مساحة العمل هذه تحتوي حالياً على (0 مشاريع). إذا كانت لديك مشاريع مسجلة في تطبيق onebase على هاتفك، تأكد أنك سجّلت الدخول بنفس الحساب المستخدم في التطبيق قبل إتمام الدفع.',
       lblOtp: 'رمز التحقق (6 أرقام)',
       otpSentEmail: 'أرسلنا رمز تحقق مكوناً من 6 أرقام إلى بريدك الإلكتروني. الرمز صالح لمدة 10 دقائق.',
       otpSentPhone: 'أرسلنا رمز تحقق مكوناً من 6 أرقام إلى رقم موبايلك المصري.',
@@ -250,7 +251,7 @@
       methodHeadingEg: 'اختر وسيلة الدفع عبر بوابة Paymob المعتمدة',
       methodsEg: [
         { id: 'card', title: 'بطاقة بنكية أو ميزة', sub: 'خصم مباشر أو ائتمان محلي' },
-        { id: 'instapay', title: 'إنستاباي الرسمي', sub: 'تفعيل فوري عبر Paymob IPN' },
+        { id: 'instapay', title: 'إنستاباي الرسمي', sub: 'ربع سنوي أو سنوي (Paymob IPN)' },
         { id: 'wallet', title: 'محفظة موبايل', sub: 'فودافون / أورانج / اتصالات كاش' },
       ],
       methodHeadingGlobal: 'وسيلة الدفع عبر Stripe الآمنة',
@@ -300,9 +301,10 @@
       btnSignIn: 'Sign In',
       btnSwitchToOtpEmail: 'Send a 6-digit email code instead of password',
       btnSwitchToOtpPhone: 'Send a 6-digit SMS / WhatsApp code instead',
-      signupExplain: 'No existing workspace was found for this email. If you already use onebase on your phone, check the email or mobile number in your app settings — or create a new workspace now.',
-      btnSignupSendOtp: 'Send 6-Digit Code & Create New Workspace',
-      btnSignupBack: 'Try another email or phone number',
+      noAccountExplain: 'No existing Onebase account was found for ({target}). Please verify the exact email address or mobile number shown inside the Onebase mobile app (Settings → Profile), or create your free workspace in the app first.',
+      btnNoAccountBack: 'Try another email or phone number',
+      btnNoAccountDownload: 'Download Onebase App to create your free workspace',
+      emptyOwnProjectsNote: 'Note: This workspace currently has 0 projects. If you already track projects in the Onebase mobile app, double-check that you signed in with the exact same account before completing payment.',
       lblOtp: 'Verification code (6 digits)',
       otpSentEmail: 'We sent a 6-digit verification code to your email. Valid for 10 minutes.',
       otpSentPhone: 'We sent a 6-digit verification code to your Egyptian mobile number.',
@@ -421,7 +423,7 @@
       methodHeadingEg: 'Choose Paymob Egypt Payment Method',
       methodsEg: [
         { id: 'card', title: 'Local Card & Meeza', sub: 'Egyptian Debit or Credit Card' },
-        { id: 'instapay', title: 'Official InstaPay', sub: 'Instant Paymob IPN confirmation' },
+        { id: 'instapay', title: 'Official InstaPay', sub: 'Quarterly or Annual (Paymob IPN)' },
         { id: 'wallet', title: 'Mobile Wallet', sub: 'Vodafone / Orange / Etisalat Cash' },
       ],
       methodHeadingGlobal: 'Secure Payment via Stripe',
@@ -480,10 +482,9 @@
   var state = {
     lang: 'ar',
     session: null,
-    authStep: 'identifier', // 'identifier' | 'password' | 'signup_confirm' | 'otp'
+    authStep: 'identifier', // 'identifier' | 'password' | 'no_account' | 'otp'
     authKind: null, // 'email' | 'phone'
     authTarget: '',
-    authMode: 'signin', // 'signin' | 'signup'
     otpTransactionId: '',
     otpSignature: '',
     resendUntilMs: 0,
@@ -772,15 +773,11 @@
   /* ---------------------------------------------------------------- Billing Context Normalization */
   function extractUserPhoneOrEmailLabel(user) {
     if (!user) return '';
-    var meta = user.user_metadata || {};
     if (user.email && !isSyntheticPhoneEmail(user.email)) {
       return user.email;
     }
     if (user.phone) {
       return user.phone.charAt(0) === '+' ? user.phone : '+' + user.phone;
-    }
-    if (meta.phone) {
-      return String(meta.phone);
     }
     if (user.email && isSyntheticPhoneEmail(user.email)) {
       var m = /^phone_(\d+)@phone\.safy\.app$/i.exec(user.email);
@@ -789,17 +786,14 @@
     return '';
   }
 
-  function hasVerifiedEgyptianPhone(user, rawCtx) {
-    var candidates = [
-      rawCtx && rawCtx.verified_phone,
-      rawCtx && rawCtx.phone,
-      user && user.phone,
-      user && user.user_metadata && user.user_metadata.phone,
-    ];
-    for (var i = 0; i < candidates.length; i += 1) {
-      if (candidates[i] && normalizeEgyptianPhone(candidates[i])) {
-        return true;
-      }
+  function hasVerifiedEgyptianPhoneFallback(user, rawCtx) {
+    // NEVER inspect client-writable user_metadata for phone verification.
+    // Only accept server RPC verified_phone, GoTrue verified user.phone, or GoTrue synthetic phone email.
+    if (rawCtx && rawCtx.verified_phone && normalizeEgyptianPhone(rawCtx.verified_phone)) {
+      return true;
+    }
+    if (user && user.phone && normalizeEgyptianPhone(user.phone)) {
+      return true;
     }
     if (user && user.email && /^phone_201[0125]\d{8}@phone\.safy\.app$/i.test(user.email)) {
       return true;
@@ -808,6 +802,9 @@
   }
 
   function normalizeBillingContext(rawCtx, rawEnt, user) {
+    var hasServerCtx = Boolean(
+      rawCtx && (Array.isArray(rawCtx) ? rawCtx.length > 0 : Object.keys(rawCtx).length > 0)
+    );
     var ctx = Array.isArray(rawCtx) ? rawCtx[0] || {} : rawCtx || {};
     var ent = Array.isArray(rawEnt) ? rawEnt[0] || {} : rawEnt || {};
     var sub = ctx.subscription || ctx.entitlement || {};
@@ -852,22 +849,33 @@
       ? rawEmployers
           .map(function (item) {
             if (!item) return null;
-            if (typeof item === 'string') return item.trim();
-            var label =
-              (state.lang === 'ar'
-                ? item.workspace_name_ar ||
-                  item.owner_name_ar ||
-                  item.workspace_name ||
-                  item.owner_name ||
-                  item.workspace_name_en ||
-                  item.owner_name_en
-                : item.workspace_name_en ||
-                  item.owner_name_en ||
-                  item.workspace_name ||
-                  item.owner_name ||
-                  item.workspace_name_ar ||
-                  item.owner_name_ar) || '';
-            return String(label).trim() || null;
+            if (typeof item === 'string') {
+              var clean = item.trim();
+              return clean ? { ar: clean, en: clean } : null;
+            }
+            var labelAr = String(
+              item.workspace_name_ar ||
+                item.owner_name_ar ||
+                item.workspace_name ||
+                item.owner_name ||
+                item.workspace_name_en ||
+                item.owner_name_en ||
+                ''
+            ).trim();
+            var labelEn = String(
+              item.workspace_name_en ||
+                item.owner_name_en ||
+                item.workspace_name ||
+                item.owner_name ||
+                item.workspace_name_ar ||
+                item.owner_name_ar ||
+                ''
+            ).trim();
+            if (!labelAr && !labelEn) return null;
+            return {
+              ar: labelAr || labelEn,
+              en: labelEn || labelAr,
+            };
           })
           .filter(Boolean)
       : [];
@@ -931,12 +939,12 @@
         ''
     ).toUpperCase();
 
-    var egEligible =
-      serverCur === 'EGP' ||
-      ctx.is_egypt_verified === true ||
-      ctx.is_egypt_eligible === true ||
-      String(ctx.payment_provider || ctx.gateway || '').toLowerCase() === 'paymob' ||
-      hasVerifiedEgyptianPhone(user, ctx);
+    var egEligible = hasServerCtx
+      ? serverCur === 'EGP' ||
+        ctx.is_egypt_verified === true ||
+        ctx.is_egypt_eligible === true ||
+        String(ctx.payment_provider || ctx.gateway || '').toLowerCase() === 'paymob'
+      : hasVerifiedEgyptianPhoneFallback(user, ctx);
 
     var resolvedCurrency = 'USD';
     if (DISPLAY_CATALOG[serverCur]) {
@@ -1139,7 +1147,7 @@
     var emailRes = await callEdgeFunction('email-auth', {
       action: 'send',
       email: state.authTarget,
-      mode: state.authMode,
+      mode: 'signin',
       lang: state.lang,
     });
     if (!emailRes.ok || !emailRes.data.transactionId) {
@@ -1188,19 +1196,17 @@
       state.authTarget = lookupIdentifier;
       var route = lookup.data.route || 'signin_otp';
 
+      // Security W1: NEVER create brand-new empty accounts on /billing/ (neither email nor phone)
+      if (route === 'signup') {
+        state.authStep = 'no_account';
+        return;
+      }
+
       if (route === 'signin_password' || lookup.data.hasPassword === true) {
-        state.authMode = 'signin';
         state.authStep = 'password';
         return;
       }
 
-      if (state.authKind === 'email' && route === 'signup') {
-        state.authMode = 'signup';
-        state.authStep = 'signup_confirm';
-        return;
-      }
-
-      state.authMode = route === 'signup' ? 'signup' : 'signin';
       await dispatchOtpForCurrentTarget();
     } catch (_) {
       showAlert('error', '', t.errNetwork);
@@ -1275,7 +1281,7 @@
           : await callEdgeFunction('email-auth', {
               action: 'verify',
               email: state.authTarget,
-              mode: state.authMode,
+              mode: 'signin',
               lang: state.lang,
               transactionId: state.otpTransactionId,
               otp: otp,
@@ -1380,11 +1386,18 @@
     renderAuthenticatedViews();
 
     try {
+      var effectivePaymentMethod =
+        ctx.provider === 'paymob' ? state.selectedPaymentMethod : 'card';
+      var effectiveInterval =
+        effectivePaymentMethod === 'instapay' && state.selectedInterval === 'monthly'
+          ? 'quarterly'
+          : state.selectedInterval;
+
       var payload = {
         workspaceOwnerId: ctx.workspaceOwnerId,
         planTier: state.selectedTier,
-        billingInterval: state.selectedInterval,
-        paymentMethod: ctx.provider === 'paymob' ? state.selectedPaymentMethod : 'card',
+        billingInterval: effectiveInterval,
+        paymentMethod: effectivePaymentMethod,
       };
       if (cleanReceiptEmail) {
         payload.billingEmail = cleanReceiptEmail;
@@ -1528,11 +1541,12 @@
 
     document.getElementById('lbl-password').textContent = t.lblPassword;
     document.getElementById('btn-pw-change').textContent = t.btnChange;
-    document.getElementById('btn-signup-change').textContent = t.btnChange;
+    document.getElementById('btn-no-account-change').textContent = t.btnChange;
     document.getElementById('btn-otp-change').textContent = t.btnChange;
-    document.getElementById('txt-signup-explain').textContent = t.signupExplain;
-    document.getElementById('btn-signup-send-otp').textContent = t.btnSignupSendOtp;
-    document.getElementById('btn-signup-back').textContent = t.btnSignupBack;
+    document.getElementById('btn-no-account-back').textContent = t.btnNoAccountBack;
+    var dlLink = document.getElementById('link-no-account-app');
+    dlLink.textContent = t.btnNoAccountDownload;
+    dlLink.setAttribute('href', state.lang === 'ar' ? '../#early-access' : '../en/#early-access');
     document.getElementById('lbl-otp').textContent = t.lblOtp;
     document.getElementById('btn-otp-resend').textContent = t.btnResendOtp;
     document.getElementById('txt-session-note').textContent = t.sessionNote;
@@ -1571,14 +1585,14 @@
     var t = COPY[state.lang];
     var isId = state.authStep === 'identifier';
     var isPw = state.authStep === 'password';
-    var isSignup = state.authStep === 'signup_confirm';
+    var isNoAccount = state.authStep === 'no_account';
     var isOtp = state.authStep === 'otp';
 
     document.getElementById('auth-oauth-group').hidden = !isId;
     document.getElementById('auth-divider').hidden = !isId;
     document.getElementById('form-auth-identifier').hidden = !isId;
     document.getElementById('form-auth-password').hidden = !isPw;
-    document.getElementById('box-auth-signup-confirm').hidden = !isSignup;
+    document.getElementById('box-auth-no-account').hidden = !isNoAccount;
     document.getElementById('form-auth-otp').hidden = !isOtp;
 
     document.getElementById('btn-oauth-google').disabled = state.busy;
@@ -1598,8 +1612,9 @@
     btnSwitchOtp.textContent =
       state.authKind === 'phone' ? t.btnSwitchToOtpPhone : t.btnSwitchToOtpEmail;
 
-    document.getElementById('txt-signup-target').textContent = state.authTarget;
-    document.getElementById('btn-signup-send-otp').disabled = state.busy;
+    document.getElementById('txt-no-account-target').textContent = state.authTarget;
+    document.getElementById('txt-no-account-explain').textContent =
+      t.noAccountExplain.replace('{target}', state.authTarget || '');
 
     document.getElementById('txt-otp-target').textContent = state.authTarget;
     document.getElementById('txt-otp-sent-note').textContent =
@@ -1728,18 +1743,39 @@
 
   function renderCollaboratorGuard(ctx, t) {
     var slot = document.getElementById('collaborator-guard-slot');
-    var shouldWarn =
+    var hasEmployerWarning =
       ctx.ownProjectCount === 0 &&
       ctx.employerWorkspaces.length > 0 &&
       !ctx.isActivePaidSubscription;
 
-    if (!shouldWarn) {
+    var hasEmptyPersonalNotice =
+      ctx.ownProjectCount === 0 &&
+      ctx.employerWorkspaces.length === 0 &&
+      !ctx.isActivePaidSubscription;
+
+    if (!hasEmployerWarning && !hasEmptyPersonalNotice) {
       slot.hidden = true;
       slot.replaceChildren();
       return false;
     }
 
-    var employersStr = ctx.employerWorkspaces.join(' ، ');
+    if (hasEmptyPersonalNotice) {
+      slot.replaceChildren(
+        el('div', { className: 'notice-box notice-box--sage mb-md' }, [
+          el('p', null, t.emptyOwnProjectsNote),
+        ])
+      );
+      slot.hidden = false;
+      return false;
+    }
+
+    var employersStr = ctx.employerWorkspaces
+      .map(function (emp) {
+        if (typeof emp === 'string') return emp;
+        return state.lang === 'ar' ? emp.ar : emp.en;
+      })
+      .filter(Boolean)
+      .join(state.lang === 'ar' ? ' ، ' : ', ');
     var chk = el('input', {
       type: 'checkbox',
       id: 'chk-collaborator-confirm',
@@ -1982,6 +2018,9 @@
             'interval-btn' + (state.selectedInterval === iv ? ' is-active' : ''),
           onClick: function () {
             state.selectedInterval = iv;
+            if (iv === 'monthly' && state.selectedPaymentMethod === 'instapay') {
+              state.selectedPaymentMethod = 'card';
+            }
             renderPlanPicker(ctx, t, isLockedByCollaboratorGuard);
           },
         },
@@ -2095,6 +2134,9 @@
               (state.selectedPaymentMethod === m.id ? ' is-active' : ''),
             onClick: function () {
               state.selectedPaymentMethod = m.id;
+              if (m.id === 'instapay' && state.selectedInterval === 'monthly') {
+                state.selectedInterval = 'quarterly';
+              }
               renderPlanPicker(ctx, t, isLockedByCollaboratorGuard);
             },
           },
@@ -2358,10 +2400,10 @@
       .getElementById('btn-pw-change')
       .addEventListener('click', resetAuthToIdentifier);
     document
-      .getElementById('btn-signup-change')
+      .getElementById('btn-no-account-change')
       .addEventListener('click', resetAuthToIdentifier);
     document
-      .getElementById('btn-signup-back')
+      .getElementById('btn-no-account-back')
       .addEventListener('click', resetAuthToIdentifier);
     document
       .getElementById('btn-otp-change')
@@ -2375,26 +2417,6 @@
         state.busy = true;
         renderAuthStep();
         try {
-          state.authMode = 'signin';
-          await dispatchOtpForCurrentTarget();
-        } catch (_) {
-          showAlert('error', '', COPY[state.lang].errNetwork);
-        } finally {
-          state.busy = false;
-          renderAuthStep();
-          focusCurrentAuthInput();
-        }
-      });
-
-    document
-      .getElementById('btn-signup-send-otp')
-      .addEventListener('click', async function () {
-        if (state.busy) return;
-        clearAlert();
-        state.busy = true;
-        renderAuthStep();
-        try {
-          state.authMode = 'signup';
           await dispatchOtpForCurrentTarget();
         } catch (_) {
           showAlert('error', '', COPY[state.lang].errNetwork);

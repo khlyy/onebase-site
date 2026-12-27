@@ -31,7 +31,7 @@ Open [`site-config.js`](./site-config.js) and confirm your live values:
 
 | Operation | Header Name | Value |
 | :--- | :--- | :--- |
-| **Set static** | `Content-Security-Policy` | `default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://seowiyqzgdopdrojxbih.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://checkout.stripe.com https://billing.stripe.com https://accept.paymob.com;` |
+| **Set static** | `Content-Security-Policy` | `default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://seowiyqzgdopdrojxbih.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://checkout.stripe.com https://billing.stripe.com https://pay.stripe.com https://accept.paymob.com;` |
 | **Set static** | `X-Frame-Options` | `DENY` |
 | **Set static** | `Cache-Control` | `no-store, max-age=0` |
 | **Set static** | `Referrer-Policy` | `no-referrer` |
