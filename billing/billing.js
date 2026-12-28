@@ -64,7 +64,7 @@
       provider: 'paymob',
       intervals: ['monthly', 'quarterly', 'annual'],
       prices: {
-        pro: { monthly: '249', quarterly: '699', annual: '2,490' },
+        pro: { monthly: '199', quarterly: '549', annual: '1,990' },
         team: { monthly: '499', quarterly: '1,390', annual: '4,990' },
         office: { monthly: '899', quarterly: '2,490', annual: '8,990' },
       },

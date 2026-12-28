@@ -356,9 +356,9 @@ export const I18N = {
       ]
     },
     "pricing": {
-      "heading": "Transparent regional pricing. Start with 30 days free.",
-      "lead": "Every new workspace starts with a 30-day no-card Team launch trial — and drops gracefully to Free Forever with 100% Zero-Hostage data ownership.",
-      "offerBadge": "Launch Offer: 30-Day Free Full Team Trial — No Card Required",
+      "heading": "Transparent regional pricing. Start with 14 days free.",
+      "lead": "Every new workspace starts with a 14-day no-card Team trial — and drops gracefully to Free with 100% Zero-Hostage data ownership.",
+      "offerBadge": "Launch Offer: 14-Day Free Full Team Trial — No Card Required",
       "cycleMonthly": "Monthly",
       "cycleAnnual": "Annual",
       "saveBadge": "2 Months Free",
@@ -379,7 +379,7 @@ export const I18N = {
         {
           "id": "free",
           "name": "Free Forever",
-          "desc": "Unlimited manual ledgers & client A4 PDFs for solo founders getting started.",
+          "desc": "1 active project, 25 entries/mo & starter AI for solo founders getting started.",
           "prices": {
             "EGP": { "monthly": "0 EGP", "annual": "0 EGP", "sub": "No card required" },
             "SAR": { "monthly": "0 SAR", "annual": "0 SAR", "sub": "No card required" },
@@ -387,9 +387,9 @@ export const I18N = {
             "USD": { "monthly": "$0", "annual": "$0", "sub": "No card required" }
           },
           "features": [
-            "Unlimited projects & manual entries",
+            "1 active project & up to 25 entries/mo",
             "Unlimited WhatsApp A4 PDF statements",
-            "AI Welcome Pack: 10 Voice + 15 OCR (then 2 + 3/mo)",
+            "10 AI Voice + 10 AI Receipt scans/mo",
             "30-day Insights & 1 receipt photo per entry"
           ]
         },
@@ -398,7 +398,7 @@ export const I18N = {
           "name": "Pro Solo",
           "desc": "High-volume AI entry, custom-branded PDFs, and full-history Insights for solo operators.",
           "prices": {
-            "EGP": { "monthly": "249 EGP", "annual": "2,490 EGP", "sub": "Quarterly pass: 699 EGP" },
+            "EGP": { "monthly": "199 EGP", "annual": "1,990 EGP", "sub": "Quarterly pass: 549 EGP" },
             "SAR": { "monthly": "49 SAR", "annual": "490 SAR", "sub": "Apple Pay & Mada / Cards" },
             "AED": { "monthly": "49 AED", "annual": "490 AED", "sub": "Apple Pay & Cards" },
             "USD": { "monthly": "$12.99", "annual": "$129", "sub": "Cards, Apple Pay & Google Pay" }
@@ -880,9 +880,9 @@ export const I18N = {
       ]
     },
     "pricing": {
-      "heading": "أسعار إقليمية واضحة.. و30 يوماً تجربة مجانية كاملة.",
-      "lead": "كل مساحة عمل جديدة تبدأ بتجربة مجانية لباقة الفريق لمدة 30 يوماً بدون بطاقة بنكية — ثم تنتقل تلقائياً للباقة المجانية الدائمة مع احتفاظك ببياناتك 100%.",
-      "offerBadge": "عرض الإطلاق: 30 يوماً تجربة مجانية كاملة لباقة الفريق — بدون بطاقة بنكية",
+      "heading": "أسعار إقليمية واضحة.. و14 يوماً تجربة مجانية كاملة.",
+      "lead": "كل مساحة عمل جديدة تبدأ بتجربة مجانية لباقة الفريق لمدة 14 يوماً بدون بطاقة بنكية — ثم تنتقل تلقائياً للباقة المجانية مع احتفاظك ببياناتك 100%.",
+      "offerBadge": "عرض الإطلاق: 14 يوماً تجربة مجانية كاملة لباقة الفريق — بدون بطاقة بنكية",
       "cycleMonthly": "شهري",
       "cycleAnnual": "سنوي",
       "saveBadge": "شهران مجاناً",
@@ -903,7 +903,7 @@ export const I18N = {
         {
           "id": "free",
           "name": "المجانية الدائمة (Free)",
-          "desc": "مشاريع وحركات يدوية وكشوف حساب PDF غير محدودة للبداية السريعة.",
+          "desc": "مشروع نشط واحد و25 حركة شهرياً وحصة AI أساسية للبداية السريعة.",
           "prices": {
             "EGP": { "monthly": "0 ج.م", "annual": "0 ج.م", "sub": "بدون بطاقة بنكية" },
             "SAR": { "monthly": "0 ر.س", "annual": "0 ر.س", "sub": "بدون بطاقة بنكية" },
@@ -911,9 +911,9 @@ export const I18N = {
             "USD": { "monthly": "$0", "annual": "$0", "sub": "بدون بطاقة بنكية" }
           },
           "features": [
-            "مشاريع وحركات يدوية غير محدودة",
+            "مشروع نشط واحد + حتى 25 حركة شهرياً",
             "تصدير كشوف حساب A4 PDF لواتساب بلا حدود",
-            "باقة ترحيب AI: 10 صوت + 15 فاتورة (ثم 2 + 3 شهرياً)",
+            "10 أوامر صوتية + 10 مسح إيصال شهرياً بالذكاء الاصطناعي",
             "تحليلات آخر 30 يوماً وصورة إيصال لكل حركة"
           ]
         },
@@ -922,7 +922,7 @@ export const I18N = {
           "name": "برو فردي (Pro Solo)",
           "desc": "حصة ذكاء اصطناعي كبيرة وشعار شركتك على كشوف PDF وتحليلات كل الفترات.",
           "prices": {
-            "EGP": { "monthly": "249 ج.م", "annual": "2,490 ج.م", "sub": "متاح أيضاً ربع سنوي: 699 ج.م" },
+            "EGP": { "monthly": "199 ج.م", "annual": "1,990 ج.م", "sub": "متاح أيضاً ربع سنوي: 549 ج.م" },
             "SAR": { "monthly": "49 ر.س", "annual": "490 ر.س", "sub": "بطاقات بنكية و Apple Pay" },
             "AED": { "monthly": "49 د.إ", "annual": "490 د.إ", "sub": "بطاقات بنكية و Apple Pay" },
             "USD": { "monthly": "$12.99", "annual": "$129", "sub": "البطاقات و Apple Pay و Google Pay" }
