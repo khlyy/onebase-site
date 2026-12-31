@@ -32,6 +32,7 @@ export const I18N = {
     "nav": {
       "aiFlow": "How It Works",
       "useCases": "Use Cases",
+      "demos": "Demos",
       "features": "Features",
       "difference": "Compare",
       "pricing": "Pricing",
@@ -154,9 +155,11 @@ export const I18N = {
     "useCases": {
       "heading": "Money comes in all month. So why does profit vanish?",
       "lead": "Recognize your week? See how onebase. stops silent cash leaks and keeps your team synced live.",
+      "demoCta": "Watch demo",
       "cards": [
         {
           "icon": "brand",
+          "demoId": "brands",
           "title": "Instagram Clothing & Online Brands",
           "pain": "You InstaPay the workshop, top up Meta ads, buy polybags, and wait on Bosta payouts after returns. At the end of the drop, you still do not know if you made money.",
           "fix": "One cashbook per drop. Share every supplier InstaPay straight in and see your real net balance after ads and shipping.",
@@ -170,6 +173,7 @@ export const I18N = {
         },
         {
           "icon": "site",
+          "demoId": "offices",
           "title": "Finishing, Contracting & Interior Studios",
           "pain": "A client wires an installment, you hand your site engineer 10,000 EGP for plumbing, paint, and daily labor. By night, half the bills are buried in WhatsApp and the client wants a statement.",
           "fix": "Your engineer logs site spend live from their own phone with role-based access, custody reconciles automatically, and you send the client a receipt-backed PDF in 1 tap.",
@@ -183,6 +187,7 @@ export const I18N = {
         },
         {
           "icon": "office",
+          "demoId": "offices",
           "title": "Offices, Agencies & Field Teams",
           "pain": "Producers and coordinators pay for Uber, props, printing, and catering across 4 clients in one week, then dump receipts on WhatsApp at month-end.",
           "fix": "One shared account per client, every teammate's custody updates live as they spend, and follow-up reminders get logged by voice on the spot.",
@@ -196,6 +201,7 @@ export const I18N = {
         },
         {
           "icon": "shop",
+          "demoId": "generic",
           "title": "Shops, Cafes & Everyday Business",
           "pain": "Daily sales look good, yet 300 for coffee beans, 450 for couriers, 1,200 to a supplier, and 200 for repairs quietly drain 15,000 EGP a month without you noticing.",
           "fix": "Say it in 2 seconds or snap the paper bill, and spot what is draining your cash before the month ends.",
@@ -205,6 +211,49 @@ export const I18N = {
             { "label": "Daily Supplier -1,200 EGP", "tone": "out" },
             { "label": "Delivery -450 EGP", "tone": "out" },
             { "label": "Daily Sales +8,400 EGP", "tone": "in" }
+          ]
+        }
+      ]
+    },
+    "demos": {
+      "eyebrow": "Product Walkthroughs",
+      "heading": "See onebase. in action — in under two minutes.",
+      "lead": "Real recordings from inside the live app. Choose the workflow closest to your business.",
+      "items": [
+        {
+          "id": "generic",
+          "tab": "General Overview",
+          "file": "demo-generic.mp4",
+          "title": "Complete onebase. Walkthrough",
+          "summary": "See how voice logging, 1-tap InstaPay sharing, live custody balances, planning & board tasks, and A4 PDF statements work together.",
+          "points": [
+            "Log expenses and follow-up tasks together in seconds by voice or receipt scan",
+            "Track every project ledger and team custody balance in real time",
+            "Export receipt-backed A4 PDF statements straight to WhatsApp"
+          ]
+        },
+        {
+          "id": "brands",
+          "tab": "Brands & E-Commerce",
+          "file": "demo-brands.mp4",
+          "title": "Built for Apparel Brands & Online Stores",
+          "summary": "Separate each drop or collection into its own ledger — ads, workshops, packaging, and courier payouts — so you always know true net profit.",
+          "points": [
+            "Dedicated cashbook per collection with zero project caps on paid plans",
+            "Share InstaPay transfers directly from your bank screen into the right ledger",
+            "Instant Insights breakdown by category and supplier"
+          ]
+        },
+        {
+          "id": "offices",
+          "tab": "Offices & Teams",
+          "file": "demo-offices.mp4",
+          "title": "Built for Offices, Agencies & Field Teams",
+          "summary": "Assign role-scoped access per client or site, reconcile employee petty-cash custody automatically, and keep a full struck-through audit trail.",
+          "points": [
+            "Each teammate sees only their assigned accounts, custody, and tasks",
+            "Plan work, move tasks across review stages, and attach checklists & notes",
+            "One-tap client statements with full receipt photo proof"
           ]
         }
       ]
@@ -309,8 +358,14 @@ export const I18N = {
             {
               "shot": "07-tasks-command.png",
               "top": "canvas",
-              "caption": "Planning, Review Stages, Checklists & Notes",
-              "alt": "onebase. tasks and planning view showing statuses, checklists, and notes linked to accounts"
+              "caption": "Work Plan & Timeline (Plan)",
+              "alt": "onebase. tasks Plan view showing timeline horizons, overdue alerts, review badges, and checklists"
+            },
+            {
+              "shot": "14-tasks-board.png",
+              "top": "canvas",
+              "caption": "Status & Review Board (Board)",
+              "alt": "onebase. tasks Board view showing workflow stages Open, In Progress, Needs Review, and Complete with assignees and quick move controls"
             }
           ]
         },
@@ -559,7 +614,8 @@ export const I18N = {
         { "shot": "03-project-ledger.png", "title": "Account Cashbook & Net Balance" },
         { "shot": "12-categories-breakdown.png", "title": "Insights: Spending by Member & Category" },
         { "shot": "13-insights-details.png", "title": "Insights: Biggest Expenses, Tasks & Receipts" },
-        { "shot": "07-tasks-command.png", "title": "Tasks Command Center" },
+        { "shot": "07-tasks-command.png", "title": "Tasks Plan & Timeline" },
+        { "shot": "14-tasks-board.png", "title": "Tasks Board & Review Stages" },
         { "shot": "05-pdf-statement.png", "title": "A4 PDF Statement & WhatsApp Share" },
         { "shot": "08-manual-entry.png", "title": "Quick Manual Entry" },
         { "shot": "10-voice-ai-processing.png", "title": "AI Matching & Processing" }
@@ -591,6 +647,7 @@ export const I18N = {
     "nav": {
       "aiFlow": "كيف يعمل",
       "useCases": "مناسب لمن",
+      "demos": "العرض التوضيحي",
       "features": "المميزات",
       "difference": "المقارنة",
       "pricing": "الأسعار",
@@ -713,9 +770,11 @@ export const I18N = {
     "useCases": {
       "heading": "الإيرادات شغالة طول الشهر.. لكن صافي الربح بيروح فين؟",
       "lead": "شوف إزاي onebase. بيوقف تسريب المصروفات ويجمعك مع فريقك على دفتر واحد واضح.",
+      "demoCta": "شاهد العرض التوضيحي",
       "cards": [
         {
           "icon": "brand",
+          "demoId": "brands",
           "title": "براندات الملابس والمتاجر الأونلاين",
           "pain": "تحويلات للورشة والقماش عبر إنستاباي، مصروفات إعلانات Meta، تغليف وشحن، وتحصيلات شركات الشحن بعد المرتجعات.. وفي نهاية الكوليكشن يصعب معرفة صافي الربح الحقيقي.",
           "fix": "افتح دفتراً مستقلاً لكل كوليكشن، شارك كل تحويل إنستاباي مباشرة، واعرف صافي حسابك الحقيقي بعد الإعلانات والشحن.",
@@ -729,6 +788,7 @@ export const I18N = {
         },
         {
           "icon": "site",
+          "demoId": "offices",
           "title": "التشطيبات والمقاولات ومكاتب الديكور",
           "pain": "العميل يحوّل دفعة، والمهندس يستلم 10,000 ج.م عُهدة للخامات والصنايعية. في نهاية اليوم تضيع الفواتير في رسائل واتساب بينما يطلب العميل كشف حساب.",
           "fix": "يسجّل المهندس مصروفات الموقع من هاتفه مباشرة حسب صلاحياته، وتُحسب العُهدة تلقائياً، وتصدر للعميل كشف PDF بصور الفواتير بضغطة واحدة.",
@@ -742,6 +802,7 @@ export const I18N = {
         },
         {
           "icon": "office",
+          "demoId": "offices",
           "title": "المكاتب والوكالات وفرق العمل",
           "pain": "الفريق يصرف انتقالات وطباعة وتجهيزات على عدة عملاء في نفس الأسبوع، وفي نهاية الشهر تتجمع الفواتير بشكل متفرق على واتساب.",
           "fix": "دفتر مشترك لكل عميل، رصيد عُهدة كل عضو يتحدث تلقائياً فور التسجيل، وكل متابعة تُسجّل بالصوت في وقتها.",
@@ -755,6 +816,7 @@ export const I18N = {
         },
         {
           "icon": "shop",
+          "demoId": "generic",
           "title": "المحلات والكافيهات والتشغيل اليومي",
           "pain": "المبيعات اليومية مستقرة، لكن 300 خامات، 450 توصيل، 1,200 مورد، و200 صيانة.. مصروفات يومية صغيرة تصل إلى 15,000 ج.م شهرياً بدون متابعة دقيقة.",
           "fix": "سجّل المصروف بالصوت في ثانيتين أو صوّر الفاتورة، وراقب بنود الصرف بوضوح قبل نهاية الشهر.",
@@ -764,6 +826,49 @@ export const I18N = {
             { "label": "موردين يومي ⁦-1,200⁩ ج.م", "tone": "out" },
             { "label": "توصيل ودليفري ⁦-450⁩ ج.م", "tone": "out" },
             { "label": "مبيعات اليوم ⁦+8,400⁩ ج.م", "tone": "in" }
+          ]
+        }
+      ]
+    },
+    "demos": {
+      "eyebrow": "عروض توضيحية عملية",
+      "heading": "شاهد onebase. من الداخل — في أقل من دقيقتين.",
+      "lead": "تسجيلات حقيقية من داخل التطبيق. اختر العرض الأقرب لطبيعة عملك.",
+      "items": [
+        {
+          "id": "generic",
+          "tab": "جولة عامة في التطبيق",
+          "file": "demo-generic.mp4",
+          "title": "نظرة شاملة على onebase.",
+          "summary": "شاهد كيف يعمل التسجيل بالصوت، مشاركة تحويلات إنستاباي، متابعة عُهد الفريق، التخطيط ولوحة المهام، وكشوف حساب A4 PDF.",
+          "points": [
+            "تسجيل المصروف والمهمة معاً في ثوانٍ بالصوت أو بتصوير الفاتورة",
+            "متابعة دفاتر المشاريع وعُهد الفريق لحظياً مع سجل مراجعة كامل",
+            "تصدير كشف حساب A4 PDF بصور الإيصالات وإرساله على واتساب"
+          ]
+        },
+        {
+          "id": "brands",
+          "tab": "براندات الملابس والتجارة",
+          "file": "demo-brands.mp4",
+          "title": "تنظيم حسابات البراندات والمتاجر الأونلاين",
+          "summary": "افتح دفتراً مستقلاً لكل كوليكشن أو موسم — إعلانات، مصانع، تغليف، وتحصيلات الشحن — لتعرف صافي الربح الحقيقي بدقة.",
+          "points": [
+            "دفاتر مشاريع وكوليكشنات غير محدودة في جميع الباقات المدفوعة",
+            "مشاركة تحويلات إنستاباي مباشرة في الدفتر المخصص دون حفظ صور",
+            "تحليلات فورية لبنود الصرف والموردين بضغطة واحدة"
+          ]
+        },
+        {
+          "id": "offices",
+          "tab": "الشركات والمكاتب والفرق",
+          "file": "demo-offices.mp4",
+          "title": "إدارة عُهد ومهام فرق العمل والمكاتب",
+          "summary": "وزّع الصلاحيات حسب دور كل عضو، راقب العُهد النقدية وسجل الحركات المشطوبة، وتابع خطط العمل ومراحل المراجعة من مكان واحد.",
+          "points": [
+            "كل عضو يرى الحسابات والعُهد والمهام المخصصة له فقط",
+            "عرض الخطة واللوحة (Plan & Board) لمتابعة ما يحتاج مراجعة واعتماد",
+            "كشوف حساب احترافية للعملاء والشركاء مرفقة بصور الفواتير"
           ]
         }
       ]
@@ -868,8 +973,14 @@ export const I18N = {
             {
               "shot": "07-tasks-command.png",
               "top": "canvas",
-              "caption": "التخطيط، مراحل المراجعة، القوائم والملاحظات",
-              "alt": "شاشة التخطيط والمهام في onebase. تعرض حالات العمل والمراجعة وقوائم الخطوات والملاحظات"
+              "caption": "خطة العمل والمواعيد (الخطة)",
+              "alt": "شاشة خطة العمل في onebase. تعرض المهام حسب الفترات الزمنية وحالات المراجعة وقوائم الخطوات"
+            },
+            {
+              "shot": "14-tasks-board.png",
+              "top": "canvas",
+              "caption": "لوحة المهام والمراجعة (اللوحة)",
+              "alt": "شاشة لوحة المهام في onebase. تعرض مراحل العمل لم تبدأ وجاري العمل وللمراجعة ومكتملة مع أزرار النقل والمسؤولين"
             }
           ]
         },
@@ -1118,7 +1229,8 @@ export const I18N = {
         { "shot": "03-project-ledger.png", "title": "دفتر الحساب وصافي الرصيد" },
         { "shot": "12-categories-breakdown.png", "title": "التحليلات: الصرف حسب الفريق والتصنيفات" },
         { "shot": "13-insights-details.png", "title": "التحليلات: أكبر المصروفات والمهام والإيصالات" },
-        { "shot": "07-tasks-command.png", "title": "مركز المهام والمتابعات" },
+        { "shot": "07-tasks-command.png", "title": "خطة العمل والمهام (الخطة)" },
+        { "shot": "14-tasks-board.png", "title": "لوحة المهام وحالات المراجعة (اللوحة)" },
         { "shot": "05-pdf-statement.png", "title": "كشف حساب A4 PDF والمشاركة على واتساب" },
         { "shot": "08-manual-entry.png", "title": "الإدخال اليدوي السريع" },
         { "shot": "10-voice-ai-processing.png", "title": "تحليل ومطابقة الذكاء الاصطناعي" }

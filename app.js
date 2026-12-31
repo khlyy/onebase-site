@@ -5,8 +5,8 @@
  * - Wires 6-event PostHog/Clarity conversion funnel + UTM capture into Supabase public.waitlist_leads.
  * - Supports 1-flag Store launch switch (window.ONEBASE_CONFIG.betaMode = false).
  */
-import { I18N } from './i18n.js?v=27';
-import { initAnalytics, observeSections, setAnalyticsLang, track } from './analytics.js?v=27';
+import { I18N } from './i18n.js?v=28';
+import { initAnalytics, observeSections, setAnalyticsLang, track } from './analytics.js?v=28';
 
 const DEFAULT_WAITLIST_ENDPOINT = 'https://seowiyqzgdopdrojxbih.supabase.co/rest/v1/waitlist_leads';
 const DEFAULT_SUPABASE_KEY = 'sb_publishable_XO2fRi-i8GFi8s21FqdSiQ_q1fvdy3q';
@@ -120,6 +120,7 @@ function buildLeadSource(base) {
 
 let lang = initialLang();
 let activeMethodIdx = 0;
+let activeDemoId = 'generic';
 let pricingCurrency = 'EGP';
 let pricingCycle = 'monthly';
 let lightboxIndex = -1;
@@ -127,7 +128,7 @@ let lastFocus = null;
 let lastSubmission = null;
 let platformInitialized = false;
 
-const ASSET_VERSION = '19';
+const ASSET_VERSION = '28';
 
 function shotPath(shot) {
   return `${assetPrefix()}/screenshots/${lang}/${shot}?v=${ASSET_VERSION}`;
@@ -358,6 +359,12 @@ function renderUseCases() {
             <span>${esc(card.example)}</span>
           </div>`
         : '';
+      const demoBtn = card.demoId && uc.demoCta
+        ? `<button type="button" class="use-case-demo-link" data-jump-demo="${esc(card.demoId)}">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <span>${esc(uc.demoCta)}</span>
+          </button>`
+        : '';
       return `
         <article class="use-case-card">
           <div class="use-case-head">
@@ -367,7 +374,10 @@ function renderUseCases() {
           <p class="use-case-pain">${esc(card.pain)}</p>
           <p class="use-case-fix">${esc(card.fix)}</p>
           ${example}
-          <div class="use-case-tags">${tags}</div>
+          <div class="use-case-foot">
+            <div class="use-case-tags">${tags}</div>
+            ${demoBtn}
+          </div>
         </article>`;
     })
     .join('');
@@ -650,12 +660,68 @@ function syncHeader() {
   header.classList.toggle('site-header--scrolled', window.scrollY > 16);
 }
 
+function renderDemos() {
+  const d = I18N[lang].demos;
+  const tabsEl = document.getElementById('demo-tabs');
+  const stageEl = document.getElementById('demo-stage');
+  if (!d || !tabsEl || !stageEl) return;
+
+  const items = d.items || [];
+  const current = items.find((item) => item.id === activeDemoId) || items[0];
+  if (!current) return;
+  activeDemoId = current.id;
+
+  tabsEl.innerHTML = items
+    .map((item) => {
+      const active = item.id === activeDemoId;
+      return `
+        <button
+          type="button"
+          role="tab"
+          aria-selected="${active ? 'true' : 'false'}"
+          class="demo-tab-btn${active ? ' is-active' : ''}"
+          data-demo-id="${esc(item.id)}"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span>${esc(item.tab)}</span>
+        </button>`;
+    })
+    .join('');
+
+  const pointsHtml = (current.points || [])
+    .map(
+      (pt) =>
+        `<li><span class="bullet-check" aria-hidden="true">${CHECK_SVG}</span><span>${esc(pt)}</span></li>`
+    )
+    .join('');
+
+  const videoSrc = `${assetPrefix()}/demos/${current.file}?v=${ASSET_VERSION}`;
+  stageEl.innerHTML = `
+    <div class="demo-video-shell">
+      <video
+        id="demo-video-player"
+        class="demo-video"
+        controls
+        playsinline
+        preload="metadata"
+        src="${videoSrc}"
+      ></video>
+    </div>
+    <div class="demo-meta">
+      <span class="feature-eyebrow">${esc(d.eyebrow)}</span>
+      <h3 class="demo-meta-title">${esc(current.title)}</h3>
+      <p class="demo-meta-summary">${esc(current.summary)}</p>
+      <ul class="feature-bullets demo-points">${pointsHtml}</ul>
+    </div>`;
+}
+
 function renderAll() {
   renderStatic();
   renderHero();
   renderTrust();
   renderAiFlow();
   renderUseCases();
+  renderDemos();
   renderFeatures();
   renderDifference();
   renderPricing();
@@ -857,6 +923,29 @@ function bind() {
       return;
     }
 
+    const demoBtn = e.target.closest('[data-demo-id]');
+    if (demoBtn) {
+      const nextDemo = demoBtn.dataset.demoId;
+      if (nextDemo && nextDemo !== activeDemoId) {
+        activeDemoId = nextDemo;
+        renderDemos();
+        track('demo_tab_select', { demo: nextDemo });
+      }
+      return;
+    }
+
+    const jumpDemoBtn = e.target.closest('[data-jump-demo]');
+    if (jumpDemoBtn) {
+      const targetDemo = jumpDemoBtn.dataset.jumpDemo;
+      if (targetDemo) {
+        activeDemoId = targetDemo;
+        renderDemos();
+        track('use_case_demo_jump', { demo: targetDemo });
+        document.getElementById('demos')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      return;
+    }
+
     const curBtn = e.target.closest('[data-pricing-currency]');
     if (curBtn) {
       const nextCur = curBtn.dataset.pricingCurrency;
@@ -985,4 +1074,4 @@ function bind() {
 initAnalytics(lang);
 bind();
 renderAll();
-observeSections(['ai-flow', 'use-cases', 'features', 'difference', 'pricing', 'faq', 'early-access']);
+observeSections(['ai-flow', 'use-cases', 'demos', 'features', 'difference', 'pricing', 'faq', 'early-access']);
