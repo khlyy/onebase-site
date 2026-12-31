@@ -43,14 +43,14 @@ export const I18N = {
       "menuClose": "Close menu"
     },
     "hero": {
-      "headline": "Projects, team custody & tasks.",
-      "headlineAccent": "Logged by voice in seconds.",
-      "subhead": "Speak expenses and tasks together, snap any receipt, or share straight from InstaPay — with unlimited projects, live team custody, and instant A4 client PDFs.",
-      "badgeSmall": "Start 14 Days Free",
+      "headline": "Project ledgers, team custody & tasks.",
+      "headlineAccent": "Recorded and reconciled live.",
+      "subhead": "Log expenses and tasks by voice, scan receipts, or share directly from InstaPay — with real-time project cashbooks, petty-cash custody, and role-based permissions.",
+      "badgeSmall": "14-Day Free Trial",
       "ctaIosLong": "iPhone",
       "ctaAndroidLong": "Android",
-      "betaNote": "14-day full Team trial — no credit card required",
-      "waitlistLink": "Want launch updates & founding offers? Leave your email",
+      "betaNote": "14-day Team trial — no credit card required",
+      "waitlistLink": "Request official App Store & Google Play release updates",
       "zoomHint": "Click screen to zoom",
       "heroShot": "01-owner-home.png",
       "phones": [
@@ -87,15 +87,15 @@ export const I18N = {
     "trust": [
       {
         "icon": "clock",
-        "text": "Unlimited projects from 199 EGP — zero per-project fees"
+        "text": "Unlimited projects across all paid plans"
       },
       {
         "icon": "shield",
-        "text": "No bank or InstaPay login, ever"
+        "text": "No bank connection or InstaPay credentials required"
       },
       {
         "icon": "users",
-        "text": "1-tap WhatsApp team invites & 100% Zero-Hostage data"
+        "text": "Role-scoped permissions & full data ownership"
       }
     ],
     "aiFlow": {
@@ -210,19 +210,19 @@ export const I18N = {
       ]
     },
     "midCta": {
-      "heading": "Replace scattered sheets, custody chats, and task apps in 30 seconds.",
-      "lead": "Start with 14 days of full Team access — no card required, unlimited projects on paid plans, and your data stays yours forever."
+      "heading": "Set up your project ledgers and team custody in under a minute.",
+      "lead": "14-day full Team trial with no credit card required — export receipt-backed A4 PDF statements anytime."
     },
     "features": {
       "rows": [
         {
           "id": "custody",
           "highlighted": true,
-          "eyebrow": "Live Team Custody & 1-Tap Invites",
-          "title": "Run your whole team live on the same account — with instant WhatsApp invite links.",
-          "body": "Send a 3-day single-use invite link on WhatsApp — no complex onboarding. Teammates log expenses and snap receipts from their own phone, petty-cash custody reconciles automatically, and each role sees only its assigned projects.",
-          "calloutLabel": "Live example:",
-          "calloutText": "Hand Eng. Mahmoud 5,000 EGP custody. He logs 1,200 EGP plumbing from site. onebase. deducts it from his wallet, posts it to the project, and shows 3,800 EGP remaining instantly.",
+          "eyebrow": "Custody & Access Control",
+          "title": "Real-time petty-cash custody with role-scoped permissions.",
+          "body": "Invite team members to specific projects via secure invite link. Each member records expenses and attaches receipts from their phone — updating project balances and reconciling custody automatically while restricting visibility to authorized accounts.",
+          "calloutLabel": "Practical example:",
+          "calloutText": "Transfer 5,000 EGP in custody to a site engineer. When they record a 1,200 EGP receipted expense, their remaining custody balance (3,800 EGP) and the project ledger update immediately.",
           "phones": [
             {
               "shot": "06-team-custody.png",
@@ -241,11 +241,11 @@ export const I18N = {
         {
           "id": "accounts",
           "reverse": true,
-          "eyebrow": "Zero Per-Project Fees",
-          "title": "Open 5 or 50 projects — never pay extra per project, drop, or branch.",
-          "body": "While traditional contracting apps cap your projects or charge thousands per site, every paid onebase. plan gives you unlimited projects and entries with instant search, category filters, and multi-photo receipts.",
-          "calloutLabel": "Built for scale:",
-          "calloutText": "Keep inflows, outflows, and net surplus separated cleanly per client or branch — and archive completed projects anytime without losing a single receipt.",
+          "eyebrow": "Dedicated Project Ledgers",
+          "title": "An independent financial ledger for every project or branch — with no project caps.",
+          "body": "Track inflows, outflows, and net balance separately per client, project, or branch across all paid plans, with instant search, category and date filtering, and multi-photo receipt documentation.",
+          "calloutLabel": "Structured archiving:",
+          "calloutText": "Archive completed projects anytime to keep active operations focused while preserving full historical records and receipts for audit or export.",
           "phones": [
             {
               "shot": "03-project-ledger.png",
@@ -289,17 +289,17 @@ export const I18N = {
           "id": "tasks",
           "tinted": true,
           "reverse": true,
-          "eyebrow": "Full Team Task Management Included",
-          "title": "Real task management, checklists & custom statuses — right beside your money.",
-          "body": "Stop paying for a separate task app. Run site handovers, supplier follow-ups, and general office to-dos inside the same workspace as your cashbooks.",
+          "eyebrow": "Operational Task Management",
+          "title": "Track project tasks and deliverables alongside your financial records.",
+          "body": "Manage site handovers, vendor follow-ups, and internal operations in the same workspace as your project ledgers without maintaining separate tools.",
           "bullets": [
-            { "title": "Custom workflow statuses", "text": "Move tasks through Open, In Progress, Review, or your own custom stages in 1 tap." },
-            { "title": "Step-by-step checklists", "text": "Break site inspections, drops, or vendor deliveries into checkable sub-items." },
-            { "title": "Project or general office tasks", "text": "Tie tasks to a specific project or track standalone company operations." },
-            { "title": "Created by voice with spend", "text": "Say \"Paid 5,000 carpenter deposit, remind Amr Thursday to inspect delivery\" — AI logs both." }
+            { "title": "Custom workflow statuses", "text": "Organize tasks across Open, In Progress, Review, Complete, or custom team stages." },
+            { "title": "Structured checklists", "text": "Break inspections, procurement, or deliverables into verifiable checklist items." },
+            { "title": "Project & workspace tasks", "text": "Link tasks directly to a project ledger or assign general operational tasks across the team." },
+            { "title": "Unified voice logging", "text": "Record an expense and its follow-up task in a single voice entry." }
           ],
-          "calloutLabel": "Multi-Workspace switcher:",
-          "calloutText": "Consult or work across multiple companies? Switch between your own workspace and employer workspaces in 1 tap without signing out.",
+          "calloutLabel": "Multi-workspace access:",
+          "calloutText": "Work across multiple organizations? Switch between your own workspace and invited workspaces instantaneously without signing out.",
           "phones": [
             {
               "shot": "07-tasks-command.png",
@@ -327,57 +327,57 @@ export const I18N = {
       ]
     },
     "difference": {
-      "heading": "Why growing teams switch to onebase. immediately.",
-      "lead": "Unlimited projects, AI speed, and built-in task management — for less than legacy per-project apps or heavy ERPs.",
+      "heading": "How onebase. compares to traditional workflows.",
+      "lead": "Structured financial records and custody controls built for daily field and office execution.",
       "columns": [
-        "What Matters Daily",
+        "Criteria",
         "onebase.",
-        "WhatsApp & Excel",
-        "Contracting Apps & ERPs"
+        "Chats & Spreadsheets",
+        "Traditional Accounting Software"
       ],
       "rows": [
         {
-          "feature": "Project limits & scaling cost",
-          "onebase": { "tone": "ok", "text": "Unlimited projects (from 199 EGP/mo)" },
-          "whatsapp": { "tone": "no", "text": "Chaotic tabs & chat groups" },
-          "accounting": { "tone": "no", "text": "5-project caps or 2,000 EGP/project" }
+          "feature": "Project capacity & pricing model",
+          "onebase": { "tone": "ok", "text": "Unlimited projects on all paid plans" },
+          "whatsapp": { "tone": "no", "text": "Disconnected files per project" },
+          "accounting": { "tone": "no", "text": "Project caps or per-project fees" }
         },
         {
-          "feature": "Voice AI + 1-tap InstaPay Share",
-          "onebase": { "tone": "ok", "text": "Arabic/English voice + direct Share" },
-          "whatsapp": { "tone": "no", "text": "Buried voice notes & screenshots" },
-          "accounting": { "tone": "no", "text": "Slow manual typing only" }
+          "feature": "Voice AI & InstaPay documentation",
+          "onebase": { "tone": "ok", "text": "Bilingual voice + direct Share" },
+          "whatsapp": { "tone": "no", "text": "Unstructured messages & images" },
+          "accounting": { "tone": "no", "text": "Manual data entry only" }
         },
         {
-          "feature": "Live team custody & role privacy",
-          "onebase": { "tone": "ok", "text": "Auto-reconciled + WhatsApp invite" },
-          "whatsapp": { "tone": "no", "text": "Hours of manual reconciliation" },
+          "feature": "Team petty-cash custody & permissions",
+          "onebase": { "tone": "ok", "text": "Live reconciliation & role permissions" },
+          "whatsapp": { "tone": "no", "text": "Manual spreadsheet reconciliation" },
           "accounting": { "tone": "warn", "text": "Complex journal entries" }
         },
         {
-          "feature": "Team tasks, checklists & custom statuses",
-          "onebase": { "tone": "ok", "text": "Included free inside every plan" },
-          "whatsapp": { "tone": "no", "text": "Forgotten chat reminders" },
-          "accounting": { "tone": "no", "text": "Requires a separate paid app" }
+          "feature": "Operational tasks & checklists",
+          "onebase": { "tone": "ok", "text": "Integrated with project ledgers" },
+          "whatsapp": { "tone": "no", "text": "Untracked chat follow-ups" },
+          "accounting": { "tone": "no", "text": "Requires a separate tool" }
         },
         {
-          "feature": "Live project insights & WhatsApp A4 PDFs",
-          "onebase": { "tone": "ok", "text": "Instant period insights + 1-tap PDF" },
-          "whatsapp": { "tone": "no", "text": "Manual formatting & pivots" },
-          "accounting": { "tone": "warn", "text": "Rigid, delayed reports" }
+          "feature": "Financial insights & A4 PDF statements",
+          "onebase": { "tone": "ok", "text": "Real-time insights & receipted PDFs" },
+          "whatsapp": { "tone": "no", "text": "Manual compilation & formatting" },
+          "accounting": { "tone": "warn", "text": "End-of-period static reports" }
         },
         {
-          "feature": "Your data if subscription pauses",
-          "onebase": { "tone": "ok", "text": "100% unlocked & exportable forever" },
-          "whatsapp": { "tone": "warn", "text": "Scattered across personal phones" },
-          "accounting": { "tone": "no", "text": "Account locked / data held hostage" }
+          "feature": "Historical record access if canceled",
+          "onebase": { "tone": "ok", "text": "Read & PDF export remain available" },
+          "whatsapp": { "tone": "warn", "text": "Fragmented across devices" },
+          "accounting": { "tone": "no", "text": "Restricted account access" }
         }
       ]
     },
     "pricing": {
-      "heading": "Unlimited projects. AI included. Start 14 days free.",
-      "lead": "Try the full Team plan free for 14 days (no card required). Upgrade when ready — with zero per-project fees and 100% Zero-Hostage data ownership.",
-      "offerBadge": "Launch Offer: 14-Day Full Team Trial Free — No Credit Card Required",
+      "heading": "Clear subscription plans. Start with a 14-day free trial.",
+      "lead": "Every new workspace begins with a 14-day trial of the Team plan — no credit card required, with full access to your historical records at all times.",
+      "offerBadge": "14-day free Team plan trial — no credit card required",
       "cycleMonthly": "Monthly",
       "cycleAnnual": "Annual",
       "saveBadge": "2 Months Free",
@@ -387,17 +387,17 @@ export const I18N = {
       "unitForever": "forever",
       "unitMonth": "/ month",
       "unitYear": "/ year",
-      "popularBadge": "Best Value for Teams",
-      "ctaFree": "Start Free",
+      "popularBadge": "Most Popular",
+      "ctaFree": "Get Started Free",
       "ctaTrial": "Start 14-Day Free Trial",
-      "ctaPaid": "Manage & Upgrade Workspace",
-      "guarantee": "100% Zero-Hostage Data & 14-Day Refund Guarantee: All historical projects, custody settlements, receipts, and client A4 PDFs remain readable and exportable forever. Cancel in 1 click anytime.",
+      "ctaPaid": "Manage Subscription",
+      "guarantee": "Data Ownership & 14-Day Refund Policy: Historical projects, custody settlements, receipts, and A4 PDF exports remain accessible even if your subscription ends. Cancel auto-renewal anytime.",
       "tiers": [
         {
           "id": "free",
-          "name": "Free Starter",
-          "highlight": "Try at your own pace",
-          "desc": "1 active project, 25 entries/mo & monthly AI taste to get started.",
+          "name": "Free",
+          "highlight": "1 Active Project · Individual",
+          "desc": "For light individual bookkeeping or evaluating the platform on a single project.",
           "prices": {
             "EGP": { "monthly": "0 EGP", "annual": "0 EGP", "sub": "No credit card required" },
             "SAR": { "monthly": "0 SAR", "annual": "0 SAR", "sub": "No credit card required" },
@@ -405,65 +405,65 @@ export const I18N = {
             "USD": { "monthly": "$0", "annual": "$0", "sub": "No credit card required" }
           },
           "features": [
-            "1 active project & up to 25 entries/month",
-            "10 AI Voice commands + 10 AI Receipt scans/mo",
-            "Unlimited WhatsApp A4 PDF client statements",
-            "Tasks & checklists + 30-day Insights (1 photo/entry)"
+            "1 active project & up to 25 entries per month",
+            "10 AI Voice commands + 10 AI Receipt scans/month",
+            "A4 PDF account statements with receipt proof",
+            "Tasks, checklists & 30-day Insights (1 photo/entry)"
           ]
         },
         {
           "id": "pro",
           "name": "Pro Solo",
-          "highlight": "∞ Unlimited Projects — Zero Per-Project Fees",
-          "desc": "For independent engineers, contractors & founders managing multiple projects solo.",
+          "highlight": "1 User · Unlimited Projects",
+          "desc": "For independent engineers, consultants, and business owners managing multiple projects.",
           "prices": {
-            "EGP": { "monthly": "199 EGP", "annual": "1,990 EGP", "sub": "Less than 7 EGP/day · Quarterly: 549 EGP" },
+            "EGP": { "monthly": "199 EGP", "annual": "1,990 EGP", "sub": "Quarterly billing: 549 EGP" },
             "SAR": { "monthly": "49 SAR", "annual": "490 SAR", "sub": "Apple Pay & Mada / Cards" },
             "AED": { "monthly": "49 AED", "annual": "490 AED", "sub": "Apple Pay & Cards" },
             "USD": { "monthly": "$14.99", "annual": "$149", "sub": "Cards, Apple Pay & Google Pay" }
           },
           "features": [
-            "Unlimited projects & unlimited entries (1 Owner)",
-            "70 AI Voice + 150 AI Receipt/InstaPay scans/mo",
-            "Full Task Management (custom statuses & checklists)",
-            "All-time Insights, multi-photo receipts & unlimited PDFs"
+            "Unlimited projects & financial entries (1 Owner)",
+            "70 AI Voice + 150 AI Receipt & InstaPay scans/month",
+            "Task management with custom statuses & checklists",
+            "Full-history Insights & multiple photos per entry"
           ]
         },
         {
           "id": "team",
           "hero": true,
-          "name": "Team — 3 Seats",
-          "highlight": "Replaces Custody Sheets + Task Apps",
-          "desc": "Live field petty-cash custody, role-based privacy, tasks & pooled AI for active teams.",
+          "name": "Team",
+          "highlight": "Up to 3 Team Members · Unlimited Projects",
+          "desc": "For project and field teams tracking petty-cash custody, expenses, and tasks together.",
           "prices": {
-            "EGP": { "monthly": "599 EGP", "annual": "5,990 EGP", "sub": "~20 EGP/day for whole team · Quarterly: 1,649 EGP" },
+            "EGP": { "monthly": "599 EGP", "annual": "5,990 EGP", "sub": "Quarterly billing: 1,649 EGP" },
             "SAR": { "monthly": "149 SAR", "annual": "1,490 SAR", "sub": "Apple Pay & Mada / Cards" },
             "AED": { "monthly": "149 AED", "annual": "1,490 AED", "sub": "Apple Pay & Cards" },
             "USD": { "monthly": "$39.99", "annual": "$399", "sub": "Cards, Apple Pay & Google Pay" }
           },
           "features": [
-            "Up to 3 Team Seats + 1-tap WhatsApp invite links",
-            "Unlimited projects + role-scoped member permissions",
-            "150 AI Voice + 300 AI Receipt/InstaPay scans/mo",
-            "Live custody reconciliation, assigned tasks & full Insights"
+            "Up to 3 team members with role-scoped permissions",
+            "Unlimited projects with per-project access control",
+            "150 AI Voice + 300 AI Receipt & InstaPay scans/month",
+            "Real-time custody reconciliation, team tasks & Insights"
           ]
         },
         {
           "id": "office",
-          "name": "Office — 8 Seats",
-          "highlight": "40%+ Less Than Legacy Office Suites",
-          "desc": "High-capacity seats, pooled AI, and multi-project control for firms & multi-branch brands.",
+          "name": "Office",
+          "highlight": "Up to 8 Team Members · Unlimited Projects",
+          "desc": "For engineering firms, contractors, and multi-branch companies with larger teams.",
           "prices": {
-            "EGP": { "monthly": "1,199 EGP", "annual": "11,990 EGP", "sub": "~150 EGP/seat monthly · Quarterly: 3,290 EGP" },
+            "EGP": { "monthly": "1,199 EGP", "annual": "11,990 EGP", "sub": "Quarterly billing: 3,290 EGP" },
             "SAR": { "monthly": "349 SAR", "annual": "3,490 SAR", "sub": "Apple Pay & Mada / Cards" },
             "AED": { "monthly": "349 AED", "annual": "3,490 AED", "sub": "Apple Pay & Cards" },
             "USD": { "monthly": "$99", "annual": "$990", "sub": "Cards, Apple Pay & Google Pay" }
           },
           "features": [
-            "Up to 8 Team Seats across unlimited projects & sites",
-            "350 AI Voice + 700 AI Receipt/InstaPay scans/mo",
-            "Multi-Workspace switching & full team Insights",
-            "Priority onboarding & dedicated WhatsApp support"
+            "Up to 8 team members across unlimited projects",
+            "350 AI Voice + 700 AI Receipt & InstaPay scans/month",
+            "Multi-workspace switching & consolidated team Insights",
+            "Priority support & workspace onboarding assistance"
           ]
         }
       ]
@@ -488,8 +488,8 @@ export const I18N = {
           "a": "Create a separate cashbook per collection drop, project, or branch, log Meta ads, suppliers, materials, and courier costs by voice or InstaPay share, and review totals anytime to see where every pound went."
         },
         {
-          "q": "Why is onebase. better value than per-project apps or traditional ERPs?",
-          "a": "We never charge you per project or lock your historical data if a subscription ends. Starting from 199 EGP/month, you get unlimited projects and entries, Voice & Receipt AI, built-in Task Management with checklists, and unlimited WhatsApp A4 PDFs — all in one app."
+          "q": "How does onebase. pricing differ from other project and accounting tools?",
+          "a": "onebase. does not charge per project and never restricts access to your historical financial records if a subscription ends. Paid plans start at 199 EGP/month and include unlimited projects, AI voice and receipt documentation, and integrated task and custody management."
         },
         {
           "q": "Does my client need to download the app to view statements?",
@@ -592,14 +592,14 @@ export const I18N = {
       "menuClose": "أغلق القائمة"
     },
     "hero": {
-      "headline": "مشاريعك، عُهد فريقك، ومهامك..",
-      "headlineAccent": "متسجّلة بصوتك في ثواني.",
-      "subhead": "سجّل المصروف والمهمة معاً بالصوت، صوّر الفاتورة، أو شارك تحويل إنستاباي بضغطة واحدة — بمشاريع غير محدودة وعُهد وتقارير لايف من موبايلك.",
-      "badgeSmall": "ابدأ 14 يوماً مجاناً",
+      "headline": "حسابات مشاريعك وعُهد فريقك،",
+      "headlineAccent": "موثّقة لحظياً بالذكاء الاصطناعي.",
+      "subhead": "سجّل المصروفات والمهام بالصوت، امسح الفواتير، أو شارك إيصالات إنستاباي مباشرة — مع متابعة فورية للمشاريع وعُهد الفريق بصلاحيات محددة لكل دور.",
+      "badgeSmall": "تجربة مجانية 14 يوماً",
       "ctaIosLong": "iPhone",
       "ctaAndroidLong": "Android",
-      "betaNote": "14 يوماً تجربة كاملة لباقة الفريق — بدون بطاقة بنكية",
-      "waitlistLink": "تريد عروض الإطلاق والتحديثات؟ اترك بريدك الإلكتروني",
+      "betaNote": "تجربة مجانية لمدة 14 يوماً لباقة الفريق — بدون بطاقة بنكية",
+      "waitlistLink": "طلب إشعار التوفر الرسمي على App Store و Google Play",
       "zoomHint": "اضغط لتكبير الشاشة",
       "heroShot": "01-owner-home.png",
       "phones": [
@@ -636,15 +636,15 @@ export const I18N = {
     "trust": [
       {
         "icon": "clock",
-        "text": "مشاريع غير محدودة من 199 ج.م — بدون رسوم على كل مشروع"
+        "text": "مشاريع غير محدودة في كافة الباقات المدفوعة"
       },
       {
         "icon": "shield",
-        "text": "بدون ربط بنكي أو كلمة مرور إنستاباي نهائياً"
+        "text": "لا يتطلب ربطاً بنكياً أو بيانات دخول إنستاباي"
       },
       {
         "icon": "users",
-        "text": "دعوة الفريق على واتساب في ثانية وبياناتك ملكك 100%"
+        "text": "صلاحيات مستقلة لكل دور وملكية كاملة لبياناتك"
       }
     ],
     "aiFlow": {
@@ -759,19 +759,19 @@ export const I18N = {
       ]
     },
     "midCta": {
-      "heading": "استغنِ عن فوضى الشيتات وجروبات العُهد وتطبيقات المهام في 30 ثانية.",
-      "lead": "ابدأ بتجربة كاملة لباقة الفريق لمدة 14 يوماً بدون بطاقة بنكية — مشاريع غير محدودة، وبياناتك وكشوف PDF ملكك للأبد."
+      "heading": "أدر حسابات مشاريعك وعُهد فريقك من مكان واحد منظم.",
+      "lead": "تجربة مجانية لباقة الفريق لمدة 14 يوماً بدون بطاقة بنكية — مع إمكانية تصدير التقارير وكشوف الحساب PDF في أي وقت."
     },
     "features": {
       "rows": [
         {
           "id": "custody",
           "highlighted": true,
-          "eyebrow": "عُهد الفريق ودعوة واتساب فورية",
-          "title": "فريقك كله على نفس الحساب لحظة بلحظة.. بلينك دعوة واتساب في ثانية.",
-          "body": "ابعت لينك دعوة صالح لمدة 3 أيام على واتساب بدون أي تعقيد. يسجّل كل مهندس أو موظف مصروفاته وإيصالاته من موبايله فتظهر عندك فوراً، وتُخصم من عُهدته تلقائياً، وكل دور يشوف المشاريع المخصصة ليه فقط.",
-          "calloutLabel": "مثال حي:",
-          "calloutText": "سلّمت م. محمود 5,000 ج.م عُهدة، وسجّل 1,200 ج.م سباكة من الموقع؛ التطبيق يخصمها من محفظته وينزّلها على المشروع ويعرض المتبقي 3,800 ج.م فوراً.",
+          "eyebrow": "إدارة العُهد والصلاحيات",
+          "title": "متابعة لحظية لعُهد الفريق بصلاحيات محددة لكل عضو.",
+          "body": "أرسل رابط دعوة لمشروع محدد في ثوانٍ. يسجّل كل عضو مصروفاته ويرفق الإيصال من هاتفه لتظهر فوراً في دفتر المشروع وتُخصم تلقائياً من رصيد عُهدته، مع اطلاع كل دور على الحسابات المصرّح له بها فقط.",
+          "calloutLabel": "مثال عملي:",
+          "calloutText": "عند تحويل عُهدة بقيمة 5,000 ج.م لمهندس الموقع وتسجيله مصروفاً بقيمة 1,200 ج.م بالفاتورة، يُحدّث رصيد العُهدة المتبقي (3,800 ج.م) وصافي المشروع تلقائياً.",
           "phones": [
             {
               "shot": "06-team-custody.png",
@@ -790,11 +790,11 @@ export const I18N = {
         {
           "id": "accounts",
           "reverse": true,
-          "eyebrow": "صفر رسوم إضافية على المشاريع",
-          "title": "افتح 5 أو 50 مشروعاً — بدون ما تدفع جنيهاً إضافياً على كل مشروع أو فرع.",
-          "body": "بينما تقيدك تطبيقات المقاولات بـ 5 مشاريع أو تطلب آلاف الجنيهات على كل مشروع، كل الباقات المدفوعة في onebase. تمنحك مشاريع وحركات غير محدودة، مع بحث فوري وفلاتر وصور إيصالات متعددة.",
-          "calloutLabel": "مصمم للتوسع:",
-          "calloutText": "افصل الوارد والمنصرف وصافي كل عميل أو كوليكشن بدقة، وأرشف المشاريع المنتهية في أي وقت مع الاحتفاظ بكل فاتورة للأبد.",
+          "eyebrow": "دفاتر مشاريع مستقلة",
+          "title": "دفتر مالي مستقل لكل مشروع أو فرع — بدون حد لعدد المشاريع.",
+          "body": "افصل المقبوضات والمصروفات وصافي الرصيد لكل مشروع أو عميل بدقة في جميع الباقات المدفوعة، مع بحث فوري، تصفية حسب التصنيف والفترة الزمنية، وإرفاق صور متعددة للمستندات والفواتير.",
+          "calloutLabel": "أرشفة منظمة:",
+          "calloutText": "أرشف المشاريع المكتملة في أي وقت للحفاظ على تركيز العمل اليومي، مع بقاء كامل السجلات والفواتير متاحة للمراجعة والتصدير.",
           "phones": [
             {
               "shot": "03-project-ledger.png",
@@ -838,22 +838,22 @@ export const I18N = {
           "id": "tasks",
           "tinted": true,
           "reverse": true,
-          "eyebrow": "نظام إدارة مهام متكامل",
-          "title": "إدارة مهام حقيقية، قوائم Checklists، وحالات مخصصة — جوا نفس الدفتر.",
-          "body": "وفّر اشتراك تطبيق مهام منفصل. أدر تسليمات المواقع، متابعات الموردين، ومهام المكتب اليومية جنباً إلى جنب مع حسابات كل مشروع.",
+          "eyebrow": "إدارة المهام التشغيلية",
+          "title": "متابعة المهام والتسليمات مرتبطة مباشرة بحساب كل مشروع.",
+          "body": "أدر تسليمات المواقع، متابعات الموردين، والمهام الإدارية داخل نفس مساحة العمل دون الحاجة لأدوات منفصلة.",
           "bullets": [
-            { "title": "حالات عمل مخصصة", "text": "انقل المهام بين (مفتوحة · قيد التنفيذ · مراجعة · مكتملة) أو أضف حالات تناسب شغلك." },
-            { "title": "قوائم خطوات (Checklists)", "text": "قسّم بنود استلام التشطيب أو طلبيات الخامات لقائمة خطوات واضحة داخل المهمة." },
-            { "title": "مهام مشاريع أو مهام عامة", "text": "اربط المهمة بمشروع محدد أو سجلها كمهمة تشغيل عامة للمكتب مع إسنادها لأي عضو." },
-            { "title": "تتسجّل بالصوت مع المصروف", "text": "قل «دفعت عربون 5,000 للنجار وفكّر عمرو يستلم التوريد الخميس» — والـ AI يسجّل الاثنين." }
+            { "title": "حالات عمل مخصصة", "text": "تنظيم سير المهام حسب مراحل عملك (مفتوحة، قيد التنفيذ، مراجعة، مكتملة)." },
+            { "title": "قوائم مهام فرعية (Checklists)", "text": "تقسيم بنود الاستلام أو التوريد إلى خطوات واضحة قابلة للمراجعة." },
+            { "title": "مهام المشاريع والتشغيل العام", "text": "ربط المهمة بمشروع محدد أو تسجيلها كمهمة عامة مع إسنادها للعضو المسؤول." },
+            { "title": "تسجيل صوتي موحّد", "text": "توثيق المصروف والمهمة المرتبطة به في أمر صوتي واحد بشكل فوري." }
           ],
-          "calloutLabel": "التبديل بين مساحات العمل (Multi-Workspace):",
-          "calloutText": "عندك حسابك الخاص وشغال كمان مع مكتب أو شركة تانية؟ بدّل بين مساحات العمل بضغطة واحدة بدون تسجيل خروج.",
+          "calloutLabel": "تعدد مساحات العمل:",
+          "calloutText": "التنقل الفوري بين حساب شركتك الخاص ومساحات العمل المشتركة مع شركات أو عملاء آخرين دون تسجيل خروج.",
           "phones": [
             {
               "shot": "07-tasks-command.png",
               "top": "canvas",
-              "caption": "إدارة المهام والـ Checklists وحالات التنفيذ",
+              "caption": "إدارة المهام وقوائم المتابعة",
               "alt": "شاشة المهام في onebase. مرتبة حسب المتأخر واليوم والقادم"
             }
           ]
@@ -876,77 +876,77 @@ export const I18N = {
       ]
     },
     "difference": {
-      "heading": "ليه المهندسين والشركات بينقلوا على onebase. فوراً؟",
-      "lead": "مشاريع غير محدودة، سرعة الذكاء الاصطناعي، وإدارة مهام مدمجة — بتكلفة أوفر بكتير من تطبيقات المشاريع وبرامج المحاسبة.",
+      "heading": "مقارنة عملية بين onebase. والبدائل التقليدية.",
+      "lead": "انضباط السجلات المالية مع سرعة التوثيق اليومي من الموقع أو المكتب.",
       "columns": [
-        "ما يهمك في الشغل يومياً",
+        "المعيار",
         "onebase.",
-        "واتساب وإكسيل",
-        "تطبيقات المقاولات وبرامج المحاسبة"
+        "المحادثات وجداول Excel",
+        "برامج المحاسبة التقليدية"
       ],
       "rows": [
         {
-          "feature": "عدد المشاريع وتكلفة التوسع",
-          "onebase": { "tone": "ok", "text": "مشاريع غير محدودة (من 199 ج.م/شهر)" },
-          "whatsapp": { "tone": "no", "text": "فوضى شيتات وجروبات متفرقة" },
-          "accounting": { "tone": "no", "text": "سقف 5 مشاريع أو 2,000 ج.م للمشروع" }
+          "feature": "سعة المشاريع ونموذج التسعير",
+          "onebase": { "tone": "ok", "text": "مشاريع غير محدودة في الباقات المدفوعة" },
+          "whatsapp": { "tone": "no", "text": "ملفات منفصلة يصعب ضبطها" },
+          "accounting": { "tone": "no", "text": "حد أقصى للمشاريع أو رسوم لكل مشروع" }
         },
         {
-          "feature": "التسجيل بالصوت AI + مشاركة إنستاباي",
-          "onebase": { "tone": "ok", "text": "صوت عربي/إنجليزي + Share مباشر" },
-          "whatsapp": { "tone": "no", "text": "فويسات وصور تضيع في الشات" },
-          "accounting": { "tone": "no", "text": "كتابة وإدخال يدوي بطيء" }
+          "feature": "توثيق المصروفات بالصوت وإنستاباي",
+          "onebase": { "tone": "ok", "text": "صوت ثنائي اللغة + مشاركة مباشرة" },
+          "whatsapp": { "tone": "no", "text": "رسائل وصور غير مصنفة" },
+          "accounting": { "tone": "no", "text": "إدخال يدوي فقط" }
         },
         {
-          "feature": "عُهد الفريق النقدية وصلاحيات الأدوار",
-          "onebase": { "tone": "ok", "text": "خصم تلقائي + دعوة واتساب في ثانية" },
-          "whatsapp": { "tone": "no", "text": "تصفية ومراجعة يدوية بالساعات" },
-          "accounting": { "tone": "warn", "text": "قيود محاسبية معقدة" }
+          "feature": "تسوية عُهد الفريق والصلاحيات",
+          "onebase": { "tone": "ok", "text": "تسوية لحظية وصلاحيات محددة لكل دور" },
+          "whatsapp": { "tone": "no", "text": "مراجعة وتصفية يدوية" },
+          "accounting": { "tone": "warn", "text": "قيود محاسبية معقدة لغير المختصين" }
         },
         {
-          "feature": "إدارة مهام الفريق وChecklists وحالات مخصصة",
-          "onebase": { "tone": "ok", "text": "مدمجة مجاناً في كل الباقات" },
-          "whatsapp": { "tone": "no", "text": "رسائل منسية بدون متابعة" },
-          "accounting": { "tone": "no", "text": "تحتاج اشتراك تطبيق مهام منفصل" }
+          "feature": "إدارة المهام وقوائم المتابعة",
+          "onebase": { "tone": "ok", "text": "مدمجة مباشرة مع حسابات المشاريع" },
+          "whatsapp": { "tone": "no", "text": "متابعات متفرقة داخل المحادثات" },
+          "accounting": { "tone": "no", "text": "تتطلب أداة مستقلة" }
         },
         {
-          "feature": "تحليلات المشاريع وكشف A4 PDF بالصور",
-          "onebase": { "tone": "ok", "text": "تحليلات لحظية + PDF لواتساب بضغطة" },
-          "whatsapp": { "tone": "no", "text": "تجميع وتنسيق يدوي متعب" },
-          "accounting": { "tone": "warn", "text": "تقارير جامدة ومتأخرة" }
+          "feature": "التحليلات وكشوف الحساب A4 PDF",
+          "onebase": { "tone": "ok", "text": "تقارير لحظية وكشف PDF بالمرفقات" },
+          "whatsapp": { "tone": "no", "text": "إعداد وتنسيق يدوي" },
+          "accounting": { "tone": "warn", "text": "تقارير متأخرة بنهاية الفترة" }
         },
         {
-          "feature": "ملكية بياناتك لو أوقفت الاشتراك",
-          "onebase": { "tone": "ok", "text": "مفتوحة للتصفح والـ PDF للأبد 100%" },
-          "whatsapp": { "tone": "warn", "text": "ملفات مبعثرة على هواتف الأفراد" },
-          "accounting": { "tone": "no", "text": "قفل الحساب وحجز بياناتك" }
+          "feature": "إتاحة السجلات عند انتهاء الاشتراك",
+          "onebase": { "tone": "ok", "text": "متاحة دائماً للاطلاع وتصدير PDF" },
+          "whatsapp": { "tone": "warn", "text": "موزعة على أجهزة الأفراد" },
+          "accounting": { "tone": "no", "text": "تقييد الوصول إلى السجلات" }
         }
       ]
     },
     "pricing": {
-      "heading": "مشاريع غير محدودة. ذكاء اصطناعي ومهام مدمجة. ابدأ 14 يوماً مجاناً.",
-      "lead": "جرّب باقة الفريق الكاملة مجاناً لمدة 14 يوماً بدون بطاقة بنكية — بدون أي رسوم إضافية على كل مشروع، ومع ضمان ملكية بياناتك 100% للأبد.",
-      "offerBadge": "عرض الإطلاق: 14 يوماً تجربة كاملة لباقة الفريق مجاناً — بدون بطاقة بنكية",
+      "heading": "باقات اشتراك واضحة. ابدأ بتجربة مجانية لمدة 14 يوماً.",
+      "lead": "تبدأ كل مساحة عمل جديدة بتجربة كاملة لباقة الفريق لمدة 14 يوماً بدون بطاقة بنكية — مع احتفاظك الدائم بكامل سجلاتك المالية.",
+      "offerBadge": "تجربة مجانية لمدة 14 يوماً لباقة الفريق — بدون بطاقة بنكية",
       "cycleMonthly": "شهري",
       "cycleAnnual": "سنوي",
       "saveBadge": "شهران مجاناً",
       "currencies": [
         { "id": "EGP", "label": "ج.م (مصر)" }
       ],
-      "unitForever": "مجاناً للأبد",
+      "unitForever": "مجاناً",
       "unitMonth": "/ شهرياً",
       "unitYear": "/ سنوياً",
-      "popularBadge": "الأفضل قيمة للفرق",
-      "ctaFree": "ابدأ مجاناً الآن",
-      "ctaTrial": "ابدأ تجربتك المجانية (14 يوماً)",
-      "ctaPaid": "ترقية وإدارة مساحة العمل",
-      "guarantee": "ضمان ملكية بياناتك 100% + استرجاع خلال 14 يوماً: تظل كل مشاريعك السابقة وتسويات العُهد وصور الفواتير وكشوف PDF مفتوحة للتصفح والتصدير للأبد — مع إمكانية الإلغاء بضغطة واحدة في أي وقت.",
+      "popularBadge": "الأكثر استخداماً",
+      "ctaFree": "ابدأ مجاناً",
+      "ctaTrial": "ابدأ التجربة المجانية (14 يوماً)",
+      "ctaPaid": "إدارة الاشتراك",
+      "guarantee": "ملكية البيانات وسياسة الاسترجاع (14 يوماً): تظل كافة سجلاتك المالية وتصفيات العُهد والمرفقات وكشوف PDF متاحة للاطلاع والتصدير دائماً حتى بعد انتهاء الاشتراك، مع إمكانية إلغاء التجديد التلقائي في أي وقت.",
       "tiers": [
         {
           "id": "free",
-          "name": "البداية المجانية (Free)",
-          "highlight": "للتجربة الخفيفة",
-          "desc": "مشروع نشط واحد و25 حركة شهرياً وحصة AI شهرية لتجربة التطبيق براحتك.",
+          "name": "المجانية (Free)",
+          "highlight": "مشروع نشط واحد · فردي",
+          "desc": "للاستخدام الفردي المحدود أو لتقييم النظام على مشروع واحد.",
           "prices": {
             "EGP": { "monthly": "0 ج.م", "annual": "0 ج.م", "sub": "بدون بطاقة بنكية" },
             "SAR": { "monthly": "0 ر.س", "annual": "0 ر.س", "sub": "بدون بطاقة بنكية" },
@@ -954,65 +954,65 @@ export const I18N = {
             "USD": { "monthly": "$0", "annual": "$0", "sub": "بدون بطاقة بنكية" }
           },
           "features": [
-            "مشروع نشط واحد + حتى 25 حركة شهرياً",
-            "10 أوامر صوتية + 10 مسح إيصال شهرياً بالذكاء الاصطناعي",
-            "كشوف حساب A4 PDF للعملاء على واتساب بلا حدود",
-            "مهام وChecklists + تحليلات آخر 30 يوماً (صورة/حركة)"
+            "مشروع نشط واحد وحتى 25 حركة شهرياً",
+            "10 أوامر صوتية + 10 عمليات مسح إيصالات شهرياً",
+            "تصدير كشوف حساب A4 PDF مرفقة بالفواتير",
+            "إدارة المهام وتحليلات آخر 30 يوماً (مرفق واحد لكل حركة)"
           ]
         },
         {
           "id": "pro",
           "name": "برو فردي (Pro Solo)",
-          "highlight": "∞ مشاريع غير محدودة — صفر رسوم لكل مشروع",
-          "desc": "للمهندس أو المقاول أو المؤسس الفردي الذي يدير عدة مشاريع وعملاء في وقت واحد.",
+          "highlight": "مستخدم واحد · مشاريع غير محدودة",
+          "desc": "للمهندسين والمستقلين وأصحاب الأعمال لإدارة عدة مشاريع بالتوازي.",
           "prices": {
-            "EGP": { "monthly": "199 ج.م", "annual": "1,990 ج.م", "sub": "أقل من 7 ج.م يومياً · ربع سنوي: 549 ج.م" },
+            "EGP": { "monthly": "199 ج.م", "annual": "1,990 ج.م", "sub": "اشتراك ربع سنوي: 549 ج.م" },
             "SAR": { "monthly": "49 ر.س", "annual": "490 ر.س", "sub": "بطاقات بنكية و Apple Pay" },
             "AED": { "monthly": "49 د.إ", "annual": "490 د.إ", "sub": "بطاقات بنكية و Apple Pay" },
             "USD": { "monthly": "$14.99", "annual": "$149", "sub": "البطاقات و Apple Pay و Google Pay" }
           },
           "features": [
-            "مشاريع وحركات غير محدودة (مقعد مالك واحد)",
-            "70 أمراً صوتياً + 150 مسح فاتورة/إنستاباي شهرياً",
-            "إدارة مهام متكاملة (حالات مخصصة + قوائم Checklists)",
-            "تحليلات كل الفترات + صور متعددة لكل حركة + PDF بلا حدود"
+            "مشاريع وحركات مالية غير محدودة (مقعد مالك واحد)",
+            "70 أمراً صوتياً + 150 عملية مسح إيصالات وإنستاباي شهرياً",
+            "إدارة مهام متكاملة بحالات مخصصة وقوائم متابعة",
+            "تحليلات لكافة الفترات الزمنية ومرفقات متعددة لكل حركة"
           ]
         },
         {
           "id": "team",
           "hero": true,
           "name": "باقة الفريق (Team)",
-          "highlight": "تغنيك عن شيتات العُهد + تطبيق مهام منفصل",
-          "desc": "عُهد الفريق لايف، صلاحيات مخصصة لكل دور، مهام مشتركة، وحصة AI كبيرة للفريق.",
+          "highlight": "حتى 3 أعضاء فريق · مشاريع غير محدودة",
+          "desc": "لفرق العمل والمواقع لإدارة العُهد النقدية والمصروفات والمهام بصلاحيات محددة.",
           "prices": {
-            "EGP": { "monthly": "599 ج.م", "annual": "5,990 ج.م", "sub": "~20 ج.م يومياً للفريق كله · ربع سنوي: 1,649 ج.م" },
+            "EGP": { "monthly": "599 ج.م", "annual": "5,990 ج.م", "sub": "اشتراك ربع سنوي: 1,649 ج.م" },
             "SAR": { "monthly": "149 ر.س", "annual": "1,490 ر.س", "sub": "بطاقات بنكية و Apple Pay" },
             "AED": { "monthly": "149 د.إ", "annual": "1,490 د.إ", "sub": "بطاقات بنكية و Apple Pay" },
             "USD": { "monthly": "$39.99", "annual": "$399", "sub": "البطاقات و Apple Pay و Google Pay" }
           },
           "features": [
-            "حتى 3 مقاعد فريق بدعوة واتساب فورية وصلاحيات لكل دور",
-            "مشاريع وحركات غير محدودة مع فصل صلاحيات كل مشروع",
-            "150 أمراً صوتياً + 300 مسح فاتورة/إنستاباي شهرياً للفريق",
-            "تسوية عُهد لحظية + إسناد مهام وChecklists + تحليلات كاملة"
+            "حتى 3 مقاعد لأعضاء الفريق بصلاحيات محددة لكل دور",
+            "مشاريع وحركات غير محدودة مع تخصيص الوصول لكل مشروع",
+            "150 أمراً صوتياً + 300 عملية مسح إيصالات وإنستاباي شهرياً",
+            "تسوية لحظية للعُهد النقدية وتقارير أداء وتصنيفات شاملة"
           ]
         },
         {
           "id": "office",
           "name": "المكاتب والشركات (Office)",
-          "highlight": "أوفر بـ 40%+ من أنظمة الشركات التقليدية",
-          "desc": "سعة مقاعد وذكاء اصطناعي مضاعفة للمكاتب الهندسية وشركات المقاولات والبراندات.",
+          "highlight": "حتى 8 أعضاء فريق · مشاريع غير محدودة",
+          "desc": "للمكاتب الهندسية والشركات متعددة المشاريع والفروع بسعة تشغيلية أعلى.",
           "prices": {
-            "EGP": { "monthly": "1,199 ج.م", "annual": "11,990 ج.م", "sub": "~150 ج.م للمقعد شهرياً · ربع سنوي: 3,290 ج.م" },
+            "EGP": { "monthly": "1,199 ج.م", "annual": "11,990 ج.م", "sub": "اشتراك ربع سنوي: 3,290 ج.م" },
             "SAR": { "monthly": "349 ر.س", "annual": "3,490 ر.س", "sub": "بطاقات بنكية و Apple Pay" },
             "AED": { "monthly": "349 د.إ", "annual": "3,490 د.إ", "sub": "بطاقات بنكية و Apple Pay" },
             "USD": { "monthly": "$99", "annual": "$990", "sub": "البطاقات و Apple Pay و Google Pay" }
           },
           "features": [
-            "حتى 8 مقاعد فريق عبر مشاريع وفروع غير محدودة",
-            "350 أمراً صوتياً + 700 مسح فاتورة/إنستاباي شهرياً للفريق",
-            "تبديل فوري بين مساحات العمل + تحليلات شاملة للمكتب",
-            "أولوية في الدعم الفني والمساعدة في إعداد مساحة عمل الشركة"
+            "حتى 8 مقاعد لأعضاء الفريق عبر مشاريع وفروع غير محدودة",
+            "350 أمراً صوتياً + 700 عملية مسح إيصالات وإنستاباي شهرياً",
+            "التنقل بين مساحات العمل المتعددة وتحليلات مالية موحّدة",
+            "أولوية في الدعم الفني والمساعدة في تهيئة حسابات الشركة"
           ]
         }
       ]
@@ -1037,8 +1037,8 @@ export const I18N = {
           "a": "تنشئ دفتراً مستقلاً لكل كوليكشن أو مشروع أو فرع، وتسجّل إعلانات Meta والخامات والشحن وعُهد الفريق بالصوت أو بمشاركة إنستاباي، فترى كل جنيه أين ذهب دون ضياع المصروفات الصغيرة في المحادثات."
         },
         {
-          "q": "لماذا يعتبر onebase. أوفر وأقوى قيمة من تطبيقات المشاريع وبرامج المحاسبة؟",
-          "a": "لأننا لا نحاسبك على كل مشروع ولا نحجز بياناتك أبداً إذا أوقفت الاشتراك. بدءاً من 199 ج.م شهرياً تحصل على مشاريع وحركات غير محدودة، ذكاء اصطناعي للصوت والفواتير وإنستاباي، وإدارة مهام كاملة بالـ Checklists في تطبيق واحد بدلاً من اشتراكين منفصلين."
+          "q": "كيف تختلف باقات onebase. عن أنظمة إدارة المشاريع والمحاسبة الأخرى؟",
+          "a": "لا يفرض onebase. رسوماً إضافية على كل مشروع، ولا يقيّد الوصول إلى سجلاتك المالية التاريخية عند انتهاء الاشتراك. تبدأ الباقات المدفوعة من 199 ج.م شهرياً وتشمل مشاريع غير محدودة، توثيقاً ذكياً بالصوت والفواتير، وإدارة مهام وعُهد مدمجة."
         },
         {
           "q": "هل يحتاج العميل لتحميل التطبيق للاطلاع على كشف الحساب؟",
