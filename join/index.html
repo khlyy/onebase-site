@@ -418,15 +418,31 @@
   </main>
 
   <script src="../site-config.js"></script>
-  <script>
+  <script type="module">
+    import { initAnalytics, track } from "../analytics.js?v=20";
+
     (function () {
       var TOKEN_PATTERN = /^[A-Za-z0-9_-]{16,128}$/;
       var PREVIEW_ENDPOINT = "https://seowiyqzgdopdrojxbih.supabase.co/functions/v1/invite-link";
+
+      // Initialize PostHog cleanly (analytics.js strips ?token= and /join/<token> from URL/path properties)
+      initAnalytics("ar");
 
       var elLoading = document.getElementById("state-loading");
       var elValid = document.getElementById("state-valid");
       var elError = document.getElementById("state-error");
       var elToast = document.getElementById("copy-toast");
+      var landingViewTracked = false;
+
+      function trackLandingViewed(valid, errorReason, accessRole) {
+        if (landingViewTracked) return;
+        landingViewTracked = true;
+        track("invite_landing_viewed", {
+          valid: Boolean(valid),
+          error_reason: errorReason || null,
+          access_role: accessRole || null
+        });
+      }
 
       // Sync store download links from site-config.js when present
       var cfg = window.ONEBASE_CONFIG || {};
@@ -434,9 +450,21 @@
       var androidLink = document.getElementById("btn-android");
       if (iosLink) {
         iosLink.href = (!cfg.betaMode && cfg.appStoreUrl) ? cfg.appStoreUrl : (cfg.testflightUrl || iosLink.href);
+        iosLink.addEventListener("click", function () {
+          track("invite_landing_cta_clicked", { action: "install_ios" });
+        });
       }
       if (androidLink) {
         androidLink.href = (!cfg.betaMode && cfg.playStoreUrl) ? cfg.playStoreUrl : (cfg.androidPlayTestingUrl || androidLink.href);
+        androidLink.addEventListener("click", function () {
+          track("invite_landing_cta_clicked", { action: "install_android" });
+        });
+      }
+      var openAppBtn = document.getElementById("btn-open-app");
+      if (openAppBtn) {
+        openAppBtn.addEventListener("click", function () {
+          track("invite_landing_cta_clicked", { action: "open_app" });
+        });
       }
 
       function extractToken() {
@@ -488,6 +516,7 @@
         elLoading.classList.add("hidden");
         elValid.classList.add("hidden");
         elError.classList.remove("hidden");
+        trackLandingViewed(false, reason || "not_found", null);
       }
 
       function formatExpiry(iso) {
@@ -594,15 +623,18 @@
         document.getElementById("code-value").textContent = token;
 
         document.getElementById("btn-copy-link").onclick = function () {
+          track("invite_landing_cta_clicked", { action: "copy_link" });
           copyText(canonicalUrl, "Invite link copied");
         };
         document.getElementById("btn-copy-code").onclick = function () {
+          track("invite_landing_cta_clicked", { action: "copy_code" });
           copyText(token, "Invite code copied");
         };
 
         elLoading.classList.add("hidden");
         elError.classList.add("hidden");
         elValid.classList.remove("hidden");
+        trackLandingViewed(true, null, data.access_role || null);
       }
 
       var token = extractToken();

@@ -637,10 +637,15 @@
       </div>
     </footer>
 
-    <script>
+    <script src="../site-config.js"></script>
+    <script type="module">
+      import { initAnalytics, setAnalyticsLang, track } from '../analytics.js?v=20';
+
       (function () {
         const params = new URLSearchParams(window.location.search);
         let lang = params.get('lang') === 'ar' ? 'ar' : 'en';
+
+        initAnalytics(lang);
 
         const html = document.documentElement;
         const enEl = document.getElementById('content-en');
@@ -667,8 +672,11 @@
         }
 
         btnLang.addEventListener('click', function () {
+          const prev = lang;
           const next = lang === 'ar' ? 'en' : 'ar';
           applyLang(next);
+          setAnalyticsLang(next);
+          track('language_switch', { from: prev, to: next });
           const url = new URL(window.location.href);
           url.searchParams.set('lang', next);
           window.history.replaceState({}, '', url.toString());

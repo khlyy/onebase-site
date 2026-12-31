@@ -6,7 +6,7 @@
  * - Supports 1-flag Store launch switch (window.ONEBASE_CONFIG.betaMode = false).
  */
 import { I18N } from './i18n.js?v=19';
-import { initAnalytics, observeSections, setAnalyticsLang, track } from './analytics.js?v=15';
+import { getUtmProps, initAnalytics, observeSections, setAnalyticsLang, track } from './analytics.js?v=20';
 
 const DEFAULT_WAITLIST_ENDPOINT = 'https://seowiyqzgdopdrojxbih.supabase.co/rest/v1/waitlist_leads';
 const DEFAULT_SUPABASE_KEY = 'sb_publishable_XO2fRi-i8GFi8s21FqdSiQ_q1fvdy3q';
@@ -97,25 +97,83 @@ function initialLang() {
   return window.ONEBASE_CONFIG?.defaultLang === 'en' ? 'en' : 'ar';
 }
 
-function detectPlatform() {
+function detectOs() {
   const ua = navigator.userAgent || '';
   if (/Android/i.test(ua)) return 'android';
-  if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
-  return 'ios';
+  if (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+    return 'ios';
+  }
+  return 'desktop';
+}
+
+function detectPlatform() {
+  const os = detectOs();
+  return os === 'android' ? 'android' : 'ios';
 }
 
 function buildLeadSource(base) {
   try {
-    const params = new URLSearchParams(location.search);
+    const utms = getUtmProps();
     const parts = [];
     ['utm_source', 'utm_medium', 'utm_campaign'].forEach((key) => {
-      const val = (params.get(key) || '').trim();
+      const val = String(utms[key] || '').trim();
       if (val) parts.push(`${key}=${val.slice(0, 40)}`);
     });
     return parts.length ? `${base}|${parts.join('&')}` : base;
   } catch {
     return base;
   }
+}
+
+function appendPlayReferrer(baseUrl, utms) {
+  if (!baseUrl) return baseUrl;
+  try {
+    const refParams = new URLSearchParams();
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach((key) => {
+      const val = String(utms[key] || '').trim();
+      if (val) refParams.set(key, val);
+    });
+    const refString = refParams.toString();
+    if (!refString) return baseUrl;
+    const u = new URL(baseUrl);
+    u.searchParams.set('referrer', refString);
+    return u.toString();
+  } catch {
+    return baseUrl;
+  }
+}
+
+function appendAppleCampaignToken(baseUrl, utms) {
+  if (!baseUrl) return baseUrl;
+  try {
+    const parts = [utms.utm_source, utms.utm_campaign]
+      .map((v) => String(v || '').trim().replace(/[^A-Za-z0-9._-]+/g, '_'))
+      .filter(Boolean);
+    const ct = parts.join('_').slice(0, 40);
+    if (!ct) return baseUrl;
+    const u = new URL(baseUrl);
+    u.searchParams.set('ct', ct);
+    return u.toString();
+  } catch {
+    return baseUrl;
+  }
+}
+
+function resolveCtaTargetType(el) {
+  const rawHref = (el.getAttribute('href') || '').trim();
+  if (rawHref.startsWith('#')) return 'anchor_scroll';
+  const href = (el.href || rawHref).toLowerCase();
+  if (href.includes('testflight.apple.com')) return 'testflight';
+  if (href.includes('apps.apple.com')) return 'app_store';
+  if (href.includes('groups.google.com')) return 'play_group';
+  if (href.includes('play.google.com/apps/testing')) return 'play_testing';
+  if (href.includes('play.google.com')) return 'play_store';
+  const placement = el.dataset.trackCta || '';
+  const isStoreLive = window.ONEBASE_CONFIG?.betaMode === false;
+  if (placement.includes('ios')) return isStoreLive ? 'app_store' : 'testflight';
+  if (placement.includes('group')) return 'play_group';
+  if (placement.includes('play')) return isStoreLive ? 'play_store' : 'play_testing';
+  return 'anchor_scroll';
 }
 
 let lang = initialLang();
@@ -160,9 +218,12 @@ function phoneMarkup({ shot, top = 'canvas', alt, caption = '', zoomHint, eager 
 
 function hydrateLinks() {
   const cfg = window.ONEBASE_CONFIG || {};
+  const utms = getUtmProps();
   const isStoreLive = cfg.betaMode === false;
-  const iosUrl = (isStoreLive ? cfg.appStoreUrl : cfg.testflightUrl || '').trim();
-  const playDirectUrl = (isStoreLive ? cfg.playStoreUrl : '').trim();
+  const rawIosUrl = (isStoreLive ? cfg.appStoreUrl : cfg.testflightUrl || '').trim();
+  const iosUrl = appendAppleCampaignToken(rawIosUrl, utms);
+  const rawPlayDirectUrl = (isStoreLive ? cfg.playStoreUrl : '').trim();
+  const playDirectUrl = appendPlayReferrer(rawPlayDirectUrl, utms);
   const groupUrl = (cfg.androidGoogleGroupUrl || '').trim();
   const playTestUrl = (cfg.androidPlayTestingUrl || '').trim();
 
@@ -712,7 +773,13 @@ function bind() {
   document.addEventListener('click', (e) => {
     const trackedCta = e.target.closest('[data-track-cta]');
     if (trackedCta) {
-      track('cta_click', { placement: trackedCta.dataset.trackCta });
+      const cfg = window.ONEBASE_CONFIG || {};
+      track('cta_click', {
+        placement: trackedCta.dataset.trackCta,
+        target_type: resolveCtaTargetType(trackedCta),
+        detected_os: detectOs(),
+        beta_mode: Boolean(cfg.betaMode),
+      });
     }
 
     const methodBtn = e.target.closest('[data-method-index]');

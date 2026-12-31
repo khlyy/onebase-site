@@ -1,8 +1,22 @@
 /**
  * onebase. Lightweight Conversion Analytics (PostHog-first + optional Clarity / GA4)
  * - Zero-op when no key is set in window.ONEBASE_CONFIG or on localhost preview.
- * - Captures 6 core funnel events + automatic UTM & language attribution.
+ * - Persists first-touch UTM & click-ID attribution in localStorage across pages & language switches.
+ * - Strips sensitive query params (e.g. ?token= on /join/) before sending URL/path properties.
  */
+
+const ATTRIBUTION_STORAGE_KEY = 'onebase_first_touch_attribution';
+const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+const CLICK_ID_KEYS = ['fbclid', 'gclid', 'ttclid'];
+const SENSITIVE_PARAMS = new Set([
+  'token',
+  'invite',
+  'access_token',
+  'refresh_token',
+  'code',
+  'secret',
+  'key',
+]);
 
 let initialized = false;
 let currentLang = 'en';
@@ -13,26 +27,126 @@ function isLocalPreview() {
   return h === 'localhost' || h === '127.0.0.1' || h === '0.0.0.0' || location.protocol === 'file:';
 }
 
-function getUtmProps() {
-  const out = {};
+export function sanitizePath(rawPath) {
+  const path = String(rawPath || '/');
+  // Redact invite token path segments like /join/<token> -> /join/
+  if (/^\/join\/(?!index\.html(?:\/|$))[^/?#]+/i.test(path)) {
+    return '/join/';
+  }
+  return path;
+}
+
+export function sanitizeUrl(rawUrl) {
+  if (!rawUrl) return '';
+  try {
+    const base = location.origin && location.origin !== 'null' ? location.origin : 'https://onebasepay.com';
+    const u = new URL(String(rawUrl), base);
+    u.pathname = sanitizePath(u.pathname);
+    const toDelete = [];
+    u.searchParams.forEach((_, key) => {
+      if (SENSITIVE_PARAMS.has(key.toLowerCase())) {
+        toDelete.push(key);
+      }
+    });
+    toDelete.forEach((key) => u.searchParams.delete(key));
+    return u.toString();
+  } catch {
+    return sanitizePath(location.pathname);
+  }
+}
+
+function readStoredAttribution() {
+  try {
+    const raw = localStorage.getItem(ATTRIBUTION_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeStoredAttribution(data) {
+  try {
+    localStorage.setItem(ATTRIBUTION_STORAGE_KEY, JSON.stringify(data));
+  } catch {
+    // ignore storage quota / private mode errors
+  }
+}
+
+function extractCurrentAttribution(lang) {
+  const fresh = {};
   try {
     const params = new URLSearchParams(location.search);
-    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach((k) => {
+    UTM_KEYS.forEach((k) => {
       const v = (params.get(k) || '').trim();
-      if (v) out[k] = v.slice(0, 80);
+      if (v) fresh[k] = v.slice(0, 80);
+    });
+    CLICK_ID_KEYS.forEach((k) => {
+      const v = (params.get(k) || '').trim();
+      if (v) fresh[k] = v.slice(0, 160);
     });
   } catch {
     // ignore URL parsing errors
   }
+
   if (document.referrer) {
     try {
       const refHost = new URL(document.referrer).hostname;
-      if (refHost && refHost !== location.hostname) out.referrer_host = refHost;
+      if (refHost && refHost !== location.hostname) fresh.referrer_host = refHost;
     } catch {
       // ignore invalid referrer
     }
   }
-  return out;
+
+  if (lang === 'ar' || lang === 'en') {
+    fresh.landing_lang = lang;
+  }
+
+  return fresh;
+}
+
+export function getUtmProps() {
+  const stored = readStoredAttribution();
+  const fresh = extractCurrentAttribution(currentLang);
+
+  // First-touch wins: keep already-persisted keys and fill in any newly observed keys
+  const merged = { ...fresh, ...stored };
+
+  // Persist if we gained any new attribution keys
+  const storedKeys = Object.keys(stored);
+  const mergedKeys = Object.keys(merged);
+  if (mergedKeys.length > storedKeys.length) {
+    writeStoredAttribution(merged);
+  }
+
+  return merged;
+}
+
+function sanitizeEventProps(properties) {
+  if (!properties || typeof properties !== 'object') return properties;
+  const urlKeys = ['$current_url', '$referrer', '$initial_current_url', '$initial_referrer', 'url', 'referrer'];
+  urlKeys.forEach((k) => {
+    if (typeof properties[k] === 'string' && properties[k]) {
+      properties[k] = sanitizeUrl(properties[k]);
+    }
+  });
+  if (typeof properties.$pathname === 'string') {
+    properties.$pathname = sanitizePath(properties.$pathname);
+  }
+  if (typeof properties.path === 'string') {
+    properties.path = sanitizePath(properties.path);
+  }
+  SENSITIVE_PARAMS.forEach((k) => {
+    if (k in properties) delete properties[k];
+  });
+  if (properties.$set && typeof properties.$set === 'object') {
+    sanitizeEventProps(properties.$set);
+  }
+  if (properties.$set_once && typeof properties.$set_once === 'object') {
+    sanitizeEventProps(properties.$set_once);
+  }
+  return properties;
 }
 
 function loadPostHog(key, host) {
@@ -89,6 +203,8 @@ function loadPostHog(key, host) {
     capture_pageview: true,
     capture_pageleave: true,
     autocapture: false,
+    property_denylist: ['token', 'invite'],
+    sanitize_properties: sanitizeEventProps,
   });
   posthogReady = true;
 }
@@ -120,7 +236,11 @@ function loadGa4(ga4Id) {
     window.dataLayer.push(arguments);
   };
   window.gtag('js', new Date());
-  window.gtag('config', ga4Id, { anonymize_ip: true });
+  window.gtag('config', ga4Id, {
+    anonymize_ip: true,
+    page_location: sanitizeUrl(location.href),
+    page_path: sanitizePath(location.pathname),
+  });
 }
 
 export function setAnalyticsLang(lang) {
@@ -135,6 +255,9 @@ export function initAnalytics(lang) {
   if (initialized) return;
   initialized = true;
 
+  // Always persist first-touch UTMs/attribution even on local preview
+  const attribution = getUtmProps();
+
   const cfg = window.ONEBASE_CONFIG || {};
   const allowLocal = Boolean(cfg.analyticsDebugLocal);
   if (isLocalPreview() && !allowLocal) return;
@@ -146,19 +269,21 @@ export function initAnalytics(lang) {
 
   if (phKey) {
     loadPostHog(phKey, phHost);
-    window.posthog?.register?.({ site_lang: currentLang, ...getUtmProps() });
+    window.posthog?.register?.({ site_lang: currentLang, ...attribution });
   }
   if (clarityId) loadClarity(clarityId);
   if (ga4Id) loadGa4(ga4Id);
 }
 
 export function track(eventName, props = {}) {
-  const payload = {
+  const payload = sanitizeEventProps({
     lang: currentLang,
-    path: location.pathname,
+    path: sanitizePath(location.pathname),
+    $current_url: sanitizeUrl(location.href),
+    $pathname: sanitizePath(location.pathname),
     ...getUtmProps(),
     ...props,
-  };
+  });
 
   try {
     if (window.posthog?.capture) {
