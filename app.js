@@ -5,8 +5,8 @@
  * - Wires 6-event PostHog/Clarity conversion funnel + UTM capture into Supabase public.waitlist_leads.
  * - Supports 1-flag Store launch switch (window.ONEBASE_CONFIG.betaMode = false).
  */
-import { I18N } from './i18n.js?v=23';
-import { initAnalytics, observeSections, setAnalyticsLang, track } from './analytics.js?v=23';
+import { I18N } from './i18n.js?v=24';
+import { initAnalytics, observeSections, setAnalyticsLang, track } from './analytics.js?v=24';
 
 const DEFAULT_WAITLIST_ENDPOINT = 'https://seowiyqzgdopdrojxbih.supabase.co/rest/v1/waitlist_leads';
 const DEFAULT_SUPABASE_KEY = 'sb_publishable_XO2fRi-i8GFi8s21FqdSiQ_q1fvdy3q';
@@ -583,6 +583,9 @@ function renderPricing() {
               )}</span></li>`
           )
           .join('');
+        const highlightPill = tier.highlight
+          ? `<div class="pricing-value-pill">${esc(tier.highlight)}</div>`
+          : '';
         return `
           <article class="${cls}">
             <div class="pricing-card-top">
@@ -590,6 +593,7 @@ function renderPricing() {
                 <h3>${esc(tier.name)}</h3>
                 ${badge}
               </div>
+              ${highlightPill}
               <p class="pricing-desc">${esc(tier.desc)}</p>
             </div>
             <div class="pricing-price-block">

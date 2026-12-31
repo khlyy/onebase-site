@@ -3069,6 +3069,24 @@ section[id] {
   font-weight: 700;
 }
 
+.pricing-value-pill {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--inflow-bg);
+  border: 1px solid var(--inflow-line);
+  color: var(--brand);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.pricing-card--hero .pricing-value-pill {
+  background: rgba(126, 226, 184, 0.14);
+  border-color: rgba(126, 226, 184, 0.3);
+  color: var(--mint-accent);
+}
+
 .pricing-desc {
   font-size: 13.5px;
   line-height: 1.55;
