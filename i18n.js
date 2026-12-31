@@ -218,11 +218,16 @@ export const I18N = {
         {
           "id": "custody",
           "highlighted": true,
-          "eyebrow": "Custody & Access Control",
-          "title": "Real-time petty-cash custody with role-scoped permissions.",
-          "body": "Invite team members to specific projects via secure invite link. Each member records expenses and attaches receipts from their phone — updating project balances and reconciling custody automatically while restricting visibility to authorized accounts.",
+          "eyebrow": "Custody, Permissions & Audit Trail",
+          "title": "Full visibility over team spending, custody, and every change made.",
+          "body": "Invite team members to specific accounts via a single link. Every transaction is attributed by name, timestamp, and receipt — with built-in audit transparency so nothing is altered or erased silently.",
+          "bullets": [
+            { "title": "Full audit trail (no silent deletions)", "text": "Deleted transactions remain visibly struck through in the ledger with who deleted them and when, preserving complete financial accountability." },
+            { "title": "Automatic custody reconciliation", "text": "Expenses logged by any team member deduct immediately from their custody balance and update the account in real time." },
+            { "title": "Role-scoped permissions", "text": "Each teammate accesses only their assigned accounts, personal custody, and tasks while owner summaries stay protected." }
+          ],
           "calloutLabel": "Practical example:",
-          "calloutText": "Transfer 5,000 EGP in custody to a site engineer. When they record a 1,200 EGP receipted expense, their remaining custody balance (3,800 EGP) and the project ledger update immediately.",
+          "calloutText": "Transfer 5,000 EGP in custody to a team member. When they log a 1,200 EGP receipted expense, their remaining custody balance (3,800 EGP) and the account ledger update immediately — with full history preserved.",
           "phones": [
             {
               "shot": "06-team-custody.png",
@@ -289,23 +294,23 @@ export const I18N = {
           "id": "tasks",
           "tinted": true,
           "reverse": true,
-          "eyebrow": "Operational Task Management",
-          "title": "Track project tasks and deliverables alongside your financial records.",
-          "body": "Manage site handovers, vendor follow-ups, and internal operations in the same workspace as your project ledgers without maintaining separate tools.",
+          "eyebrow": "Planning, Tasks & Notes",
+          "title": "Plan work, review team deliverables, and keep notes alongside your cashbooks.",
+          "body": "Organize daily work plans, track items waiting for your review, and capture operational notes inside the same workspace — keeping execution and finances aligned across any business.",
           "bullets": [
-            { "title": "Custom workflow statuses", "text": "Organize tasks across Open, In Progress, Review, Complete, or custom team stages." },
-            { "title": "Structured checklists", "text": "Break inspections, procurement, or deliverables into verifiable checklist items." },
-            { "title": "Project & workspace tasks", "text": "Link tasks directly to a project ledger or assign general operational tasks across the team." },
-            { "title": "Unified voice logging", "text": "Record an expense and its follow-up task in a single voice entry." }
+            { "title": "Work planning & custom stages", "text": "Plan team workflows with clear stages (Open, In Progress, Needs Review, Complete) or custom statuses tailored to your business." },
+            { "title": "Review & approval tracking", "text": "Filter instantly for items awaiting review or overdue so nothing stalls without your sign-off." },
+            { "title": "Checklists & operational notes", "text": "Break deliverables into step-by-step checklists and attach detailed notes as a shared team reference." },
+            { "title": "Account & company-wide planning", "text": "Link plans to a specific account or track general business operations — and log expenses and tasks together by voice." }
           ],
           "calloutLabel": "Multi-workspace access:",
-          "calloutText": "Work across multiple organizations? Switch between your own workspace and invited workspaces instantaneously without signing out.",
+          "calloutText": "Work across multiple businesses or branches? Switch between your own workspace and invited workspaces instantaneously without signing out.",
           "phones": [
             {
               "shot": "07-tasks-command.png",
               "top": "canvas",
-              "caption": "Tasks, Checklists & Custom Statuses",
-              "alt": "onebase. tasks list organized by Overdue, Today, and Upcoming linked to cashbooks"
+              "caption": "Planning, Review Stages, Checklists & Notes",
+              "alt": "onebase. tasks and planning view showing statuses, checklists, and notes linked to accounts"
             }
           ]
         },
@@ -349,14 +354,14 @@ export const I18N = {
           "accounting": { "tone": "no", "text": "Manual data entry only" }
         },
         {
-          "feature": "Team petty-cash custody & permissions",
-          "onebase": { "tone": "ok", "text": "Live reconciliation & role permissions" },
-          "whatsapp": { "tone": "no", "text": "Manual spreadsheet reconciliation" },
+          "feature": "Team custody, permissions & audit trail",
+          "onebase": { "tone": "ok", "text": "Live sync + transparent struck-through deletions" },
+          "whatsapp": { "tone": "no", "text": "Manual reconciliation & deleted messages" },
           "accounting": { "tone": "warn", "text": "Complex journal entries" }
         },
         {
-          "feature": "Operational tasks & checklists",
-          "onebase": { "tone": "ok", "text": "Integrated with project ledgers" },
+          "feature": "Planning, review stages, checklists & notes",
+          "onebase": { "tone": "ok", "text": "Integrated directly with accounts" },
           "whatsapp": { "tone": "no", "text": "Untracked chat follow-ups" },
           "accounting": { "tone": "no", "text": "Requires a separate tool" }
         },
@@ -420,7 +425,7 @@ export const I18N = {
           "id": "pro",
           "name": "Pro Solo",
           "highlight": "1 User · Unlimited Projects",
-          "desc": "For independent engineers, consultants, and business owners managing multiple projects.",
+          "desc": "For founders, professionals, and solo operators managing multiple accounts or projects.",
           "prices": {
             "EGP": { "monthly": "199 EGP", "annual": "1,990 EGP", "sub": "Quarterly billing: 549 EGP" },
             "SAR": { "monthly": "49 SAR", "annual": "490 SAR", "sub": "Apple Pay & Mada / Cards" },
@@ -439,7 +444,7 @@ export const I18N = {
           "hero": true,
           "name": "Team",
           "highlight": "Up to 4 Team Members · Unlimited Projects",
-          "desc": "For project and field teams tracking petty-cash custody, expenses, and tasks together.",
+          "desc": "For growing teams managing shared accounts, petty-cash custody, planning, and tasks together.",
           "prices": {
             "EGP": { "monthly": "599 EGP", "annual": "5,990 EGP", "sub": "Quarterly billing: 1,649 EGP" },
             "SAR": { "monthly": "149 SAR", "annual": "1,490 SAR", "sub": "Apple Pay & Mada / Cards" },
@@ -457,7 +462,7 @@ export const I18N = {
           "id": "office",
           "name": "Office",
           "highlight": "Up to 8 Team Members · Unlimited Projects",
-          "desc": "For engineering firms, contractors, and multi-branch companies with larger teams.",
+          "desc": "For established companies, agencies, and multi-branch teams requiring higher capacity.",
           "prices": {
             "EGP": { "monthly": "1,499 EGP", "annual": "14,990 EGP", "sub": "Quarterly billing: 4,190 EGP" },
             "SAR": { "monthly": "349 SAR", "annual": "3,490 SAR", "sub": "Apple Pay & Mada / Cards" },
@@ -772,11 +777,16 @@ export const I18N = {
         {
           "id": "custody",
           "highlighted": true,
-          "eyebrow": "إدارة العُهد والصلاحيات",
-          "title": "متابعة لحظية لعُهد الفريق بصلاحيات محددة لكل عضو.",
-          "body": "أرسل رابط دعوة لمشروع محدد في ثوانٍ. يسجّل كل عضو مصروفاته ويرفق الإيصال من هاتفه لتظهر فوراً في دفتر المشروع وتُخصم تلقائياً من رصيد عُهدته، مع اطلاع كل دور على الحسابات المصرّح له بها فقط.",
+          "eyebrow": "العُهد والصلاحيات وسجل المراجعة",
+          "title": "رقابة كاملة على مصروفات وعُهد الفريق — مع سجل مراجعة لا يُمحى.",
+          "body": "أضف أعضاء فريقك إلى الحسابات المخصصة لهم فقط عبر رابط دعوة مباشر. كل حركة تُوثَّق باسم وتوقيت من أضافها مع صورة الإيصال، وبشفافية كاملة تمنع أي تعديل أو حذف صامت.",
+          "bullets": [
+            { "title": "سجل مراجعة شفاف بدون حذف صامت", "text": "أي حركة يتم حذفها تظل ظاهرة مشطوبة داخل الدفتر باسم من حذفها وتوقيته، لضمان رقابة مالية كاملة على كل مبلغ." },
+            { "title": "تسوية لحظية للعُهد النقدية", "text": "أي مصروف يسجّله عضو الفريق يُخصم تلقائياً من رصيد عُهدته ويظهر فوراً في دفتر الحساب." },
+            { "title": "صلاحيات مستقلة لكل دور", "text": "يصل كل عضو إلى الحسابات والمهام المصرّح له بها فقط، بينما تبقى ملخصات الإدارة والإيرادات محمية لصاحب الحساب." }
+          ],
           "calloutLabel": "مثال عملي:",
-          "calloutText": "عند تحويل عُهدة بقيمة 5,000 ج.م لمهندس الموقع وتسجيله مصروفاً بقيمة 1,200 ج.م بالفاتورة، يُحدّث رصيد العُهدة المتبقي (3,800 ج.م) وصافي المشروع تلقائياً.",
+          "calloutText": "عند تحويل عُهدة بقيمة 5,000 ج.م لأحد أعضاء الفريق وتسجيله مصروفاً بقيمة 1,200 ج.م بالفاتورة، يُحدّث رصيد العُهدة المتبقي (3,800 ج.م) وصافي الحساب تلقائياً مع حفظ كامل سجل الحركات.",
           "phones": [
             {
               "shot": "06-team-custody.png",
@@ -843,23 +853,23 @@ export const I18N = {
           "id": "tasks",
           "tinted": true,
           "reverse": true,
-          "eyebrow": "إدارة المهام التشغيلية",
-          "title": "متابعة المهام والتسليمات مرتبطة مباشرة بحساب كل مشروع.",
-          "body": "أدر تسليمات المواقع، متابعات الموردين، والمهام الإدارية داخل نفس مساحة العمل دون الحاجة لأدوات منفصلة.",
+          "eyebrow": "التخطيط والمهام والملاحظات",
+          "title": "خطّط شغلك، راجع تسليمات فريقك، ودوّن ملاحظاتك في مكان واحد.",
+          "body": "أدر خطط العمل اليومية، المهام التي تحتاج مراجعتك واعتمادك، والملاحظات التشغيلية داخل نفس مساحة العمل — لتبقى التنفيذات مرتبطة بحساباتك في أي مجال عمل دون الحاجة لأدوات منفصلة.",
           "bullets": [
-            { "title": "حالات عمل مخصصة", "text": "تنظيم سير المهام حسب مراحل عملك (مفتوحة، قيد التنفيذ، مراجعة، مكتملة)." },
-            { "title": "قوائم مهام فرعية (Checklists)", "text": "تقسيم بنود الاستلام أو التوريد إلى خطوات واضحة قابلة للمراجعة." },
-            { "title": "مهام المشاريع والتشغيل العام", "text": "ربط المهمة بمشروع محدد أو تسجيلها كمهمة عامة مع إسنادها للعضو المسؤول." },
-            { "title": "تسجيل صوتي موحّد", "text": "توثيق المصروف والمهمة المرتبطة به في أمر صوتي واحد بشكل فوري." }
+            { "title": "التخطيط ومراحل العمل المخصصة", "text": "نظّم خطط الفريق بمراحل واضحة (مفتوحة، قيد التنفيذ، يحتاج مراجعة، مكتملة) أو حالات مخصصة تناسب طبيعة عملك." },
+            { "title": "متابعة ما يحتاج مراجعة واعتماد", "text": "افرز فوراً المهام الجاهزة للمراجعة أو المتأخرة لمتابعة التنفيذ واتخاذ القرار في وقته." },
+            { "title": "قوائم خطوات وملاحظات (Checklists & Notes)", "text": "قسّم أي مهمة إلى خطوات واضحة للتنفيذ، وأضف ملاحظات تفصيلية على المهام والحسابات كمرجع دائم للفريق." },
+            { "title": "خطط المشاريع والتشغيل العام", "text": "اربط المهام بحساب معين أو دوّن خططاً وملاحظات عامة للشركة، مع إمكانية تسجيل المصروف والمهمة معاً بالصوت." }
           ],
           "calloutLabel": "تعدد مساحات العمل:",
-          "calloutText": "التنقل الفوري بين حساب شركتك الخاص ومساحات العمل المشتركة مع شركات أو عملاء آخرين دون تسجيل خروج.",
+          "calloutText": "تعمل عبر أكثر من شركة أو فرع؟ انتقل فوراً بين مساحة عملك الخاصة ومساحات العمل المشتركة دون تسجيل خروج.",
           "phones": [
             {
               "shot": "07-tasks-command.png",
               "top": "canvas",
-              "caption": "إدارة المهام وقوائم المتابعة",
-              "alt": "شاشة المهام في onebase. مرتبة حسب المتأخر واليوم والقادم"
+              "caption": "التخطيط، مراحل المراجعة، القوائم والملاحظات",
+              "alt": "شاشة التخطيط والمهام في onebase. تعرض حالات العمل والمراجعة وقوائم الخطوات والملاحظات"
             }
           ]
         },
@@ -903,14 +913,14 @@ export const I18N = {
           "accounting": { "tone": "no", "text": "إدخال يدوي فقط" }
         },
         {
-          "feature": "تسوية عُهد الفريق والصلاحيات",
-          "onebase": { "tone": "ok", "text": "تسوية لحظية وصلاحيات محددة لكل دور" },
-          "whatsapp": { "tone": "no", "text": "مراجعة وتصفية يدوية" },
+          "feature": "تسوية العُهد والرقابة وسجل المراجعة",
+          "onebase": { "tone": "ok", "text": "تسوية لحظية + سجل شفاف للحركات المحذوفة" },
+          "whatsapp": { "tone": "no", "text": "مراجعة يدوية ورسائل قابلة للحذف" },
           "accounting": { "tone": "warn", "text": "قيود محاسبية معقدة لغير المختصين" }
         },
         {
-          "feature": "إدارة المهام وقوائم المتابعة",
-          "onebase": { "tone": "ok", "text": "مدمجة مباشرة مع حسابات المشاريع" },
+          "feature": "التخطيط والمراجعة وقوائم الخطوات والملاحظات",
+          "onebase": { "tone": "ok", "text": "مدمجة مباشرة مع حسابات الشغل" },
           "whatsapp": { "tone": "no", "text": "متابعات متفرقة داخل المحادثات" },
           "accounting": { "tone": "no", "text": "تتطلب أداة مستقلة" }
         },
@@ -974,7 +984,7 @@ export const I18N = {
           "id": "pro",
           "name": "برو فردي (Pro Solo)",
           "highlight": "مستخدم واحد · مشاريع غير محدودة",
-          "desc": "للمهندسين والمستقلين وأصحاب الأعمال لإدارة عدة مشاريع بالتوازي.",
+          "desc": "لأصحاب الأعمال والمستقلين لإدارة عدة حسابات ومشاريع بالتوازي.",
           "prices": {
             "EGP": { "monthly": "199 ج.م", "annual": "1,990 ج.م", "sub": "اشتراك ربع سنوي: 549 ج.م" },
             "SAR": { "monthly": "49 ر.س", "annual": "490 ر.س", "sub": "بطاقات بنكية و Apple Pay" },
@@ -993,7 +1003,7 @@ export const I18N = {
           "hero": true,
           "name": "باقة الفريق (Team)",
           "highlight": "حتى 4 أعضاء فريق · مشاريع غير محدودة",
-          "desc": "لفرق العمل والمواقع لإدارة العُهد النقدية والمصروفات والمهام بصلاحيات محددة.",
+          "desc": "لفرق العمل لإدارة الحسابات المشتركة والعُهد والتخطيط والمهام بصلاحيات محددة.",
           "prices": {
             "EGP": { "monthly": "599 ج.م", "annual": "5,990 ج.م", "sub": "اشتراك ربع سنوي: 1,649 ج.م" },
             "SAR": { "monthly": "149 ر.س", "annual": "1,490 ر.س", "sub": "بطاقات بنكية و Apple Pay" },
@@ -1011,7 +1021,7 @@ export const I18N = {
           "id": "office",
           "name": "المكاتب والشركات (Office)",
           "highlight": "حتى 8 أعضاء فريق · مشاريع غير محدودة",
-          "desc": "للمكاتب الهندسية والشركات متعددة المشاريع والفروع بسعة تشغيلية أعلى.",
+          "desc": "للشركات والوكالات والأنشطة متعددة المشاريع والفروع بسعة تشغيلية أعلى.",
           "prices": {
             "EGP": { "monthly": "1,499 ج.م", "annual": "14,990 ج.م", "sub": "اشتراك ربع سنوي: 4,190 ج.م" },
             "SAR": { "monthly": "349 ر.س", "annual": "3,490 ر.س", "sub": "بطاقات بنكية و Apple Pay" },
