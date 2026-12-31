@@ -392,6 +392,11 @@ export const I18N = {
       "ctaTrial": "Start 14-Day Free Trial",
       "ctaPaid": "Manage Subscription",
       "guarantee": "Data Ownership & 14-Day Refund Policy: Historical projects, custody settlements, receipts, and A4 PDF exports remain accessible even if your subscription ends. Cancel auto-renewal anytime.",
+      "enterprise": {
+        "heading": "Managing more than 8 team members?",
+        "desc": "Custom enterprise plans with expanded seat capacity, higher AI allowances, quarterly or annual invoicing, and dedicated onboarding.",
+        "cta": "Contact Sales"
+      },
       "tiers": [
         {
           "id": "free",
@@ -433,7 +438,7 @@ export const I18N = {
           "id": "team",
           "hero": true,
           "name": "Team",
-          "highlight": "Up to 3 Team Members · Unlimited Projects",
+          "highlight": "Up to 4 Team Members · Unlimited Projects",
           "desc": "For project and field teams tracking petty-cash custody, expenses, and tasks together.",
           "prices": {
             "EGP": { "monthly": "599 EGP", "annual": "5,990 EGP", "sub": "Quarterly billing: 1,649 EGP" },
@@ -442,7 +447,7 @@ export const I18N = {
             "USD": { "monthly": "$39.99", "annual": "$399", "sub": "Cards, Apple Pay & Google Pay" }
           },
           "features": [
-            "Up to 3 team members with role-scoped permissions",
+            "Up to 4 team members with role-scoped permissions",
             "Unlimited projects with per-project access control",
             "150 AI Voice + 300 AI Receipt & InstaPay scans/month",
             "Real-time custody reconciliation, team tasks & Insights"
@@ -454,7 +459,7 @@ export const I18N = {
           "highlight": "Up to 8 Team Members · Unlimited Projects",
           "desc": "For engineering firms, contractors, and multi-branch companies with larger teams.",
           "prices": {
-            "EGP": { "monthly": "1,199 EGP", "annual": "11,990 EGP", "sub": "Quarterly billing: 3,290 EGP" },
+            "EGP": { "monthly": "1,499 EGP", "annual": "14,990 EGP", "sub": "Quarterly billing: 4,190 EGP" },
             "SAR": { "monthly": "349 SAR", "annual": "3,490 SAR", "sub": "Apple Pay & Mada / Cards" },
             "AED": { "monthly": "349 AED", "annual": "3,490 AED", "sub": "Apple Pay & Cards" },
             "USD": { "monthly": "$99", "annual": "$990", "sub": "Cards, Apple Pay & Google Pay" }
@@ -941,6 +946,11 @@ export const I18N = {
       "ctaTrial": "ابدأ التجربة المجانية (14 يوماً)",
       "ctaPaid": "إدارة الاشتراك",
       "guarantee": "ملكية البيانات وسياسة الاسترجاع (14 يوماً): تظل كافة سجلاتك المالية وتصفيات العُهد والمرفقات وكشوف PDF متاحة للاطلاع والتصدير دائماً حتى بعد انتهاء الاشتراك، مع إمكانية إلغاء التجديد التلقائي في أي وقت.",
+      "enterprise": {
+        "heading": "هل يدير مكتبك أو شركتك أكثر من 8 أعضاء فريق؟",
+        "desc": "نوفر باقات مؤسسية مخصصة بسعة مقاعد وحصص ذكاء اصطناعي مفتوحة، مع فوترة ربع سنوية أو سنوية وتهيئة مخصصة لحسابات الفروع والمشاريع.",
+        "cta": "تواصل مع المبيعات"
+      },
       "tiers": [
         {
           "id": "free",
@@ -982,7 +992,7 @@ export const I18N = {
           "id": "team",
           "hero": true,
           "name": "باقة الفريق (Team)",
-          "highlight": "حتى 3 أعضاء فريق · مشاريع غير محدودة",
+          "highlight": "حتى 4 أعضاء فريق · مشاريع غير محدودة",
           "desc": "لفرق العمل والمواقع لإدارة العُهد النقدية والمصروفات والمهام بصلاحيات محددة.",
           "prices": {
             "EGP": { "monthly": "599 ج.م", "annual": "5,990 ج.م", "sub": "اشتراك ربع سنوي: 1,649 ج.م" },
@@ -991,7 +1001,7 @@ export const I18N = {
             "USD": { "monthly": "$39.99", "annual": "$399", "sub": "البطاقات و Apple Pay و Google Pay" }
           },
           "features": [
-            "حتى 3 مقاعد لأعضاء الفريق بصلاحيات محددة لكل دور",
+            "حتى 4 مقاعد لأعضاء الفريق بصلاحيات محددة لكل دور",
             "مشاريع وحركات غير محدودة مع تخصيص الوصول لكل مشروع",
             "150 أمراً صوتياً + 300 عملية مسح إيصالات وإنستاباي شهرياً",
             "تسوية لحظية للعُهد النقدية وتقارير أداء وتصنيفات شاملة"
@@ -1003,7 +1013,7 @@ export const I18N = {
           "highlight": "حتى 8 أعضاء فريق · مشاريع غير محدودة",
           "desc": "للمكاتب الهندسية والشركات متعددة المشاريع والفروع بسعة تشغيلية أعلى.",
           "prices": {
-            "EGP": { "monthly": "1,199 ج.م", "annual": "11,990 ج.م", "sub": "اشتراك ربع سنوي: 3,290 ج.م" },
+            "EGP": { "monthly": "1,499 ج.م", "annual": "14,990 ج.م", "sub": "اشتراك ربع سنوي: 4,190 ج.م" },
             "SAR": { "monthly": "349 ر.س", "annual": "3,490 ر.س", "sub": "بطاقات بنكية و Apple Pay" },
             "AED": { "monthly": "349 د.إ", "annual": "3,490 د.إ", "sub": "بطاقات بنكية و Apple Pay" },
             "USD": { "monthly": "$99", "annual": "$990", "sub": "البطاقات و Apple Pay و Google Pay" }

@@ -3186,6 +3186,38 @@ section[id] {
   color: var(--mint-accent);
 }
 
+.pricing-enterprise {
+  margin-block-start: 18px;
+  padding: 20px 22px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pricing-enterprise-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 66ch;
+}
+
+.pricing-enterprise-copy strong {
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.pricing-enterprise-copy p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
 .pricing-guarantee {
   margin-block-start: 20px;
   padding: 15px 18px;

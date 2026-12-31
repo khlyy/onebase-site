@@ -66,7 +66,7 @@
       prices: {
         pro: { monthly: '199', quarterly: '549', annual: '1,990' },
         team: { monthly: '599', quarterly: '1,649', annual: '5,990' },
-        office: { monthly: '1,199', quarterly: '3,290', annual: '11,990' },
+        office: { monthly: '1,499', quarterly: '4,190', annual: '14,990' },
       },
     },
     SAR: {
