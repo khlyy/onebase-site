@@ -1,152 +1,120 @@
 /**
  * onebase. Lightweight Conversion Analytics (PostHog-first + optional Clarity / GA4)
  * - Zero-op when no key is set in window.ONEBASE_CONFIG or on localhost preview.
- * - Persists first-touch UTM & click-ID attribution in localStorage across pages & language switches.
- * - Strips sensitive query params (e.g. ?token= on /join/) before sending URL/path properties.
+ * - Strictly strips PII, auth tokens, and payment gateway callback parameters
+ *   (SENSITIVE_PARAMS) before any URL or event payload reaches PostHog / GA4 / Clarity.
  */
 
-const ATTRIBUTION_STORAGE_KEY = 'onebase_first_touch_attribution';
-const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
-const CLICK_ID_KEYS = ['fbclid', 'gclid', 'ttclid'];
-const SENSITIVE_PARAMS = new Set([
+export const SENSITIVE_PARAMS = [
   'token',
   'invite',
   'access_token',
   'refresh_token',
+  'id_token',
+  'token_hash',
   'code',
   'secret',
   'key',
-]);
+  'renew_token',
+  'email',
+  'phone',
+  'hint',
+  'order_id',
+  'session_id',
+  'transaction_id',
+  'merchant_order_id',
+  'hmac',
+];
+
+const SENSITIVE_PARAM_SET = new Set(SENSITIVE_PARAMS.map((k) => k.toLowerCase()));
 
 let initialized = false;
 let currentLang = 'en';
 let posthogReady = false;
+
+export function sanitizeAnalyticsUrl(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== 'string') return rawUrl;
+  try {
+    const base = typeof location !== 'undefined' ? location.origin : 'https://onebasepay.com';
+    const parsed = new URL(rawUrl, base);
+    for (const key of Array.from(parsed.searchParams.keys())) {
+      if (SENSITIVE_PARAM_SET.has(key.toLowerCase())) {
+        parsed.searchParams.delete(key);
+      }
+    }
+    if (parsed.hash && parsed.hash.length > 1) {
+      const rawHash = parsed.hash.slice(1);
+      if (rawHash.includes('=')) {
+        const hashParams = new URLSearchParams(rawHash);
+        let changed = false;
+        for (const key of Array.from(hashParams.keys())) {
+          if (SENSITIVE_PARAM_SET.has(key.toLowerCase())) {
+            hashParams.delete(key);
+            changed = true;
+          }
+        }
+        if (changed) {
+          const nextHash = hashParams.toString();
+          parsed.hash = nextHash ? `#${nextHash}` : '';
+        }
+      }
+    }
+    return parsed.toString();
+  } catch {
+    return rawUrl.split('?')[0].split('#')[0];
+  }
+}
+
+function scrubCurrentLocationIfNeeded() {
+  try {
+    const current = window.location.href;
+    const cleaned = sanitizeAnalyticsUrl(current);
+    if (cleaned && cleaned !== current) {
+      window.history.replaceState(window.history.state || {}, '', cleaned);
+    }
+  } catch {
+    // ignore history replacement issues
+  }
+}
+
+function sanitizeEventProps(props = {}) {
+  const clean = {};
+  for (const [k, v] of Object.entries(props)) {
+    if (SENSITIVE_PARAM_SET.has(String(k).toLowerCase())) continue;
+    if (typeof v === 'string' && (v.startsWith('http://') || v.startsWith('https://'))) {
+      clean[k] = sanitizeAnalyticsUrl(v);
+    } else {
+      clean[k] = v;
+    }
+  }
+  return clean;
+}
 
 function isLocalPreview() {
   const h = location.hostname || '';
   return h === 'localhost' || h === '127.0.0.1' || h === '0.0.0.0' || location.protocol === 'file:';
 }
 
-export function sanitizePath(rawPath) {
-  const path = String(rawPath || '/');
-  // Redact invite token path segments like /join/<token> -> /join/
-  if (/^\/join\/(?!index\.html(?:\/|$))[^/?#]+/i.test(path)) {
-    return '/join/';
-  }
-  return path;
-}
-
-export function sanitizeUrl(rawUrl) {
-  if (!rawUrl) return '';
-  try {
-    const base = location.origin && location.origin !== 'null' ? location.origin : 'https://onebasepay.com';
-    const u = new URL(String(rawUrl), base);
-    u.pathname = sanitizePath(u.pathname);
-    const toDelete = [];
-    u.searchParams.forEach((_, key) => {
-      if (SENSITIVE_PARAMS.has(key.toLowerCase())) {
-        toDelete.push(key);
-      }
-    });
-    toDelete.forEach((key) => u.searchParams.delete(key));
-    return u.toString();
-  } catch {
-    return sanitizePath(location.pathname);
-  }
-}
-
-function readStoredAttribution() {
-  try {
-    const raw = localStorage.getItem(ATTRIBUTION_STORAGE_KEY);
-    if (!raw) return {};
-    const parsed = JSON.parse(raw);
-    return parsed && typeof parsed === 'object' ? parsed : {};
-  } catch {
-    return {};
-  }
-}
-
-function writeStoredAttribution(data) {
-  try {
-    localStorage.setItem(ATTRIBUTION_STORAGE_KEY, JSON.stringify(data));
-  } catch {
-    // ignore storage quota / private mode errors
-  }
-}
-
-function extractCurrentAttribution(lang) {
-  const fresh = {};
+function getUtmProps() {
+  const out = {};
   try {
     const params = new URLSearchParams(location.search);
-    UTM_KEYS.forEach((k) => {
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach((k) => {
       const v = (params.get(k) || '').trim();
-      if (v) fresh[k] = v.slice(0, 80);
-    });
-    CLICK_ID_KEYS.forEach((k) => {
-      const v = (params.get(k) || '').trim();
-      if (v) fresh[k] = v.slice(0, 160);
+      if (v) out[k] = v.slice(0, 80);
     });
   } catch {
     // ignore URL parsing errors
   }
-
   if (document.referrer) {
     try {
       const refHost = new URL(document.referrer).hostname;
-      if (refHost && refHost !== location.hostname) fresh.referrer_host = refHost;
+      if (refHost && refHost !== location.hostname) out.referrer_host = refHost;
     } catch {
       // ignore invalid referrer
     }
   }
-
-  if (lang === 'ar' || lang === 'en') {
-    fresh.landing_lang = lang;
-  }
-
-  return fresh;
-}
-
-export function getUtmProps() {
-  const stored = readStoredAttribution();
-  const fresh = extractCurrentAttribution(currentLang);
-
-  // First-touch wins: keep already-persisted keys and fill in any newly observed keys
-  const merged = { ...fresh, ...stored };
-
-  // Persist if we gained any new attribution keys
-  const storedKeys = Object.keys(stored);
-  const mergedKeys = Object.keys(merged);
-  if (mergedKeys.length > storedKeys.length) {
-    writeStoredAttribution(merged);
-  }
-
-  return merged;
-}
-
-function sanitizeEventProps(properties) {
-  if (!properties || typeof properties !== 'object') return properties;
-  const urlKeys = ['$current_url', '$referrer', '$initial_current_url', '$initial_referrer', 'url', 'referrer'];
-  urlKeys.forEach((k) => {
-    if (typeof properties[k] === 'string' && properties[k]) {
-      properties[k] = sanitizeUrl(properties[k]);
-    }
-  });
-  if (typeof properties.$pathname === 'string') {
-    properties.$pathname = sanitizePath(properties.$pathname);
-  }
-  if (typeof properties.path === 'string') {
-    properties.path = sanitizePath(properties.path);
-  }
-  SENSITIVE_PARAMS.forEach((k) => {
-    if (k in properties) delete properties[k];
-  });
-  if (properties.$set && typeof properties.$set === 'object') {
-    sanitizeEventProps(properties.$set);
-  }
-  if (properties.$set_once && typeof properties.$set_once === 'object') {
-    sanitizeEventProps(properties.$set_once);
-  }
-  return properties;
+  return out;
 }
 
 function loadPostHog(key, host) {
@@ -203,8 +171,21 @@ function loadPostHog(key, host) {
     capture_pageview: true,
     capture_pageleave: true,
     autocapture: false,
-    property_denylist: ['token', 'invite'],
-    sanitize_properties: sanitizeEventProps,
+    sanitize_properties: function (properties) {
+      const next = { ...properties };
+      for (const k of Object.keys(next)) {
+        if (SENSITIVE_PARAM_SET.has(k.toLowerCase())) {
+          delete next[k];
+        }
+      }
+      if (typeof next.$current_url === 'string') {
+        next.$current_url = sanitizeAnalyticsUrl(next.$current_url);
+      }
+      if (typeof next.$referrer === 'string') {
+        next.$referrer = sanitizeAnalyticsUrl(next.$referrer);
+      }
+      return next;
+    },
   });
   posthogReady = true;
 }
@@ -238,8 +219,7 @@ function loadGa4(ga4Id) {
   window.gtag('js', new Date());
   window.gtag('config', ga4Id, {
     anonymize_ip: true,
-    page_location: sanitizeUrl(location.href),
-    page_path: sanitizePath(location.pathname),
+    page_location: sanitizeAnalyticsUrl(window.location.href),
   });
 }
 
@@ -252,11 +232,9 @@ export function setAnalyticsLang(lang) {
 
 export function initAnalytics(lang) {
   currentLang = lang === 'ar' ? 'ar' : 'en';
+  scrubCurrentLocationIfNeeded();
   if (initialized) return;
   initialized = true;
-
-  // Always persist first-touch UTMs/attribution even on local preview
-  const attribution = getUtmProps();
 
   const cfg = window.ONEBASE_CONFIG || {};
   const allowLocal = Boolean(cfg.analyticsDebugLocal);
@@ -269,21 +247,19 @@ export function initAnalytics(lang) {
 
   if (phKey) {
     loadPostHog(phKey, phHost);
-    window.posthog?.register?.({ site_lang: currentLang, ...attribution });
+    window.posthog?.register?.({ site_lang: currentLang, ...getUtmProps() });
   }
   if (clarityId) loadClarity(clarityId);
   if (ga4Id) loadGa4(ga4Id);
 }
 
 export function track(eventName, props = {}) {
-  const payload = sanitizeEventProps({
+  const payload = {
     lang: currentLang,
-    path: sanitizePath(location.pathname),
-    $current_url: sanitizeUrl(location.href),
-    $pathname: sanitizePath(location.pathname),
+    path: location.pathname,
     ...getUtmProps(),
-    ...props,
-  });
+    ...sanitizeEventProps(props),
+  };
 
   try {
     if (window.posthog?.capture) {

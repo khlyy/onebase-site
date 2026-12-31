@@ -5,8 +5,8 @@
  * - Wires 6-event PostHog/Clarity conversion funnel + UTM capture into Supabase public.waitlist_leads.
  * - Supports 1-flag Store launch switch (window.ONEBASE_CONFIG.betaMode = false).
  */
-import { I18N } from './i18n.js?v=19';
-import { getUtmProps, initAnalytics, observeSections, setAnalyticsLang, track } from './analytics.js?v=20';
+import { I18N } from './i18n.js?v=28';
+import { initAnalytics, observeSections, setAnalyticsLang, track } from './analytics.js?v=28';
 
 const DEFAULT_WAITLIST_ENDPOINT = 'https://seowiyqzgdopdrojxbih.supabase.co/rest/v1/waitlist_leads';
 const DEFAULT_SUPABASE_KEY = 'sb_publishable_XO2fRi-i8GFi8s21FqdSiQ_q1fvdy3q';
@@ -97,26 +97,19 @@ function initialLang() {
   return window.ONEBASE_CONFIG?.defaultLang === 'en' ? 'en' : 'ar';
 }
 
-function detectOs() {
+function detectPlatform() {
   const ua = navigator.userAgent || '';
   if (/Android/i.test(ua)) return 'android';
-  if (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
-    return 'ios';
-  }
-  return 'desktop';
-}
-
-function detectPlatform() {
-  const os = detectOs();
-  return os === 'android' ? 'android' : 'ios';
+  if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
+  return 'ios';
 }
 
 function buildLeadSource(base) {
   try {
-    const utms = getUtmProps();
+    const params = new URLSearchParams(location.search);
     const parts = [];
     ['utm_source', 'utm_medium', 'utm_campaign'].forEach((key) => {
-      const val = String(utms[key] || '').trim();
+      const val = (params.get(key) || '').trim();
       if (val) parts.push(`${key}=${val.slice(0, 40)}`);
     });
     return parts.length ? `${base}|${parts.join('&')}` : base;
@@ -125,65 +118,17 @@ function buildLeadSource(base) {
   }
 }
 
-function appendPlayReferrer(baseUrl, utms) {
-  if (!baseUrl) return baseUrl;
-  try {
-    const refParams = new URLSearchParams();
-    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach((key) => {
-      const val = String(utms[key] || '').trim();
-      if (val) refParams.set(key, val);
-    });
-    const refString = refParams.toString();
-    if (!refString) return baseUrl;
-    const u = new URL(baseUrl);
-    u.searchParams.set('referrer', refString);
-    return u.toString();
-  } catch {
-    return baseUrl;
-  }
-}
-
-function appendAppleCampaignToken(baseUrl, utms) {
-  if (!baseUrl) return baseUrl;
-  try {
-    const parts = [utms.utm_source, utms.utm_campaign]
-      .map((v) => String(v || '').trim().replace(/[^A-Za-z0-9._-]+/g, '_'))
-      .filter(Boolean);
-    const ct = parts.join('_').slice(0, 40);
-    if (!ct) return baseUrl;
-    const u = new URL(baseUrl);
-    u.searchParams.set('ct', ct);
-    return u.toString();
-  } catch {
-    return baseUrl;
-  }
-}
-
-function resolveCtaTargetType(el) {
-  const rawHref = (el.getAttribute('href') || '').trim();
-  if (rawHref.startsWith('#')) return 'anchor_scroll';
-  const href = (el.href || rawHref).toLowerCase();
-  if (href.includes('testflight.apple.com')) return 'testflight';
-  if (href.includes('apps.apple.com')) return 'app_store';
-  if (href.includes('groups.google.com')) return 'play_group';
-  if (href.includes('play.google.com/apps/testing')) return 'play_testing';
-  if (href.includes('play.google.com')) return 'play_store';
-  const placement = el.dataset.trackCta || '';
-  const isStoreLive = window.ONEBASE_CONFIG?.betaMode === false;
-  if (placement.includes('ios')) return isStoreLive ? 'app_store' : 'testflight';
-  if (placement.includes('group')) return 'play_group';
-  if (placement.includes('play')) return isStoreLive ? 'play_store' : 'play_testing';
-  return 'anchor_scroll';
-}
-
 let lang = initialLang();
 let activeMethodIdx = 0;
+let activeDemoId = 'generic';
+let pricingCurrency = 'EGP';
+let pricingCycle = 'monthly';
 let lightboxIndex = -1;
 let lastFocus = null;
 let lastSubmission = null;
 let platformInitialized = false;
 
-const ASSET_VERSION = '19';
+const ASSET_VERSION = '28';
 
 function shotPath(shot) {
   return `${assetPrefix()}/screenshots/${lang}/${shot}?v=${ASSET_VERSION}`;
@@ -218,12 +163,9 @@ function phoneMarkup({ shot, top = 'canvas', alt, caption = '', zoomHint, eager 
 
 function hydrateLinks() {
   const cfg = window.ONEBASE_CONFIG || {};
-  const utms = getUtmProps();
   const isStoreLive = cfg.betaMode === false;
-  const rawIosUrl = (isStoreLive ? cfg.appStoreUrl : cfg.testflightUrl || '').trim();
-  const iosUrl = appendAppleCampaignToken(rawIosUrl, utms);
-  const rawPlayDirectUrl = (isStoreLive ? cfg.playStoreUrl : '').trim();
-  const playDirectUrl = appendPlayReferrer(rawPlayDirectUrl, utms);
+  const iosUrl = (isStoreLive ? cfg.appStoreUrl : cfg.testflightUrl || '').trim();
+  const playDirectUrl = (isStoreLive ? cfg.playStoreUrl : '').trim();
   const groupUrl = (cfg.androidGoogleGroupUrl || '').trim();
   const playTestUrl = (cfg.androidPlayTestingUrl || '').trim();
 
@@ -417,6 +359,12 @@ function renderUseCases() {
             <span>${esc(card.example)}</span>
           </div>`
         : '';
+      const demoBtn = card.demoId && uc.demoCta
+        ? `<button type="button" class="use-case-demo-link" data-jump-demo="${esc(card.demoId)}">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <span>${esc(uc.demoCta)}</span>
+          </button>`
+        : '';
       return `
         <article class="use-case-card">
           <div class="use-case-head">
@@ -426,7 +374,10 @@ function renderUseCases() {
           <p class="use-case-pain">${esc(card.pain)}</p>
           <p class="use-case-fix">${esc(card.fix)}</p>
           ${example}
-          <div class="use-case-tags">${tags}</div>
+          <div class="use-case-foot">
+            <div class="use-case-tags">${tags}</div>
+            ${demoBtn}
+          </div>
         </article>`;
     })
     .join('');
@@ -557,6 +508,133 @@ function renderDifference() {
   table.innerHTML = `${head}<tbody>${body}</tbody>`;
 }
 
+function billingRoutePath() {
+  const isNestedLangDir = document.documentElement.dataset.staticLang === 'en';
+  const base = isNestedLangDir ? '../billing/' : './billing/';
+  return lang === 'en' ? `${base}?lang=en` : base;
+}
+
+function renderPricing() {
+  const p = I18N[lang].pricing;
+  if (!p) return;
+
+  const curWrap = document.getElementById('pricing-currencies');
+  if (curWrap) {
+    if (!p.currencies || p.currencies.length <= 1) {
+      curWrap.hidden = true;
+      curWrap.innerHTML = '';
+    } else {
+      curWrap.hidden = false;
+      curWrap.innerHTML = p.currencies
+        .map(
+          (c) =>
+            `<button type="button" role="tab" aria-selected="${
+              c.id === pricingCurrency ? 'true' : 'false'
+            }" class="pricing-cur-btn${
+              c.id === pricingCurrency ? ' is-active' : ''
+            }" data-pricing-currency="${esc(c.id)}">${esc(c.label)}</button>`
+        )
+        .join('');
+    }
+  }
+
+  const cycleWrap = document.getElementById('pricing-cycles');
+  if (cycleWrap) {
+    const isAnnual = pricingCycle === 'annual';
+    cycleWrap.innerHTML = `
+      <button type="button" class="pricing-cycle-btn${
+        !isAnnual ? ' is-active' : ''
+      }" data-pricing-cycle="monthly">${esc(p.cycleMonthly)}</button>
+      <button type="button" class="pricing-cycle-btn${
+        isAnnual ? ' is-active' : ''
+      }" data-pricing-cycle="annual"><span>${esc(p.cycleAnnual)}</span><span class="pricing-save-pill">${esc(
+      p.saveBadge
+    )}</span></button>`;
+  }
+
+  const grid = document.getElementById('pricing-grid');
+  if (grid) {
+    const billingHref = billingRoutePath();
+    grid.innerHTML = p.tiers
+      .map((tier) => {
+        const pr = tier.prices[pricingCurrency] || tier.prices.EGP;
+        const amount = pricingCycle === 'annual' ? pr.annual : pr.monthly;
+        const unit =
+          tier.id === 'free'
+            ? p.unitForever
+            : pricingCycle === 'annual'
+              ? p.unitYear
+              : p.unitMonth;
+        const cls = tier.hero ? 'pricing-card pricing-card--hero' : 'pricing-card';
+        const badge = tier.hero
+          ? `<span class="pricing-popular-pill">${esc(p.popularBadge)}</span>`
+          : '';
+        const billingLive = Boolean(
+          window.ONEBASE_CONFIG && window.ONEBASE_CONFIG.billingPortalLive
+        );
+        const ctaHref =
+          !billingLive || tier.id === 'free' ? '#early-access' : billingHref;
+        const ctaLabel =
+          tier.id === 'free'
+            ? p.ctaFree
+            : billingLive
+              ? p.ctaPaid
+              : p.ctaTrial || p.ctaFree;
+        const ctaClass = tier.hero
+          ? 'btn btn--mint btn--full'
+          : tier.id === 'free'
+            ? 'btn btn--outline btn--full'
+            : 'btn btn--brand btn--full';
+        const feats = tier.features
+          .map(
+            (f) =>
+              `<li><span class="pricing-check" aria-hidden="true">${CHECK_SVG}</span><span>${esc(
+                f
+              )}</span></li>`
+          )
+          .join('');
+        const highlightPill = tier.highlight
+          ? `<div class="pricing-value-pill">${esc(tier.highlight)}</div>`
+          : '';
+        return `
+          <article class="${cls}">
+            <div class="pricing-card-top">
+              <div class="pricing-title-row">
+                <h3>${esc(tier.name)}</h3>
+                ${badge}
+              </div>
+              ${highlightPill}
+              <p class="pricing-desc">${esc(tier.desc)}</p>
+            </div>
+            <div class="pricing-price-block">
+              <div class="pricing-price-line">
+                <strong class="pricing-amount"><bdi>${esc(amount)}</bdi></strong>
+                <span class="pricing-unit"><bdi>${esc(unit)}</bdi></span>
+              </div>
+              <span class="pricing-subnote">${esc(pr.sub)}</span>
+            </div>
+            <ul class="pricing-features">${feats}</ul>
+            <a class="${ctaClass}" href="${esc(ctaHref)}" data-track-cta="pricing_${esc(
+          tier.id
+        )}">${esc(ctaLabel)}</a>
+          </article>`;
+      })
+      .join('');
+  }
+
+  const ent = document.getElementById('pricing-enterprise');
+  if (ent && p.enterprise) {
+    ent.innerHTML = `
+      <div class="pricing-enterprise-copy">
+        <strong>${esc(p.enterprise.heading)}</strong>
+        <p>${esc(p.enterprise.desc)}</p>
+      </div>
+      <a class="btn btn--outline" href="mailto:support@onebasepay.com?subject=Onebase%20Enterprise%20Plan" data-track-cta="pricing_enterprise">${esc(
+        p.enterprise.cta
+      )}</a>`;
+  }
+}
+
 function renderFaq() {
   const fq = I18N[lang].faq;
   const list = document.getElementById('faq-list');
@@ -582,14 +660,71 @@ function syncHeader() {
   header.classList.toggle('site-header--scrolled', window.scrollY > 16);
 }
 
+function renderDemos() {
+  const d = I18N[lang].demos;
+  const tabsEl = document.getElementById('demo-tabs');
+  const stageEl = document.getElementById('demo-stage');
+  if (!d || !tabsEl || !stageEl) return;
+
+  const items = d.items || [];
+  const current = items.find((item) => item.id === activeDemoId) || items[0];
+  if (!current) return;
+  activeDemoId = current.id;
+
+  tabsEl.innerHTML = items
+    .map((item) => {
+      const active = item.id === activeDemoId;
+      return `
+        <button
+          type="button"
+          role="tab"
+          aria-selected="${active ? 'true' : 'false'}"
+          class="demo-tab-btn${active ? ' is-active' : ''}"
+          data-demo-id="${esc(item.id)}"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span>${esc(item.tab)}</span>
+        </button>`;
+    })
+    .join('');
+
+  const pointsHtml = (current.points || [])
+    .map(
+      (pt) =>
+        `<li><span class="bullet-check" aria-hidden="true">${CHECK_SVG}</span><span>${esc(pt)}</span></li>`
+    )
+    .join('');
+
+  const videoSrc = `${assetPrefix()}/demos/${current.file}?v=${ASSET_VERSION}`;
+  stageEl.innerHTML = `
+    <div class="demo-video-shell">
+      <video
+        id="demo-video-player"
+        class="demo-video"
+        controls
+        playsinline
+        preload="metadata"
+        src="${videoSrc}"
+      ></video>
+    </div>
+    <div class="demo-meta">
+      <span class="feature-eyebrow">${esc(d.eyebrow)}</span>
+      <h3 class="demo-meta-title">${esc(current.title)}</h3>
+      <p class="demo-meta-summary">${esc(current.summary)}</p>
+      <ul class="feature-bullets demo-points">${pointsHtml}</ul>
+    </div>`;
+}
+
 function renderAll() {
   renderStatic();
   renderHero();
   renderTrust();
   renderAiFlow();
   renderUseCases();
+  renderDemos();
   renderFeatures();
   renderDifference();
+  renderPricing();
   renderFaq();
   hydrateLinks();
   syncHeader();
@@ -773,13 +908,7 @@ function bind() {
   document.addEventListener('click', (e) => {
     const trackedCta = e.target.closest('[data-track-cta]');
     if (trackedCta) {
-      const cfg = window.ONEBASE_CONFIG || {};
-      track('cta_click', {
-        placement: trackedCta.dataset.trackCta,
-        target_type: resolveCtaTargetType(trackedCta),
-        detected_os: detectOs(),
-        beta_mode: Boolean(cfg.betaMode),
-      });
+      track('cta_click', { placement: trackedCta.dataset.trackCta });
     }
 
     const methodBtn = e.target.closest('[data-method-index]');
@@ -790,6 +919,51 @@ function bind() {
         renderAiFlow();
         const method = I18N[lang].aiFlow.methods[idx];
         if (method) track('how_tab_select', { method: method.id });
+      }
+      return;
+    }
+
+    const demoBtn = e.target.closest('[data-demo-id]');
+    if (demoBtn) {
+      const nextDemo = demoBtn.dataset.demoId;
+      if (nextDemo && nextDemo !== activeDemoId) {
+        activeDemoId = nextDemo;
+        renderDemos();
+        track('demo_tab_select', { demo: nextDemo });
+      }
+      return;
+    }
+
+    const jumpDemoBtn = e.target.closest('[data-jump-demo]');
+    if (jumpDemoBtn) {
+      const targetDemo = jumpDemoBtn.dataset.jumpDemo;
+      if (targetDemo) {
+        activeDemoId = targetDemo;
+        renderDemos();
+        track('use_case_demo_jump', { demo: targetDemo });
+        document.getElementById('demos')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      return;
+    }
+
+    const curBtn = e.target.closest('[data-pricing-currency]');
+    if (curBtn) {
+      const nextCur = curBtn.dataset.pricingCurrency;
+      if (nextCur && nextCur !== pricingCurrency) {
+        pricingCurrency = nextCur;
+        renderPricing();
+        track('pricing_currency_select', { currency: nextCur });
+      }
+      return;
+    }
+
+    const cycleBtn = e.target.closest('[data-pricing-cycle]');
+    if (cycleBtn) {
+      const nextCycle = cycleBtn.dataset.pricingCycle;
+      if (nextCycle && nextCycle !== pricingCycle) {
+        pricingCycle = nextCycle;
+        renderPricing();
+        track('pricing_cycle_select', { cycle: nextCycle });
       }
       return;
     }
@@ -900,4 +1074,4 @@ function bind() {
 initAnalytics(lang);
 bind();
 renderAll();
-observeSections(['ai-flow', 'use-cases', 'features', 'difference', 'faq', 'early-access']);
+observeSections(['ai-flow', 'use-cases', 'demos', 'features', 'difference', 'pricing', 'faq', 'early-access']);
