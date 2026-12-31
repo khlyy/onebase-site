@@ -65,8 +65,8 @@
       intervals: ['monthly', 'quarterly', 'annual'],
       prices: {
         pro: { monthly: '199', quarterly: '549', annual: '1,990' },
-        team: { monthly: '499', quarterly: '1,390', annual: '4,990' },
-        office: { monthly: '899', quarterly: '2,490', annual: '8,990' },
+        team: { monthly: '599', quarterly: '1,649', annual: '5,990' },
+        office: { monthly: '1,199', quarterly: '3,290', annual: '11,990' },
       },
     },
     SAR: {
@@ -76,8 +76,8 @@
       intervals: ['monthly', 'annual'],
       prices: {
         pro: { monthly: '49', annual: '490' },
-        team: { monthly: '129', annual: '1,290' },
-        office: { monthly: '229', annual: '2,290' },
+        team: { monthly: '149', annual: '1,490' },
+        office: { monthly: '349', annual: '3,490' },
       },
     },
     AED: {
@@ -87,8 +87,8 @@
       intervals: ['monthly', 'annual'],
       prices: {
         pro: { monthly: '49', annual: '490' },
-        team: { monthly: '129', annual: '1,290' },
-        office: { monthly: '229', annual: '2,290' },
+        team: { monthly: '149', annual: '1,490' },
+        office: { monthly: '349', annual: '3,490' },
       },
     },
     USD: {
@@ -97,9 +97,9 @@
       provider: 'stripe',
       intervals: ['monthly', 'annual'],
       prices: {
-        pro: { monthly: '$12.99', annual: '$129' },
-        team: { monthly: '$34.99', annual: '$349' },
-        office: { monthly: '$59.99', annual: '$599' },
+        pro: { monthly: '$14.99', annual: '$149' },
+        team: { monthly: '$39.99', annual: '$399' },
+        office: { monthly: '$99', annual: '$990' },
       },
     },
   };

@@ -16,6 +16,9 @@ window.ONEBASE_CONFIG = {
   // Flip to false once App Store & Google Play official store links are approved and live
   betaMode: true,
 
+  // Flip to true once Supabase migration 0030 & Paymob/Stripe live keys are deployed
+  billingPortalLive: false,
+
   // Official store URLs (used automatically when betaMode is false)
   appStoreUrl: '',
   playStoreUrl: '',

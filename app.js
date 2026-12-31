@@ -510,16 +510,22 @@ function renderPricing() {
 
   const curWrap = document.getElementById('pricing-currencies');
   if (curWrap) {
-    curWrap.innerHTML = p.currencies
-      .map(
-        (c) =>
-          `<button type="button" role="tab" aria-selected="${
-            c.id === pricingCurrency ? 'true' : 'false'
-          }" class="pricing-cur-btn${
-            c.id === pricingCurrency ? ' is-active' : ''
-          }" data-pricing-currency="${esc(c.id)}">${esc(c.label)}</button>`
-      )
-      .join('');
+    if (!p.currencies || p.currencies.length <= 1) {
+      curWrap.hidden = true;
+      curWrap.innerHTML = '';
+    } else {
+      curWrap.hidden = false;
+      curWrap.innerHTML = p.currencies
+        .map(
+          (c) =>
+            `<button type="button" role="tab" aria-selected="${
+              c.id === pricingCurrency ? 'true' : 'false'
+            }" class="pricing-cur-btn${
+              c.id === pricingCurrency ? ' is-active' : ''
+            }" data-pricing-currency="${esc(c.id)}">${esc(c.label)}</button>`
+        )
+        .join('');
+    }
   }
 
   const cycleWrap = document.getElementById('pricing-cycles');
@@ -553,8 +559,17 @@ function renderPricing() {
         const badge = tier.hero
           ? `<span class="pricing-popular-pill">${esc(p.popularBadge)}</span>`
           : '';
-        const ctaHref = tier.id === 'free' ? '#early-access' : billingHref;
-        const ctaLabel = tier.id === 'free' ? p.ctaFree : p.ctaPaid;
+        const billingLive = Boolean(
+          window.ONEBASE_CONFIG && window.ONEBASE_CONFIG.billingPortalLive
+        );
+        const ctaHref =
+          !billingLive || tier.id === 'free' ? '#early-access' : billingHref;
+        const ctaLabel =
+          tier.id === 'free'
+            ? p.ctaFree
+            : billingLive
+              ? p.ctaPaid
+              : p.ctaTrial || p.ctaFree;
         const ctaClass = tier.hero
           ? 'btn btn--mint btn--full'
           : tier.id === 'free'

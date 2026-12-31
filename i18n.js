@@ -356,23 +356,21 @@ export const I18N = {
       ]
     },
     "pricing": {
-      "heading": "Transparent regional pricing. Start with 14 days free.",
+      "heading": "Simple, transparent pricing. Start with 14 days free.",
       "lead": "Every new workspace starts with a 14-day no-card Team trial — and drops gracefully to Free with 100% Zero-Hostage data ownership.",
       "offerBadge": "Launch Offer: 14-Day Free Full Team Trial — No Card Required",
       "cycleMonthly": "Monthly",
       "cycleAnnual": "Annual",
       "saveBadge": "2 Months Free",
       "currencies": [
-        { "id": "EGP", "label": "EGP (Egypt)" },
-        { "id": "SAR", "label": "SAR (KSA)" },
-        { "id": "AED", "label": "AED (UAE)" },
-        { "id": "USD", "label": "USD (Global)" }
+        { "id": "EGP", "label": "EGP (Egypt)" }
       ],
       "unitForever": "forever",
       "unitMonth": "/ month",
       "unitYear": "/ year",
       "popularBadge": "Most Popular",
       "ctaFree": "Start Free",
+      "ctaTrial": "Start 14-Day Free Trial",
       "ctaPaid": "Manage & Upgrade Workspace",
       "guarantee": "Zero-Hostage Data Guarantee: Historical projects, team custody settlements, receipts, and client A4 PDFs stay unlocked and exportable forever — even on Free. Cancel auto-renewal in 1 click anytime.",
       "tiers": [
@@ -401,7 +399,7 @@ export const I18N = {
             "EGP": { "monthly": "199 EGP", "annual": "1,990 EGP", "sub": "Quarterly pass: 549 EGP" },
             "SAR": { "monthly": "49 SAR", "annual": "490 SAR", "sub": "Apple Pay & Mada / Cards" },
             "AED": { "monthly": "49 AED", "annual": "490 AED", "sub": "Apple Pay & Cards" },
-            "USD": { "monthly": "$12.99", "annual": "$129", "sub": "Cards, Apple Pay & Google Pay" }
+            "USD": { "monthly": "$14.99", "annual": "$149", "sub": "Cards, Apple Pay & Google Pay" }
           },
           "features": [
             "1 Owner workspace & unlimited projects",
@@ -416,10 +414,10 @@ export const I18N = {
           "name": "Team — 3 Seats",
           "desc": "Live petty-cash custody, scoped team roles, and pooled AI for field & brand teams.",
           "prices": {
-            "EGP": { "monthly": "499 EGP", "annual": "4,990 EGP", "sub": "Quarterly pass: 1,390 EGP" },
-            "SAR": { "monthly": "129 SAR", "annual": "1,290 SAR", "sub": "Apple Pay & Mada / Cards" },
-            "AED": { "monthly": "129 AED", "annual": "1,290 AED", "sub": "Apple Pay & Cards" },
-            "USD": { "monthly": "$34.99", "annual": "$349", "sub": "Cards, Apple Pay & Google Pay" }
+            "EGP": { "monthly": "599 EGP", "annual": "5,990 EGP", "sub": "Quarterly pass: 1,649 EGP" },
+            "SAR": { "monthly": "149 SAR", "annual": "1,490 SAR", "sub": "Apple Pay & Mada / Cards" },
+            "AED": { "monthly": "149 AED", "annual": "1,490 AED", "sub": "Apple Pay & Cards" },
+            "USD": { "monthly": "$39.99", "annual": "$399", "sub": "Cards, Apple Pay & Google Pay" }
           },
           "features": [
             "Up to 3 Team Seats with role-based privacy",
@@ -433,10 +431,10 @@ export const I18N = {
           "name": "Office — 8 Seats",
           "desc": "Expanded team seats and pooled AI capacity for multi-site firms and agencies.",
           "prices": {
-            "EGP": { "monthly": "899 EGP", "annual": "8,990 EGP", "sub": "Quarterly pass: 2,490 EGP" },
-            "SAR": { "monthly": "229 SAR", "annual": "2,290 SAR", "sub": "Apple Pay & Mada / Cards" },
-            "AED": { "monthly": "229 AED", "annual": "2,290 AED", "sub": "Apple Pay & Cards" },
-            "USD": { "monthly": "$59.99", "annual": "$599", "sub": "Cards, Apple Pay & Google Pay" }
+            "EGP": { "monthly": "1,199 EGP", "annual": "11,990 EGP", "sub": "Quarterly pass: 3,290 EGP" },
+            "SAR": { "monthly": "349 SAR", "annual": "3,490 SAR", "sub": "Apple Pay & Mada / Cards" },
+            "AED": { "monthly": "349 AED", "annual": "3,490 AED", "sub": "Apple Pay & Cards" },
+            "USD": { "monthly": "$99", "annual": "$990", "sub": "Cards, Apple Pay & Google Pay" }
           },
           "features": [
             "Up to 8 Team Seats across assigned projects",
@@ -880,23 +878,21 @@ export const I18N = {
       ]
     },
     "pricing": {
-      "heading": "أسعار إقليمية واضحة.. و14 يوماً تجربة مجانية كاملة.",
+      "heading": "باقات واضحة.. و14 يوماً تجربة مجانية كاملة.",
       "lead": "كل مساحة عمل جديدة تبدأ بتجربة مجانية لباقة الفريق لمدة 14 يوماً بدون بطاقة بنكية — ثم تنتقل تلقائياً للباقة المجانية مع احتفاظك ببياناتك 100%.",
       "offerBadge": "عرض الإطلاق: 14 يوماً تجربة مجانية كاملة لباقة الفريق — بدون بطاقة بنكية",
       "cycleMonthly": "شهري",
       "cycleAnnual": "سنوي",
       "saveBadge": "شهران مجاناً",
       "currencies": [
-        { "id": "EGP", "label": "ج.م (مصر)" },
-        { "id": "SAR", "label": "ر.س (السعودية)" },
-        { "id": "AED", "label": "د.إ (الإمارات)" },
-        { "id": "USD", "label": "USD (عالمي)" }
+        { "id": "EGP", "label": "ج.م (مصر)" }
       ],
       "unitForever": "مجاناً للأبد",
       "unitMonth": "/ شهرياً",
       "unitYear": "/ سنوياً",
       "popularBadge": "الأكثر طلباً للفرق",
       "ctaFree": "ابدأ مجاناً الآن",
+      "ctaTrial": "ابدأ تجربتك المجانية (14 يوماً)",
       "ctaPaid": "ترقية وإدارة مساحة العمل",
       "guarantee": "ضمان ملكية بياناتك 100%: تظل كل مشاريعك السابقة وتسويات العُهد وصور الفواتير وكشوف PDF متاحة للتصفح والتصدير للأبد حتى على الباقة المجانية — مع إلغاء التجديد بضغطة واحدة في أي وقت.",
       "tiers": [
@@ -925,7 +921,7 @@ export const I18N = {
             "EGP": { "monthly": "199 ج.م", "annual": "1,990 ج.م", "sub": "متاح أيضاً ربع سنوي: 549 ج.م" },
             "SAR": { "monthly": "49 ر.س", "annual": "490 ر.س", "sub": "بطاقات بنكية و Apple Pay" },
             "AED": { "monthly": "49 د.إ", "annual": "490 د.إ", "sub": "بطاقات بنكية و Apple Pay" },
-            "USD": { "monthly": "$12.99", "annual": "$129", "sub": "البطاقات و Apple Pay و Google Pay" }
+            "USD": { "monthly": "$14.99", "annual": "$149", "sub": "البطاقات و Apple Pay و Google Pay" }
           },
           "features": [
             "مقعد مالك واحد ومشاريع غير محدودة",
@@ -940,10 +936,10 @@ export const I18N = {
           "name": "باقة الفريق (Team)",
           "desc": "عُهد الفريق النقدية لايف وصلاحيات واضحة لكل دور وحصة AI مشتركة.",
           "prices": {
-            "EGP": { "monthly": "499 ج.م", "annual": "4,990 ج.م", "sub": "متاح أيضاً ربع سنوي: 1,390 ج.م" },
-            "SAR": { "monthly": "129 ر.س", "annual": "1,290 ر.س", "sub": "بطاقات بنكية و Apple Pay" },
-            "AED": { "monthly": "129 د.إ", "annual": "1,290 د.إ", "sub": "بطاقات بنكية و Apple Pay" },
-            "USD": { "monthly": "$34.99", "annual": "$349", "sub": "البطاقات و Apple Pay و Google Pay" }
+            "EGP": { "monthly": "599 ج.م", "annual": "5,990 ج.م", "sub": "متاح أيضاً ربع سنوي: 1,649 ج.م" },
+            "SAR": { "monthly": "149 ر.س", "annual": "1,490 ر.س", "sub": "بطاقات بنكية و Apple Pay" },
+            "AED": { "monthly": "149 د.إ", "annual": "1,490 د.إ", "sub": "بطاقات بنكية و Apple Pay" },
+            "USD": { "monthly": "$39.99", "annual": "$399", "sub": "البطاقات و Apple Pay و Google Pay" }
           },
           "features": [
             "حتى 3 مقاعد في الفريق بصلاحيات لكل دور",
@@ -957,10 +953,10 @@ export const I18N = {
           "name": "المكاتب والشركات (Office)",
           "desc": "سعة مقاعد وذكاء اصطناعي أكبر للمكاتب الهندسية والشركات متعددة المواقع.",
           "prices": {
-            "EGP": { "monthly": "899 ج.م", "annual": "8,990 ج.م", "sub": "متاح أيضاً ربع سنوي: 2,490 ج.م" },
-            "SAR": { "monthly": "229 ر.س", "annual": "2,290 ر.س", "sub": "بطاقات بنكية و Apple Pay" },
-            "AED": { "monthly": "229 د.إ", "annual": "2,290 د.إ", "sub": "بطاقات بنكية و Apple Pay" },
-            "USD": { "monthly": "$59.99", "annual": "$599", "sub": "البطاقات و Apple Pay و Google Pay" }
+            "EGP": { "monthly": "1,199 ج.م", "annual": "11,990 ج.م", "sub": "متاح أيضاً ربع سنوي: 3,290 ج.م" },
+            "SAR": { "monthly": "349 ر.س", "annual": "3,490 ر.س", "sub": "بطاقات بنكية و Apple Pay" },
+            "AED": { "monthly": "349 د.إ", "annual": "3,490 د.إ", "sub": "بطاقات بنكية و Apple Pay" },
+            "USD": { "monthly": "$99", "annual": "$990", "sub": "البطاقات و Apple Pay و Google Pay" }
           },
           "features": [
             "حتى 8 مقاعد في الفريق بصلاحيات مخصصة للمشاريع",
